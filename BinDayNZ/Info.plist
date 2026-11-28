@@ -35,6 +35,8 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Bin Day NZ uses the camera to recognise an item and name its bin. Pictures are read on your iPhone and never leave it.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Bin Day NZ needs full calendar access to create and manage your bin collection events.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>

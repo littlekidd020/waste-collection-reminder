@@ -8,6 +8,9 @@ struct BinDayNZApp: App {
     init() {
         container = try? ModelContainer(for: UserProfile.self)
         NotificationRouter.shared.install()
+        #if DEBUG
+        LensDebug.startDeviceCheckIfAsked()
+        #endif
     }
 
     var body: some Scene {

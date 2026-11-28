@@ -1,22 +1,22 @@
 # Bin Day NZ — release checklist
 
-Candidate defaults: **1.2.1 (5)**, iPhone and iPad, iOS 17+. This is a working checklist, not a release certificate; the record below covers the 1.2.1 (5) candidate (1.2 (4) was approved and released on 2 November 2026, submission `a0c4dbe0…`). Keep the audit of 6 September unchanged and attach new evidence for each repaired finding.
+Candidate defaults: **2.0 (7)**, iPhone and iPad, iOS 26+. This is a working checklist, not a release certificate; the record below covers the 2.0 (7) candidate (1.2 (4) and 1.2.1 (5) were approved and released on 2 and 3 November 2026). Keep the audit of 6 September unchanged and attach new evidence for each repaired finding.
 
 Release record:
 
 | Field | Value to record |
 |---|---|
-| Date and responsible reviewer | 3 November 2026 (NZDT), Kexin Li; prepared with Claude Code |
-| Commit / working-tree state | `821ed00` on `main` plus the 1.2.1 version bump, `metadata/version/1.2.1` and this record |
+| Date and responsible reviewer | 9 November 2026 (NZDT), Kexin Li; prepared with Claude Code |
+| Commit / working-tree state | `06cc89b` on `main` (the Kerb redesign) plus the 2.0 (7) release changes: version bump, the shared bin row's accessibility fix, the rewritten store screenshot tests, `metadata/version/2.0`, `docs/store-listing-2.0.md`, `docs/store-assets/2.0` and this record |
 | Generated project / tool versions | XcodeGen from `project.yml`; Xcode 26.3 (iOS 26.2 SDK) on macOS 26; asc CLI 6.3.0 |
-| Archive version and build | 1.2.1 (5), archived from a Release build with automatic development signing (`DEVELOPMENT_TEAM` passed on the command line), exported with manual Apple Distribution signing and the "Bin Day NZ App Store 2026-11-02" / "Bin Day NZ Widget App Store 2026-11-02" profiles (App Groups and Time Sensitive Notifications verified in the export summary, `get-task-allow` false) |
-| Devices and OS versions | Unit tests on the iPhone 17 Pro simulator (iOS 26.2); notification snooze action and refresh behaviour exercised by hand on the same simulator; no physical-device run and no UI-test run recorded for this build |
-| Automated results and screenshots | 42 unit tests pass (2 skipped by design); the new strings were reviewed per language against the catalog; store screenshots are the 1.2 set |
-| Remaining limitations and decision | Build 5 uploaded, processed VALID with export compliance exempt, attached to App Store version 1.2.1 (`3a9904f8…`), readiness validation clean with two advisories (SDK version not reported by the API; App Privacy publish state not verifiable via API). Tap-to-open from a notification was not exercised on the simulator. Submitted for review on 3 November 2026 (NZDT) with the owner's go-ahead: review submission `124ca18c-337b-4f9d-ad49-70a102945555`, version state WAITING_FOR_REVIEW. |
+| Archive version and build | 2.0 (7), minimum iOS 26.0, archived from a Release build with automatic development signing (`DEVELOPMENT_TEAM` on the command line), exported with manual Apple Distribution signing and the "Bin Day NZ App Store 2026-11-02" / "Bin Day NZ Widget App Store 2026-11-02" profiles (App Group and Time Sensitive Notifications in the distribution summary, `get-task-allow` false). Build 6 (2.0) was uploaded earlier the same evening and left unused: it carried a doubled VoiceOver label on the editor's bin toggles |
+| Devices and OS versions | Kerb build verified on iPhone 17 Pro, 17 Pro Max, 17, Air, 16e and iPad Pro 11-inch simulators (iOS 26.2) in light and dark, default, XXXL and accessibility text sizes, English and Simplified Chinese; store captures on iPhone 17 Pro Max and iPad Pro 13-inch; medium Home Screen widget checked on the 17 Pro Max with an entitled simulator build; no physical-device run |
+| Automated results and screenshots | 61 unit tests pass (2 skipped by design) on the build-7 code; localisation check passes; `testCaptureStoreScreenshots` passes on iPhone and iPad and `testCaptureExtraScreenshots` on iPhone; 9 screenshots per iPhone set (6.9 and 6.5 inch) and 7 on iPad, all COMPLETE on version 2.0 |
+| Remaining limitations and decision | Build 7 processed VALID with export compliance exempt and attached to App Store version 2.0 (`aa05ff5a…`); readiness validation clean after the keyword fix, with two advisories (SDK 27 required from April 2027; App Privacy publish state not verifiable via API). Reduce Motion, VoiceOver end to end and notification delivery on a device were not exercised; the iPad dark capture could not be taken under XCUITest. Submitted for review on 9 November 2026 (NZDT) at the owner's request: review submission `68a74c06-96e9-4598-be58-ac64345f93e0`, version state WAITING_FOR_REVIEW, release type after approval. |
 
 ## Build, signing and metadata
 
-- [ ] Generate from `project.yml`; confirm generation does not introduce unexplained configuration drift. Both app and widget use version 1.2.1/build 5, family 1,2 and the expected App Group.
+- [ ] Generate from `project.yml`; confirm generation does not introduce unexplained configuration drift. Both app and widget use version 2.0/build 7, family 1,2 and the expected App Group.
 - [ ] Build and run unit/UI tests on an isolated simulator. Verify shared scheme target membership and bundled resources, including permission translations and app/widget privacy manifests.
 - [ ] Produce a signed release archive. Inspect the actual archive's version, device family, entitlements, required-reason declarations and privacy report; simulator signing bypasses do not establish this.
 - [ ] Check latest App Store processing/validation requirements before upload. Record the result only after a real validation. No upload or submission is implied by checking this document.
@@ -25,7 +25,8 @@ Release record:
 ## Schedule correctness and data safety
 
 - [ ] Compare user-entered exact-property schedules with current official information for public sample addresses: ordinary street, unit, ambiguous address, service boundary and unsupported/private arrangement. Record source URLs and time checked; do not store participants' addresses in the report.
-- [ ] Failed address search and ambiguous map matches do not produce an inferred schedule. The app does not claim automatic Council lookup; user-confirmed schedules are clearly identified and editable.
+- [ ] Failed address search, councils without open data and locations in no collection area do not produce an inferred schedule. Drafts from council open data name their source, are marked when near an area boundary, and must be confirmed before Continue or Save. User-confirmed schedules are clearly identified and editable.
+- [ ] Refresh the council open data with `scripts/build-collection-areas.py` and review its summary and the diff (see [collection-area data](collection-area-data.md)). Check one public sample property per council against the council's own information. If the build stops because a council calendar has ended (Waimakariri's on 31 December 2026), check the council's new calendar before updating `valid_until`.
 - [ ] Check every bin independently: weekly/fortnightly, distinct weekdays, next-date anchor, change to another frequency, and one-off skipped/moved collection. Confirm dates agree across Today, Schedule, pending reminders, widget and calendar.
 - [ ] Check 14-day spacing across December–January, a 53-week year, different device locales, NZ daylight saving and travel to a different timezone. Collection dates retain the service timezone's meaning.
 - [ ] Check source changes and holiday/disruption exceptions. Confirm they alter only intended occurrences and do not redefine the permanent weekday. Use a current official source; do not infer a national rule from a holiday name.

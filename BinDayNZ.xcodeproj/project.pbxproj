@@ -8,67 +8,109 @@
 
 /* Begin PBXBuildFile section */
 		0004423F17556AD9CDC23E2D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3658B5D07D5553171D68A9DB /* SettingsView.swift */; };
+		005768F009851AD6C910EE63 /* SortUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9D2A87441B1784FEDBB1C0E /* SortUITests.swift */; };
+		00D2C01EA4252670904BDE8A /* AucklandCollectionSearchAddressTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F304410A3719ABECCE4E662F /* AucklandCollectionSearchAddressTests.swift */; };
 		0114F0D655C6F1879C080AB0 /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7157F17A5CE0322C0CA1E323 /* LanguageManager.swift */; };
 		01F5CEE516EBAE5223E9E109 /* DateLabels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0908BEAAC5D1B3AE07FB13E0 /* DateLabels.swift */; };
 		04248346A5F79AE0746DC10B /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28296697ED8CE2E0779EA0A8 /* WidgetViews.swift */; };
 		0451D5F0A043DDACDCABEB7D /* OnboardingContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40BA1B37C5F1B9EAAFFD0CE4 /* OnboardingContainerView.swift */; };
+		0695D70C081F53E6D7CE7968 /* SortVerdict.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39980DF81328919191ED54D8 /* SortVerdict.swift */; };
 		071B6BBDAA0228FF4711FE10 /* TodayCopyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF901131A23C635AF7BA961B /* TodayCopyTests.swift */; };
 		0C474BF13A5A244D1F7E0B48 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BCC21ECE7D810346CBE6350A /* PrivacyInfo.xcprivacy */; };
 		0DF140FD8725EBD5A591685A /* AddressSearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E9F90236ACD3D623964FF56 /* AddressSearchView.swift */; };
+		12CFE98D099F237849C5221A /* lens-samples.json in Resources */ = {isa = PBXBuildFile; fileRef = 9AB2F456A05617C1BF560F82 /* lens-samples.json */; };
 		12FA7B0973F3FABD9268C9AD /* ScheduleEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FF0B056C382561CEED2F5B9 /* ScheduleEngine.swift */; };
+		1509E8372A26C3E7690BE7A4 /* collection-areas-waimakariri-district-council.json in Resources */ = {isa = PBXBuildFile; fileRef = D67B7B3F77049F73A64AC9F8 /* collection-areas-waimakariri-district-council.json */; };
+		17F09A497FCF4B05650EEC42 /* collection-areas-carterton-district-council.json in Resources */ = {isa = PBXBuildFile; fileRef = EF1AFAD3D3BC1F94FBB26A16 /* collection-areas-carterton-district-council.json */; };
 		1B0C7355FEB1C1721C6E7D79 /* ScheduleCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69E0EBAE77BB08142AAE2BA3 /* ScheduleCoordinator.swift */; };
+		1B280A6FA182874A093904F8 /* collection-areas-gisborne-district-council.json in Resources */ = {isa = PBXBuildFile; fileRef = E80A9774AC53E78197E863B1 /* collection-areas-gisborne-district-council.json */; };
 		1C24FE63A7D2C20742A79317 /* ChangeAddressMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFBEC462C449EA3CF1E9DFB8 /* ChangeAddressMapTests.swift */; };
 		1E80945FBB5B98372C0F03C7 /* AppLanguageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE056C6AE9E1CF7CE1E839D6 /* AppLanguageTests.swift */; };
 		21390720FA416AE319D0632C /* AddressSearchService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D40BE507B54DFE98CB54614 /* AddressSearchService.swift */; };
+		230D5CD8E7F0E643C1DA1F94 /* CameraFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC924B8B54BC018C5EB6C9D4 /* CameraFeed.swift */; };
 		256655519CAF4EBD6057687F /* ManualScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E18EB3CD492EB680A9ED55C5 /* ManualScheduleView.swift */; };
 		25DD0C6D7435B3873ABE4EA3 /* CollectionZone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E642DD6D95F4AFE57B88231 /* CollectionZone.swift */; };
+		2779CC736C00631557437A56 /* LensDebug.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2860752F7CD0DB2975E5A5D7 /* LensDebug.swift */; };
 		2A010B55BC90837D0A87FD55 /* UpcomingCollection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 054562B446E399A964099556 /* UpcomingCollection.swift */; };
+		2E145840C9F377A1E7AE52AA /* collection-areas-gore-district-council.json in Resources */ = {isa = PBXBuildFile; fileRef = 8C73A93737EF13D7C40AFD33 /* collection-areas-gore-district-council.json */; };
+		32394D5831F45012B338FF4A /* collection-areas-new-plymouth-district-council.json in Resources */ = {isa = PBXBuildFile; fileRef = 3F021181966AB882027FD45A /* collection-areas-new-plymouth-district-council.json */; };
 		323A0BE16180FB1FE1A2824F /* BinLidChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9D69FD1E036E43AB38AD2A2 /* BinLidChip.swift */; };
+		34282085CB2A9E185946B820 /* collection-areas-taupo-district-council.json in Resources */ = {isa = PBXBuildFile; fileRef = 184F737944A1F1B3D49445DC /* collection-areas-taupo-district-council.json */; };
 		347B9A1222CE6D6BAAF85456 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5698D8DCD1882DD90766D371 /* Palette.swift */; };
 		34F75880C2A6017933935E3D /* ScheduleMonthGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59E680EC9E02B006FF141F45 /* ScheduleMonthGrid.swift */; };
 		37983968D045BF4BB40D50D6 /* CollectionSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9A60E42058263ACDAEBFB1 /* CollectionSchedule.swift */; };
 		3998D1D53B3A8FF746BA0411 /* BinDayNZApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C602DACDBD7E8EE18AE3CE8 /* BinDayNZApp.swift */; };
 		3A8E7C2D7F9A342E48F9A9C6 /* TodayCopy.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2313B31122BB5EE0EC50B4E /* TodayCopy.swift */; };
 		3CFC545E5BD0EE6E346A8732 /* YouTubePlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 884D920A1591CACFDFC73236 /* YouTubePlayerView.swift */; };
+		40732A4954ABE30A92AE4B43 /* AddressScheduleService.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACBD6C236EB787CBF3660D28 /* AddressScheduleService.swift */; };
 		42BFF99613C3E137A13D7F90 /* Kit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6258BA384EB28279D1426BF9 /* Kit.swift */; };
 		46D932F39372EE31B4918ACF /* CollectionBinRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A21112579EC0E296A4B2C459 /* CollectionBinRow.swift */; };
 		480598E301C3D1C0D766BA2B /* CouncilPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8F7738B97E9A3EEFC2FB40 /* CouncilPickerView.swift */; };
 		4BB0E3D5331AA395E142D447 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04FD07FF4983F4C665BB7129 /* NotificationService.swift */; };
+		4D31713FA9E98533C6E839F0 /* collection-areas-palmerston-north-city-council.json in Resources */ = {isa = PBXBuildFile; fileRef = 814095DA2340DD8EC5D2620A /* collection-areas-palmerston-north-city-council.json */; };
+		4E52341AA98252E3D41371FA /* SavedScheduleProposalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CFBA6B5868613F918CCF212 /* SavedScheduleProposalTests.swift */; };
+		51266204139557D7C053B5D7 /* lens-sample-phone-cutout.png in Resources */ = {isa = PBXBuildFile; fileRef = 5BDADAAF40BBB840B38E4871 /* lens-sample-phone-cutout.png */; };
+		5148A3D53AB75962B8DB152D /* collection-area-sources.json in Resources */ = {isa = PBXBuildFile; fileRef = BF68B08B4F4C6EFC4F8C4A3C /* collection-area-sources.json */; };
 		51E88D8772113FE1D335DA06 /* LidSphere.swift in Sources */ = {isa = PBXBuildFile; fileRef = E89BAF90AD62A0E498A31D3C /* LidSphere.swift */; };
 		528B42112604697BB537FC75 /* ShareAndHolidayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0FA664B09ED906518E27A3 /* ShareAndHolidayTests.swift */; };
 		558AB47D183F2DF406216976 /* ReminderEnhancementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97A1B03B3421B25702E9F341 /* ReminderEnhancementTests.swift */; };
+		5B68BBED03C469AF6F7FE58C /* collection-areas-invercargill-city-council.json in Resources */ = {isa = PBXBuildFile; fileRef = B25F482F4BDD3E05AE011BBE /* collection-areas-invercargill-city-council.json */; };
 		6103DBBF6E20E6A502D78C47 /* CollectionZone.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E642DD6D95F4AFE57B88231 /* CollectionZone.swift */; };
+		63DC3E71900FCE7EB285032C /* AddressScheduleServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4355B5548204AFFEA69E59F9 /* AddressScheduleServiceTests.swift */; };
+		646B3F6EA22E7AE87292C2F0 /* AucklandCollectionDateParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 079CAF2D6F56AF6AFC6E8AC7 /* AucklandCollectionDateParser.swift */; };
+		69C6BB8CEDEB0BE714A3D267 /* AucklandCollectionNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DD1642B4F5864E712F35309 /* AucklandCollectionNavigation.swift */; };
+		6D75C52080C9F5422ACDEFDF /* SortViewfinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 616FB58120B9A77C14374AA0 /* SortViewfinder.swift */; };
+		704E5D99E1247F3942F8E2D6 /* collection-areas-masterton-district-council.json in Resources */ = {isa = PBXBuildFile; fileRef = 57BC2BC0FD91AFBB26D6FC45 /* collection-areas-masterton-district-council.json */; };
 		7528902A079CCB4181E8F94C /* PrivacyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0634A68C6DBF935F256A55F /* PrivacyView.swift */; };
 		7A894C26C76B3556671760F1 /* SetupCompleteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB730791D2782DB4D6393E38 /* SetupCompleteView.swift */; };
+		7A996016E6407D3E8EA4D1A7 /* lens-sample-jar.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 84C4C2325F3919D5D8BE708B /* lens-sample-jar.jpg */; };
 		7B19D4D5D72E811AA5C1D70A /* BinDayNZWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4C1D865B0B57CE06228046D6 /* BinDayNZWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7B71502C2F327F1C809A7FA8 /* AucklandCollectionLookupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7048A82A9868744584EFEAE7 /* AucklandCollectionLookupView.swift */; };
 		7E5C9DBF9DC8F2D3B1B73D06 /* BinDayNZWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2981DA82CD2DF9EC4C3FB889 /* BinDayNZWidget.swift */; };
+		8087134E7FFEF5CA0955176D /* lens-sample-scraps.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 6514131DFE70C8F8ECBFBC2A /* lens-sample-scraps.jpg */; };
 		85D00E3C21B3651361571A6C /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = E933392050D92A2A4AAC3C67 /* UserProfile.swift */; };
+		87FAC0E29F8A26937F7BD4EA /* SavedScheduleProposal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E4C5D32EAA44582DCABC7A4 /* SavedScheduleProposal.swift */; };
 		880D8FAD10452DE547B081F8 /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7157F17A5CE0322C0CA1E323 /* LanguageManager.swift */; };
 		8976F901A954C1E9EA5E747C /* UpcomingCollection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 054562B446E399A964099556 /* UpcomingCollection.swift */; };
+		89D8C8677E2E879A57D50212 /* AucklandCollectionNavigationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DE966A723E8CEAC11CACB9D /* AucklandCollectionNavigationTests.swift */; };
+		9550C8F6D198385AC3398C91 /* SortTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54126D41F12A0431C8CA1935 /* SortTests.swift */; };
 		95DE6BE377D626897882D4B7 /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCF0EBB5534BAAFC527436D4 /* CalendarService.swift */; };
 		9BD9520754680318012F43CC /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3171925657295B428771F83D /* PrivacyInfo.xcprivacy */; };
 		9C0CFC0ECCF7562C5C5429E1 /* CouncilVideoSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = E093EB91CCDBD767713116CE /* CouncilVideoSection.swift */; };
 		9C201D63962ABA47C85F09E9 /* BinType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F63FC860715FB04548D4018 /* BinType.swift */; };
 		9F5164613747F9C8B43B76EC /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB6B8C4E189BA79D65E3679 /* ContentView.swift */; };
+		9FCE4427929EED915F5627FC /* SortModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8D735C06E96048E2ED67E94 /* SortModel.swift */; };
 		9FE0E42535485DF2803A6762 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B45C863FE587028BF51C7AF1 /* Localizable.xcstrings */; };
 		A11D38F256991120E1CFF3BE /* OnboardingFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2C01CBED6D096060B0AD672 /* OnboardingFlowUITests.swift */; };
 		A3C9FF54690FC1B5DAB50A8F /* IconographyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F3FF0D355A1E34BC674B9A9 /* IconographyTests.swift */; };
+		A44B66389112857A419CF8D0 /* lens-sample-mug.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 8D46DC99732FF4E4132773C2 /* lens-sample-mug.jpg */; };
 		A925571945FBC88DF949F057 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0540C34F907DEA5778E8B893 /* LocationManager.swift */; };
 		A9F7C322F30F2C4803D33506 /* ScheduleLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6AD307241E49D968781AF04 /* ScheduleLink.swift */; };
 		AABF4FF329E8231AC9EE4ABF /* HowItWorksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D178E60E1478050531170C3 /* HowItWorksView.swift */; };
+		AACF6067DE4439706E17A5AE /* lens-sample-bag.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 95FB3F9A7C44C91D76E7E7D9 /* lens-sample-bag.jpg */; };
+		AC16C5784CCB5367A332A53E /* lens-sample-jar-cutout.png in Resources */ = {isa = PBXBuildFile; fileRef = 356D3713EEC862D656497906 /* lens-sample-jar-cutout.png */; };
 		AD7004DE7774053C40C2D0C1 /* BinLidChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9D69FD1E036E43AB38AD2A2 /* BinLidChip.swift */; };
 		AF093EA9D9213A0FB4F89101 /* HolidayShiftCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90A1F005CB4FAB53B19D9715 /* HolidayShiftCard.swift */; };
+		AF3E87556DC81E6C17BFA4BD /* AucklandCollectionDateParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B938A48B1EAC21BC03F5979 /* AucklandCollectionDateParserTests.swift */; };
 		B183C1B5DF59057C379EDB41 /* CalendarSafetyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96436C5B41C44A9334497A0B /* CalendarSafetyTests.swift */; };
 		B1F70522EB5F06CEE21501BD /* DataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8198819FA539DE5E1BC01095 /* DataService.swift */; };
+		B427F0979351B9A642CC29C5 /* lens-sample-mug-cutout.png in Resources */ = {isa = PBXBuildFile; fileRef = 718DEDCAF282479CE381A9B9 /* lens-sample-mug-cutout.png */; };
+		B47C38C7EE44F2DD81403EB2 /* collection-areas-christchurch-city-council.json in Resources */ = {isa = PBXBuildFile; fileRef = ABB560C4F06D77607A946BEC /* collection-areas-christchurch-city-council.json */; };
 		B4C0C455DCBB815C05B02D22 /* BinProp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 009FA1F35A9518D26017ABF0 /* BinProp.swift */; };
+		B97A5D517F1857D6A24B05E4 /* collection-areas-southland-district-council.json in Resources */ = {isa = PBXBuildFile; fileRef = C698FDCC9D05CC99DEAE2827 /* collection-areas-southland-district-council.json */; };
 		BDD30DF0BB1711A3B463CDD8 /* DebugSeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8B683AB63A49A4199B7F282 /* DebugSeed.swift */; };
+		BE54BC9BC2D2FBA5BD5A07F6 /* SortView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9793AC776B7BFDFB227AA2B6 /* SortView.swift */; };
 		BFFC5FAD2BAFEABCB616C728 /* GuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 847ABA18E44D6C3F6098177D /* GuideView.swift */; };
 		C007FEF2D733813801F2CA24 /* SafariView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61D0140EEFE5E60E4F90F16E /* SafariView.swift */; };
 		C138C2FD20270D69E1722945 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5698D8DCD1882DD90766D371 /* Palette.swift */; };
+		C17F1ACDBDFB455AC3BD011C /* collection-areas-marlborough-district-council.json in Resources */ = {isa = PBXBuildFile; fileRef = 51A9B02DFF5A554BE77C61CE /* collection-areas-marlborough-district-council.json */; };
 		C239A772D542C2F70232AB1A /* NotificationSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81D767777DC0FBB857780378 /* NotificationSetupView.swift */; };
+		C2EA1958C60ECDE587E28F49 /* lens-sample-phone.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 5CB5CAEE49B5912F7B4A7C2A /* lens-sample-phone.jpg */; };
 		C37045B3C522A702F9D5C9B2 /* CouncilDirectoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBEEB08A26009D0AB989A996 /* CouncilDirectoryTests.swift */; };
+		C60D5B3E1ACA92379937F8A7 /* AcknowledgementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31D2EFF661E5B0623D9FF016 /* AcknowledgementsView.swift */; };
 		C6F3F62A522E4844B4BEDE9F /* ChangeAddressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 795E5ABEDEE853158CDDD5A6 /* ChangeAddressView.swift */; };
 		C7C7E62F89F506DDAF218CE3 /* BinType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F63FC860715FB04548D4018 /* BinType.swift */; };
+		CDD5AFA85759487C4E7C5752 /* lens-sample-bag-cutout.png in Resources */ = {isa = PBXBuildFile; fileRef = 8F77754804161E36ABFE8BD4 /* lens-sample-bag-cutout.png */; };
 		CFFE3D3C3ED24C67DD261848 /* HolidayShiftService.swift in Sources */ = {isa = PBXBuildFile; fileRef = E28D09925A02318365407402 /* HolidayShiftService.swift */; };
 		D3ADB5AA57A69C0FFBDAAFFB /* Council.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6CAC95B09A5F5A84E48D8E5 /* Council.swift */; };
 		D3D97E7763801229DBA16BF3 /* WidgetDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 640F8E851134A06FD1218E62 /* WidgetDataService.swift */; };
@@ -77,16 +119,22 @@
 		E61055A92FD976DE88D302F6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 079C527AB8285CC13EC2D3A9 /* Assets.xcassets */; };
 		E67835E50514A813A8D17FC9 /* ManualScheduleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D876C6B543CB4D429F85BD0 /* ManualScheduleTests.swift */; };
 		E8645849DF33D38465AADC89 /* WidgetSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24547698AABA70EF5702D8A3 /* WidgetSnapshotTests.swift */; };
+		E8CCC085EAC8F231A36F0E55 /* lens-sample-scraps-cutout.png in Resources */ = {isa = PBXBuildFile; fileRef = 70C0512C7C3712F213A96F26 /* lens-sample-scraps-cutout.png */; };
 		E8FA19E1927D8ED6A6DA7932 /* BinGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DD0C180D336009DE61F12AE /* BinGuide.swift */; };
 		EA7820F4901348315E0D3725 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E6C07D04B413ED8137B3343 /* AppTheme.swift */; };
 		EA81FACE880924D030FBE7D9 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 86F7B1F948D914CDE091F64F /* InfoPlist.strings */; };
 		EC09FDB1E7EC75E002AE37B4 /* ScheduleStreet.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4E03DBCDBD6DF7833F69488 /* ScheduleStreet.swift */; };
 		ED2D6A5ABFE81D0E72A5614C /* ScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B371A2E571D2CC3555A5DE94 /* ScheduleView.swift */; };
+		EDB0E9D809B1FE5ECEE07D72 /* SortListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72DBF0DA492FAE2817D1E4F9 /* SortListView.swift */; };
 		EF95AB3A0CAE75F1B869E823 /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEA913875AAEC620CA5267BA /* WelcomeView.swift */; };
 		F27899553DB96EEBD87C63E5 /* ScheduleEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FF0B056C382561CEED2F5B9 /* ScheduleEngine.swift */; };
+		F2AE9E18952B0CD193DB8766 /* collection-areas-south-wairarapa-district-council.json in Resources */ = {isa = PBXBuildFile; fileRef = 22782EB4369A060F7A02F9DE /* collection-areas-south-wairarapa-district-council.json */; };
 		F302A5BD9A2BB1880C66AD03 /* DayDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0F20DCC9FBE0B29A2E92F0 /* DayDetailView.swift */; };
 		F3230EA3CA669877DCE2B77F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B45C863FE587028BF51C7AF1 /* Localizable.xcstrings */; };
+		F3A3605628A70314A25C1DCA /* ScheduleEntryActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F026E26CCA2DCDFDD36EAB4 /* ScheduleEntryActions.swift */; };
 		F4175D47E6CCEF59F3797F22 /* CollectionSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9A60E42058263ACDAEBFB1 /* CollectionSchedule.swift */; };
+		F7B4C311FB121B59A4ABB88C /* SortStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64ACE3FFE41E90C240C46155 /* SortStyle.swift */; };
+		F7D0DE8FCC85456526201963 /* LensCore in Frameworks */ = {isa = PBXBuildFile; productRef = C571352237A95E119A45AB46 /* LensCore */; };
 		FA745671EE3F3096B4BE4441 /* GuidePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 968C2DECE2A72E288C60E31D /* GuidePage.swift */; };
 		FCEA0704DCEF8BE11CBF8C19 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5212870E41E8360D0D4DE7B /* TodayView.swift */; };
 		FD7538A49CCBE33E7816C451 /* VideoSourceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C219D3CD620B17D6E4E3B1F /* VideoSourceTests.swift */; };
@@ -136,93 +184,154 @@
 		0540C34F907DEA5778E8B893 /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		054562B446E399A964099556 /* UpcomingCollection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingCollection.swift; sourceTree = "<group>"; };
 		079C527AB8285CC13EC2D3A9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		079CAF2D6F56AF6AFC6E8AC7 /* AucklandCollectionDateParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AucklandCollectionDateParser.swift; sourceTree = "<group>"; };
 		0908BEAAC5D1B3AE07FB13E0 /* DateLabels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateLabels.swift; sourceTree = "<group>"; };
 		0AEB2B82BAD9A55AC1E5B270 /* hi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = hi; path = hi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		0DD0C180D336009DE61F12AE /* BinGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinGuide.swift; sourceTree = "<group>"; };
+		184F737944A1F1B3D49445DC /* collection-areas-taupo-district-council.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "collection-areas-taupo-district-council.json"; sourceTree = "<group>"; };
+		1DE966A723E8CEAC11CACB9D /* AucklandCollectionNavigationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AucklandCollectionNavigationTests.swift; sourceTree = "<group>"; };
 		200AC701D54B7779047D39B4 /* StoreScreenshotUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreScreenshotUITests.swift; sourceTree = "<group>"; };
+		22782EB4369A060F7A02F9DE /* collection-areas-south-wairarapa-district-council.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "collection-areas-south-wairarapa-district-council.json"; sourceTree = "<group>"; };
 		24547698AABA70EF5702D8A3 /* WidgetSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshotTests.swift; sourceTree = "<group>"; };
 		28296697ED8CE2E0779EA0A8 /* WidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViews.swift; sourceTree = "<group>"; };
+		2860752F7CD0DB2975E5A5D7 /* LensDebug.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LensDebug.swift; sourceTree = "<group>"; };
 		2981DA82CD2DF9EC4C3FB889 /* BinDayNZWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinDayNZWidget.swift; sourceTree = "<group>"; };
 		2C219D3CD620B17D6E4E3B1F /* VideoSourceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoSourceTests.swift; sourceTree = "<group>"; };
 		2D876C6B543CB4D429F85BD0 /* ManualScheduleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualScheduleTests.swift; sourceTree = "<group>"; };
+		2DD1642B4F5864E712F35309 /* AucklandCollectionNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AucklandCollectionNavigation.swift; sourceTree = "<group>"; };
 		2E9F90236ACD3D623964FF56 /* AddressSearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressSearchView.swift; sourceTree = "<group>"; };
 		2FF0B056C382561CEED2F5B9 /* ScheduleEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleEngine.swift; sourceTree = "<group>"; };
 		3171925657295B428771F83D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		31D2EFF661E5B0623D9FF016 /* AcknowledgementsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AcknowledgementsView.swift; sourceTree = "<group>"; };
+		356D3713EEC862D656497906 /* lens-sample-jar-cutout.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "lens-sample-jar-cutout.png"; sourceTree = "<group>"; };
 		3658B5D07D5553171D68A9DB /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		39980DF81328919191ED54D8 /* SortVerdict.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortVerdict.swift; sourceTree = "<group>"; };
 		3E7F1DE590C656A3B5B1C84F /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		3F021181966AB882027FD45A /* collection-areas-new-plymouth-district-council.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "collection-areas-new-plymouth-district-council.json"; sourceTree = "<group>"; };
 		3F8F7738B97E9A3EEFC2FB40 /* CouncilPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouncilPickerView.swift; sourceTree = "<group>"; };
 		40BA1B37C5F1B9EAAFFD0CE4 /* OnboardingContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingContainerView.swift; sourceTree = "<group>"; };
+		4355B5548204AFFEA69E59F9 /* AddressScheduleServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressScheduleServiceTests.swift; sourceTree = "<group>"; };
 		4C1D865B0B57CE06228046D6 /* BinDayNZWidgetExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = BinDayNZWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		4D178E60E1478050531170C3 /* HowItWorksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HowItWorksView.swift; sourceTree = "<group>"; };
+		51A9B02DFF5A554BE77C61CE /* collection-areas-marlborough-district-council.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "collection-areas-marlborough-district-council.json"; sourceTree = "<group>"; };
+		54126D41F12A0431C8CA1935 /* SortTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortTests.swift; sourceTree = "<group>"; };
 		5698D8DCD1882DD90766D371 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		57BC2BC0FD91AFBB26D6FC45 /* collection-areas-masterton-district-council.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "collection-areas-masterton-district-council.json"; sourceTree = "<group>"; };
 		59E680EC9E02B006FF141F45 /* ScheduleMonthGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleMonthGrid.swift; sourceTree = "<group>"; };
+		5BDADAAF40BBB840B38E4871 /* lens-sample-phone-cutout.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "lens-sample-phone-cutout.png"; sourceTree = "<group>"; };
+		5CB5CAEE49B5912F7B4A7C2A /* lens-sample-phone.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "lens-sample-phone.jpg"; sourceTree = "<group>"; };
+		5CFBA6B5868613F918CCF212 /* SavedScheduleProposalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedScheduleProposalTests.swift; sourceTree = "<group>"; };
 		5E0FA664B09ED906518E27A3 /* ShareAndHolidayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareAndHolidayTests.swift; sourceTree = "<group>"; };
 		5F3FF0D355A1E34BC674B9A9 /* IconographyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconographyTests.swift; sourceTree = "<group>"; };
 		608758E1855EB60D44D82BC4 /* BinDayNZUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BinDayNZUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		616FB58120B9A77C14374AA0 /* SortViewfinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortViewfinder.swift; sourceTree = "<group>"; };
 		61D0140EEFE5E60E4F90F16E /* SafariView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariView.swift; sourceTree = "<group>"; };
 		6258BA384EB28279D1426BF9 /* Kit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Kit.swift; sourceTree = "<group>"; };
 		640F8E851134A06FD1218E62 /* WidgetDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetDataService.swift; sourceTree = "<group>"; };
+		64ACE3FFE41E90C240C46155 /* SortStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortStyle.swift; sourceTree = "<group>"; };
+		6514131DFE70C8F8ECBFBC2A /* lens-sample-scraps.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "lens-sample-scraps.jpg"; sourceTree = "<group>"; };
 		69E0EBAE77BB08142AAE2BA3 /* ScheduleCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleCoordinator.swift; sourceTree = "<group>"; };
 		6B683F8B64C16CA4A575FD6B /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		6B938A48B1EAC21BC03F5979 /* AucklandCollectionDateParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AucklandCollectionDateParserTests.swift; sourceTree = "<group>"; };
 		6D40BE507B54DFE98CB54614 /* AddressSearchService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressSearchService.swift; sourceTree = "<group>"; };
+		7048A82A9868744584EFEAE7 /* AucklandCollectionLookupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AucklandCollectionLookupView.swift; sourceTree = "<group>"; };
+		70C0512C7C3712F213A96F26 /* lens-sample-scraps-cutout.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "lens-sample-scraps-cutout.png"; sourceTree = "<group>"; };
 		7157F17A5CE0322C0CA1E323 /* LanguageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageManager.swift; sourceTree = "<group>"; };
+		718DEDCAF282479CE381A9B9 /* lens-sample-mug-cutout.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "lens-sample-mug-cutout.png"; sourceTree = "<group>"; };
+		72DBF0DA492FAE2817D1E4F9 /* SortListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortListView.swift; sourceTree = "<group>"; };
 		795E5ABEDEE853158CDDD5A6 /* ChangeAddressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeAddressView.swift; sourceTree = "<group>"; };
 		7C602DACDBD7E8EE18AE3CE8 /* BinDayNZApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinDayNZApp.swift; sourceTree = "<group>"; };
+		7C9CF2252F519302DED2464C /* LensCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LensCore; path = Packages/LensCore; sourceTree = SOURCE_ROOT; };
+		7E4C5D32EAA44582DCABC7A4 /* SavedScheduleProposal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedScheduleProposal.swift; sourceTree = "<group>"; };
 		7E9A60E42058263ACDAEBFB1 /* CollectionSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionSchedule.swift; sourceTree = "<group>"; };
 		7F63FC860715FB04548D4018 /* BinType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinType.swift; sourceTree = "<group>"; };
+		814095DA2340DD8EC5D2620A /* collection-areas-palmerston-north-city-council.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "collection-areas-palmerston-north-city-council.json"; sourceTree = "<group>"; };
 		8198819FA539DE5E1BC01095 /* DataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataService.swift; sourceTree = "<group>"; };
 		81D767777DC0FBB857780378 /* NotificationSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationSetupView.swift; sourceTree = "<group>"; };
 		847ABA18E44D6C3F6098177D /* GuideView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideView.swift; sourceTree = "<group>"; };
+		84C4C2325F3919D5D8BE708B /* lens-sample-jar.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "lens-sample-jar.jpg"; sourceTree = "<group>"; };
 		881E295227E8406F355D323A /* BinDayNZWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BinDayNZWidgetExtension.entitlements; sourceTree = "<group>"; };
 		884D920A1591CACFDFC73236 /* YouTubePlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubePlayerView.swift; sourceTree = "<group>"; };
 		89082F8E583F74FDFABA0610 /* mi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = mi; path = mi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		8C73A93737EF13D7C40AFD33 /* collection-areas-gore-district-council.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "collection-areas-gore-district-council.json"; sourceTree = "<group>"; };
+		8D46DC99732FF4E4132773C2 /* lens-sample-mug.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "lens-sample-mug.jpg"; sourceTree = "<group>"; };
 		8E642DD6D95F4AFE57B88231 /* CollectionZone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionZone.swift; sourceTree = "<group>"; };
+		8F026E26CCA2DCDFDD36EAB4 /* ScheduleEntryActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleEntryActions.swift; sourceTree = "<group>"; };
+		8F77754804161E36ABFE8BD4 /* lens-sample-bag-cutout.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "lens-sample-bag-cutout.png"; sourceTree = "<group>"; };
 		90A1F005CB4FAB53B19D9715 /* HolidayShiftCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayShiftCard.swift; sourceTree = "<group>"; };
+		95FB3F9A7C44C91D76E7E7D9 /* lens-sample-bag.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "lens-sample-bag.jpg"; sourceTree = "<group>"; };
 		96436C5B41C44A9334497A0B /* CalendarSafetyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarSafetyTests.swift; sourceTree = "<group>"; };
 		968C2DECE2A72E288C60E31D /* GuidePage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuidePage.swift; sourceTree = "<group>"; };
 		9704563038160A6E9F6D41C5 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		9793AC776B7BFDFB227AA2B6 /* SortView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortView.swift; sourceTree = "<group>"; };
 		97A1B03B3421B25702E9F341 /* ReminderEnhancementTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderEnhancementTests.swift; sourceTree = "<group>"; };
+		9AB2F456A05617C1BF560F82 /* lens-samples.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "lens-samples.json"; sourceTree = "<group>"; };
 		9E6C07D04B413ED8137B3343 /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
 		A21112579EC0E296A4B2C459 /* CollectionBinRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionBinRow.swift; sourceTree = "<group>"; };
 		A2C01CBED6D096060B0AD672 /* OnboardingFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingFlowUITests.swift; sourceTree = "<group>"; };
 		A8B683AB63A49A4199B7F282 /* DebugSeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugSeed.swift; sourceTree = "<group>"; };
+		A9D2A87441B1784FEDBB1C0E /* SortUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortUITests.swift; sourceTree = "<group>"; };
 		A9D69FD1E036E43AB38AD2A2 /* BinLidChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinLidChip.swift; sourceTree = "<group>"; };
+		ABB560C4F06D77607A946BEC /* collection-areas-christchurch-city-council.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "collection-areas-christchurch-city-council.json"; sourceTree = "<group>"; };
+		ACBD6C236EB787CBF3660D28 /* AddressScheduleService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddressScheduleService.swift; sourceTree = "<group>"; };
+		B25F482F4BDD3E05AE011BBE /* collection-areas-invercargill-city-council.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "collection-areas-invercargill-city-council.json"; sourceTree = "<group>"; };
 		B371A2E571D2CC3555A5DE94 /* ScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleView.swift; sourceTree = "<group>"; };
 		B45C863FE587028BF51C7AF1 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		B6AD307241E49D968781AF04 /* ScheduleLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleLink.swift; sourceTree = "<group>"; };
 		BBB6B8C4E189BA79D65E3679 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		BCC21ECE7D810346CBE6350A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		BCF0EBB5534BAAFC527436D4 /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarService.swift; sourceTree = "<group>"; };
+		BF68B08B4F4C6EFC4F8C4A3C /* collection-area-sources.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "collection-area-sources.json"; sourceTree = "<group>"; };
 		C2313B31122BB5EE0EC50B4E /* TodayCopy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayCopy.swift; sourceTree = "<group>"; };
 		C5212870E41E8360D0D4DE7B /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		C698FDCC9D05CC99DEAE2827 /* collection-areas-southland-district-council.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "collection-areas-southland-district-council.json"; sourceTree = "<group>"; };
 		CE056C6AE9E1CF7CE1E839D6 /* AppLanguageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLanguageTests.swift; sourceTree = "<group>"; };
 		CF901131A23C635AF7BA961B /* TodayCopyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayCopyTests.swift; sourceTree = "<group>"; };
+		D67B7B3F77049F73A64AC9F8 /* collection-areas-waimakariri-district-council.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "collection-areas-waimakariri-district-council.json"; sourceTree = "<group>"; };
 		DB0F20DCC9FBE0B29A2E92F0 /* DayDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDetailView.swift; sourceTree = "<group>"; };
 		DBEEB08A26009D0AB989A996 /* CouncilDirectoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouncilDirectoryTests.swift; sourceTree = "<group>"; };
 		E093EB91CCDBD767713116CE /* CouncilVideoSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CouncilVideoSection.swift; sourceTree = "<group>"; };
 		E18EB3CD492EB680A9ED55C5 /* ManualScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualScheduleView.swift; sourceTree = "<group>"; };
 		E28D09925A02318365407402 /* HolidayShiftService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HolidayShiftService.swift; sourceTree = "<group>"; };
 		E6CAC95B09A5F5A84E48D8E5 /* Council.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Council.swift; sourceTree = "<group>"; };
+		E80A9774AC53E78197E863B1 /* collection-areas-gisborne-district-council.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "collection-areas-gisborne-district-council.json"; sourceTree = "<group>"; };
 		E89BAF90AD62A0E498A31D3C /* LidSphere.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LidSphere.swift; sourceTree = "<group>"; };
+		E8D735C06E96048E2ED67E94 /* SortModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SortModel.swift; sourceTree = "<group>"; };
 		E933392050D92A2A4AAC3C67 /* UserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
 		E9EB0C7B256FD11353256705 /* BinDayNZTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BinDayNZTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EB730791D2782DB4D6393E38 /* SetupCompleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupCompleteView.swift; sourceTree = "<group>"; };
+		EF1AFAD3D3BC1F94FBB26A16 /* collection-areas-carterton-district-council.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "collection-areas-carterton-district-council.json"; sourceTree = "<group>"; };
 		EFBEC462C449EA3CF1E9DFB8 /* ChangeAddressMapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeAddressMapTests.swift; sourceTree = "<group>"; };
 		F0634A68C6DBF935F256A55F /* PrivacyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyView.swift; sourceTree = "<group>"; };
+		F304410A3719ABECCE4E662F /* AucklandCollectionSearchAddressTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AucklandCollectionSearchAddressTests.swift; sourceTree = "<group>"; };
 		F4E03DBCDBD6DF7833F69488 /* ScheduleStreet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleStreet.swift; sourceTree = "<group>"; };
 		F522FF296ECDC64EC334426E /* BinDayNZ.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BinDayNZ.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA21B9852D340BABF74AE5CC /* BinDayNZ.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BinDayNZ.entitlements; sourceTree = "<group>"; };
+		FC924B8B54BC018C5EB6C9D4 /* CameraFeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraFeed.swift; sourceTree = "<group>"; };
 		FEA913875AAEC620CA5267BA /* WelcomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9B75F4650B1DA3878109D403 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F7D0DE8FCC85456526201963 /* LensCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		097930F3C4810277FB11AD35 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				7048A82A9868744584EFEAE7 /* AucklandCollectionLookupView.swift */,
 				A9D69FD1E036E43AB38AD2A2 /* BinLidChip.swift */,
 				A21112579EC0E296A4B2C459 /* CollectionBinRow.swift */,
 				0908BEAAC5D1B3AE07FB13E0 /* DateLabels.swift */,
 				61D0140EEFE5E60E4F90F16E /* SafariView.swift */,
+				8F026E26CCA2DCDFDD36EAB4 /* ScheduleEntryActions.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -238,6 +347,14 @@
 			path = Today;
 			sourceTree = "<group>";
 		};
+		195E7DAF0ACAE04CB49AADAC /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				7C9CF2252F519302DED2464C /* LensCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
 		1AEE87681A4EEBB850B2FDE5 /* App */ = {
 			isa = PBXGroup;
 			children = (
@@ -245,6 +362,7 @@
 				7C602DACDBD7E8EE18AE3CE8 /* BinDayNZApp.swift */,
 				BBB6B8C4E189BA79D65E3679 /* ContentView.swift */,
 				A8B683AB63A49A4199B7F282 /* DebugSeed.swift */,
+				2860752F7CD0DB2975E5A5D7 /* LensDebug.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -274,13 +392,18 @@
 		23988F5EA8ADF4AA9F557F40 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				ACBD6C236EB787CBF3660D28 /* AddressScheduleService.swift */,
 				6D40BE507B54DFE98CB54614 /* AddressSearchService.swift */,
+				079CAF2D6F56AF6AFC6E8AC7 /* AucklandCollectionDateParser.swift */,
+				2DD1642B4F5864E712F35309 /* AucklandCollectionNavigation.swift */,
 				BCF0EBB5534BAAFC527436D4 /* CalendarService.swift */,
+				FC924B8B54BC018C5EB6C9D4 /* CameraFeed.swift */,
 				8198819FA539DE5E1BC01095 /* DataService.swift */,
 				E28D09925A02318365407402 /* HolidayShiftService.swift */,
 				7157F17A5CE0322C0CA1E323 /* LanguageManager.swift */,
 				0540C34F907DEA5778E8B893 /* LocationManager.swift */,
 				04FD07FF4983F4C665BB7129 /* NotificationService.swift */,
+				7E4C5D32EAA44582DCABC7A4 /* SavedScheduleProposal.swift */,
 				69E0EBAE77BB08142AAE2BA3 /* ScheduleCoordinator.swift */,
 				2FF0B056C382561CEED2F5B9 /* ScheduleEngine.swift */,
 				B6AD307241E49D968781AF04 /* ScheduleLink.swift */,
@@ -296,6 +419,7 @@
 				FA21B9852D340BABF74AE5CC /* BinDayNZ.entitlements */,
 				BCC21ECE7D810346CBE6350A /* PrivacyInfo.xcprivacy */,
 				1AEE87681A4EEBB850B2FDE5 /* App */,
+				4C5CFE81E27E7490B26FBAC2 /* DebugSamples */,
 				C7BD1FAB5DFFEE99CF7FC76C /* Design */,
 				D3AC5940B5E199A0E6047808 /* Models */,
 				4436AC25DBD30E5DB467459D /* Resources */,
@@ -322,6 +446,7 @@
 				D5596EAC169E6D60AAA54D00 /* Schedule */,
 				3A1AE344FA56F038FBA24E33 /* Settings */,
 				097930F3C4810277FB11AD35 /* Shared */,
+				CC5B1718AD7AB1489047746F /* Sort */,
 				11EE11D848FA3C927726EE5B /* Today */,
 			);
 			path = Views;
@@ -331,9 +456,28 @@
 			isa = PBXGroup;
 			children = (
 				B45C863FE587028BF51C7AF1 /* Localizable.xcstrings */,
+				744D0C90310D39D6DB3891E9 /* CollectionAreas */,
 				86F7B1F948D914CDE091F64F /* InfoPlist.strings */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		4C5CFE81E27E7490B26FBAC2 /* DebugSamples */ = {
+			isa = PBXGroup;
+			children = (
+				8F77754804161E36ABFE8BD4 /* lens-sample-bag-cutout.png */,
+				95FB3F9A7C44C91D76E7E7D9 /* lens-sample-bag.jpg */,
+				356D3713EEC862D656497906 /* lens-sample-jar-cutout.png */,
+				84C4C2325F3919D5D8BE708B /* lens-sample-jar.jpg */,
+				718DEDCAF282479CE381A9B9 /* lens-sample-mug-cutout.png */,
+				8D46DC99732FF4E4132773C2 /* lens-sample-mug.jpg */,
+				5BDADAAF40BBB840B38E4871 /* lens-sample-phone-cutout.png */,
+				5CB5CAEE49B5912F7B4A7C2A /* lens-sample-phone.jpg */,
+				70C0512C7C3712F213A96F26 /* lens-sample-scraps-cutout.png */,
+				6514131DFE70C8F8ECBFBC2A /* lens-sample-scraps.jpg */,
+				9AB2F456A05617C1BF560F82 /* lens-samples.json */,
+			);
+			path = DebugSamples;
 			sourceTree = "<group>";
 		};
 		54A2A6AC66FE11F4FFA5FD6F /* Onboarding */ = {
@@ -360,9 +504,31 @@
 			path = Guide;
 			sourceTree = "<group>";
 		};
+		744D0C90310D39D6DB3891E9 /* CollectionAreas */ = {
+			isa = PBXGroup;
+			children = (
+				BF68B08B4F4C6EFC4F8C4A3C /* collection-area-sources.json */,
+				EF1AFAD3D3BC1F94FBB26A16 /* collection-areas-carterton-district-council.json */,
+				ABB560C4F06D77607A946BEC /* collection-areas-christchurch-city-council.json */,
+				E80A9774AC53E78197E863B1 /* collection-areas-gisborne-district-council.json */,
+				8C73A93737EF13D7C40AFD33 /* collection-areas-gore-district-council.json */,
+				B25F482F4BDD3E05AE011BBE /* collection-areas-invercargill-city-council.json */,
+				51A9B02DFF5A554BE77C61CE /* collection-areas-marlborough-district-council.json */,
+				57BC2BC0FD91AFBB26D6FC45 /* collection-areas-masterton-district-council.json */,
+				3F021181966AB882027FD45A /* collection-areas-new-plymouth-district-council.json */,
+				814095DA2340DD8EC5D2620A /* collection-areas-palmerston-north-city-council.json */,
+				22782EB4369A060F7A02F9DE /* collection-areas-south-wairarapa-district-council.json */,
+				C698FDCC9D05CC99DEAE2827 /* collection-areas-southland-district-council.json */,
+				184F737944A1F1B3D49445DC /* collection-areas-taupo-district-council.json */,
+				D67B7B3F77049F73A64AC9F8 /* collection-areas-waimakariri-district-council.json */,
+			);
+			path = CollectionAreas;
+			sourceTree = "<group>";
+		};
 		8AB5F8F54E83B1B6412BF01A /* Info */ = {
 			isa = PBXGroup;
 			children = (
+				31D2EFF661E5B0623D9FF016 /* AcknowledgementsView.swift */,
 				4D178E60E1478050531170C3 /* HowItWorksView.swift */,
 				F0634A68C6DBF935F256A55F /* PrivacyView.swift */,
 				884D920A1591CACFDFC73236 /* YouTubePlayerView.swift */,
@@ -374,6 +540,7 @@
 			isa = PBXGroup;
 			children = (
 				A2C01CBED6D096060B0AD672 /* OnboardingFlowUITests.swift */,
+				A9D2A87441B1784FEDBB1C0E /* SortUITests.swift */,
 				200AC701D54B7779047D39B4 /* StoreScreenshotUITests.swift */,
 			);
 			path = BinDayNZUITests;
@@ -388,6 +555,19 @@
 				5698D8DCD1882DD90766D371 /* Palette.swift */,
 			);
 			path = Design;
+			sourceTree = "<group>";
+		};
+		CC5B1718AD7AB1489047746F /* Sort */ = {
+			isa = PBXGroup;
+			children = (
+				72DBF0DA492FAE2817D1E4F9 /* SortListView.swift */,
+				E8D735C06E96048E2ED67E94 /* SortModel.swift */,
+				64ACE3FFE41E90C240C46155 /* SortStyle.swift */,
+				39980DF81328919191ED54D8 /* SortVerdict.swift */,
+				9793AC776B7BFDFB227AA2B6 /* SortView.swift */,
+				616FB58120B9A77C14374AA0 /* SortViewfinder.swift */,
+			);
+			path = Sort;
 			sourceTree = "<group>";
 		};
 		D3AC5940B5E199A0E6047808 /* Models */ = {
@@ -407,14 +587,20 @@
 		D3D5BBFF2FAD7EDEF926C324 /* BinDayNZTests */ = {
 			isa = PBXGroup;
 			children = (
+				4355B5548204AFFEA69E59F9 /* AddressScheduleServiceTests.swift */,
 				CE056C6AE9E1CF7CE1E839D6 /* AppLanguageTests.swift */,
+				6B938A48B1EAC21BC03F5979 /* AucklandCollectionDateParserTests.swift */,
+				1DE966A723E8CEAC11CACB9D /* AucklandCollectionNavigationTests.swift */,
+				F304410A3719ABECCE4E662F /* AucklandCollectionSearchAddressTests.swift */,
 				96436C5B41C44A9334497A0B /* CalendarSafetyTests.swift */,
 				EFBEC462C449EA3CF1E9DFB8 /* ChangeAddressMapTests.swift */,
 				DBEEB08A26009D0AB989A996 /* CouncilDirectoryTests.swift */,
 				5F3FF0D355A1E34BC674B9A9 /* IconographyTests.swift */,
 				2D876C6B543CB4D429F85BD0 /* ManualScheduleTests.swift */,
 				97A1B03B3421B25702E9F341 /* ReminderEnhancementTests.swift */,
+				5CFBA6B5868613F918CCF212 /* SavedScheduleProposalTests.swift */,
 				5E0FA664B09ED906518E27A3 /* ShareAndHolidayTests.swift */,
+				54126D41F12A0431C8CA1935 /* SortTests.swift */,
 				CF901131A23C635AF7BA961B /* TodayCopyTests.swift */,
 				2C219D3CD620B17D6E4E3B1F /* VideoSourceTests.swift */,
 				24547698AABA70EF5702D8A3 /* WidgetSnapshotTests.swift */,
@@ -440,6 +626,7 @@
 				D3D5BBFF2FAD7EDEF926C324 /* BinDayNZTests */,
 				ACF530C1AC1092F1A9630E1B /* BinDayNZUITests */,
 				1D4E5FE45E5B3196BB98D24A /* BinDayNZWidget */,
+				195E7DAF0ACAE04CB49AADAC /* Packages */,
 				22466430128DCF39C36B9A4C /* Products */,
 			);
 			sourceTree = "<group>";
@@ -453,6 +640,7 @@
 			buildPhases = (
 				FDBCDB5F599151C1C4AA53F1 /* Sources */,
 				A8C11EC1481ED416C5A8D5B0 /* Resources */,
+				9B75F4650B1DA3878109D403 /* Frameworks */,
 				1BFD20755CD9B1BB6AFD1D42 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -462,6 +650,7 @@
 			);
 			name = BinDayNZ;
 			packageProductDependencies = (
+				C571352237A95E119A45AB46 /* LensCore */,
 			);
 			productName = BinDayNZ;
 			productReference = F522FF296ECDC64EC334426E /* BinDayNZ.app */;
@@ -548,6 +737,9 @@
 			);
 			mainGroup = EF6A60DF7A26F63416ED07BB;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				6C54FB83F8D31CB849E86E82 /* XCLocalSwiftPackageReference "Packages/LensCore" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 22466430128DCF39C36B9A4C /* Products */;
 			projectDirPath = "";
@@ -570,6 +762,31 @@
 				EA81FACE880924D030FBE7D9 /* InfoPlist.strings in Resources */,
 				9FE0E42535485DF2803A6762 /* Localizable.xcstrings in Resources */,
 				0C474BF13A5A244D1F7E0B48 /* PrivacyInfo.xcprivacy in Resources */,
+				5148A3D53AB75962B8DB152D /* collection-area-sources.json in Resources */,
+				17F09A497FCF4B05650EEC42 /* collection-areas-carterton-district-council.json in Resources */,
+				B47C38C7EE44F2DD81403EB2 /* collection-areas-christchurch-city-council.json in Resources */,
+				1B280A6FA182874A093904F8 /* collection-areas-gisborne-district-council.json in Resources */,
+				2E145840C9F377A1E7AE52AA /* collection-areas-gore-district-council.json in Resources */,
+				5B68BBED03C469AF6F7FE58C /* collection-areas-invercargill-city-council.json in Resources */,
+				C17F1ACDBDFB455AC3BD011C /* collection-areas-marlborough-district-council.json in Resources */,
+				704E5D99E1247F3942F8E2D6 /* collection-areas-masterton-district-council.json in Resources */,
+				32394D5831F45012B338FF4A /* collection-areas-new-plymouth-district-council.json in Resources */,
+				4D31713FA9E98533C6E839F0 /* collection-areas-palmerston-north-city-council.json in Resources */,
+				F2AE9E18952B0CD193DB8766 /* collection-areas-south-wairarapa-district-council.json in Resources */,
+				B97A5D517F1857D6A24B05E4 /* collection-areas-southland-district-council.json in Resources */,
+				34282085CB2A9E185946B820 /* collection-areas-taupo-district-council.json in Resources */,
+				1509E8372A26C3E7690BE7A4 /* collection-areas-waimakariri-district-council.json in Resources */,
+				CDD5AFA85759487C4E7C5752 /* lens-sample-bag-cutout.png in Resources */,
+				AACF6067DE4439706E17A5AE /* lens-sample-bag.jpg in Resources */,
+				AC16C5784CCB5367A332A53E /* lens-sample-jar-cutout.png in Resources */,
+				7A996016E6407D3E8EA4D1A7 /* lens-sample-jar.jpg in Resources */,
+				B427F0979351B9A642CC29C5 /* lens-sample-mug-cutout.png in Resources */,
+				A44B66389112857A419CF8D0 /* lens-sample-mug.jpg in Resources */,
+				51266204139557D7C053B5D7 /* lens-sample-phone-cutout.png in Resources */,
+				C2EA1958C60ECDE587E28F49 /* lens-sample-phone.jpg in Resources */,
+				E8CCC085EAC8F231A36F0E55 /* lens-sample-scraps-cutout.png in Resources */,
+				8087134E7FFEF5CA0955176D /* lens-sample-scraps.jpg in Resources */,
+				12CFE98D099F237849C5221A /* lens-samples.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -590,6 +807,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A11D38F256991120E1CFF3BE /* OnboardingFlowUITests.swift in Sources */,
+				005768F009851AD6C910EE63 /* SortUITests.swift in Sources */,
 				E2A0B345C9E3D2BA9C21011D /* StoreScreenshotUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -598,14 +816,20 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				63DC3E71900FCE7EB285032C /* AddressScheduleServiceTests.swift in Sources */,
 				1E80945FBB5B98372C0F03C7 /* AppLanguageTests.swift in Sources */,
+				AF3E87556DC81E6C17BFA4BD /* AucklandCollectionDateParserTests.swift in Sources */,
+				89D8C8677E2E879A57D50212 /* AucklandCollectionNavigationTests.swift in Sources */,
+				00D2C01EA4252670904BDE8A /* AucklandCollectionSearchAddressTests.swift in Sources */,
 				B183C1B5DF59057C379EDB41 /* CalendarSafetyTests.swift in Sources */,
 				1C24FE63A7D2C20742A79317 /* ChangeAddressMapTests.swift in Sources */,
 				C37045B3C522A702F9D5C9B2 /* CouncilDirectoryTests.swift in Sources */,
 				A3C9FF54690FC1B5DAB50A8F /* IconographyTests.swift in Sources */,
 				E67835E50514A813A8D17FC9 /* ManualScheduleTests.swift in Sources */,
 				558AB47D183F2DF406216976 /* ReminderEnhancementTests.swift in Sources */,
+				4E52341AA98252E3D41371FA /* SavedScheduleProposalTests.swift in Sources */,
 				528B42112604697BB537FC75 /* ShareAndHolidayTests.swift in Sources */,
+				9550C8F6D198385AC3398C91 /* SortTests.swift in Sources */,
 				071B6BBDAA0228FF4711FE10 /* TodayCopyTests.swift in Sources */,
 				FD7538A49CCBE33E7816C451 /* VideoSourceTests.swift in Sources */,
 				E8645849DF33D38465AADC89 /* WidgetSnapshotTests.swift in Sources */,
@@ -634,15 +858,21 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C60D5B3E1ACA92379937F8A7 /* AcknowledgementsView.swift in Sources */,
+				40732A4954ABE30A92AE4B43 /* AddressScheduleService.swift in Sources */,
 				21390720FA416AE319D0632C /* AddressSearchService.swift in Sources */,
 				0DF140FD8725EBD5A591685A /* AddressSearchView.swift in Sources */,
 				EA7820F4901348315E0D3725 /* AppTheme.swift in Sources */,
+				646B3F6EA22E7AE87292C2F0 /* AucklandCollectionDateParser.swift in Sources */,
+				7B71502C2F327F1C809A7FA8 /* AucklandCollectionLookupView.swift in Sources */,
+				69C6BB8CEDEB0BE714A3D267 /* AucklandCollectionNavigation.swift in Sources */,
 				3998D1D53B3A8FF746BA0411 /* BinDayNZApp.swift in Sources */,
 				E8FA19E1927D8ED6A6DA7932 /* BinGuide.swift in Sources */,
 				323A0BE16180FB1FE1A2824F /* BinLidChip.swift in Sources */,
 				B4C0C455DCBB815C05B02D22 /* BinProp.swift in Sources */,
 				9C201D63962ABA47C85F09E9 /* BinType.swift in Sources */,
 				95DE6BE377D626897882D4B7 /* CalendarService.swift in Sources */,
+				230D5CD8E7F0E643C1DA1F94 /* CameraFeed.swift in Sources */,
 				C6F3F62A522E4844B4BEDE9F /* ChangeAddressView.swift in Sources */,
 				46D932F39372EE31B4918ACF /* CollectionBinRow.swift in Sources */,
 				37983968D045BF4BB40D50D6 /* CollectionSchedule.swift in Sources */,
@@ -662,6 +892,7 @@
 				AABF4FF329E8231AC9EE4ABF /* HowItWorksView.swift in Sources */,
 				42BFF99613C3E137A13D7F90 /* Kit.swift in Sources */,
 				0114F0D655C6F1879C080AB0 /* LanguageManager.swift in Sources */,
+				2779CC736C00631557437A56 /* LensDebug.swift in Sources */,
 				51E88D8772113FE1D335DA06 /* LidSphere.swift in Sources */,
 				A925571945FBC88DF949F057 /* LocationManager.swift in Sources */,
 				256655519CAF4EBD6057687F /* ManualScheduleView.swift in Sources */,
@@ -671,14 +902,22 @@
 				C138C2FD20270D69E1722945 /* Palette.swift in Sources */,
 				7528902A079CCB4181E8F94C /* PrivacyView.swift in Sources */,
 				C007FEF2D733813801F2CA24 /* SafariView.swift in Sources */,
+				87FAC0E29F8A26937F7BD4EA /* SavedScheduleProposal.swift in Sources */,
 				1B0C7355FEB1C1721C6E7D79 /* ScheduleCoordinator.swift in Sources */,
 				12FA7B0973F3FABD9268C9AD /* ScheduleEngine.swift in Sources */,
+				F3A3605628A70314A25C1DCA /* ScheduleEntryActions.swift in Sources */,
 				A9F7C322F30F2C4803D33506 /* ScheduleLink.swift in Sources */,
 				34F75880C2A6017933935E3D /* ScheduleMonthGrid.swift in Sources */,
 				EC09FDB1E7EC75E002AE37B4 /* ScheduleStreet.swift in Sources */,
 				ED2D6A5ABFE81D0E72A5614C /* ScheduleView.swift in Sources */,
 				0004423F17556AD9CDC23E2D /* SettingsView.swift in Sources */,
 				7A894C26C76B3556671760F1 /* SetupCompleteView.swift in Sources */,
+				EDB0E9D809B1FE5ECEE07D72 /* SortListView.swift in Sources */,
+				9FCE4427929EED915F5627FC /* SortModel.swift in Sources */,
+				F7B4C311FB121B59A4ABB88C /* SortStyle.swift in Sources */,
+				0695D70C081F53E6D7CE7968 /* SortVerdict.swift in Sources */,
+				BE54BC9BC2D2FBA5BD5A07F6 /* SortView.swift in Sources */,
+				6D75C52080C9F5422ACDEFDF /* SortViewfinder.swift in Sources */,
 				3A8E7C2D7F9A342E48F9A9C6 /* TodayCopy.swift in Sources */,
 				FCEA0704DCEF8BE11CBF8C19 /* TodayView.swift in Sources */,
 				2A010B55BC90837D0A87FD55 /* UpcomingCollection.swift in Sources */,
@@ -748,6 +987,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = BinDayNZ/BinDayNZ.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				EXCLUDED_SOURCE_FILE_NAMES = "lens-sample*";
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = BinDayNZ/Info.plist;
 				INFOPLIST_KEY_CFBundleIconName = AppIcon;
@@ -829,7 +1069,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 8;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -849,7 +1089,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = BinDayNZ/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 2.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -913,7 +1153,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 8;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -927,7 +1167,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = BinDayNZ/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1041,6 +1281,20 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		6C54FB83F8D31CB849E86E82 /* XCLocalSwiftPackageReference "Packages/LensCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/LensCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C571352237A95E119A45AB46 /* LensCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LensCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = A94C7AE5F68F22811873E775 /* Project object */;
 }

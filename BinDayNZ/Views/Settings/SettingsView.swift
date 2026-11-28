@@ -204,6 +204,7 @@ private struct SettingsFormView: View {
                 }
                 NavigationLink { HowItWorksView(council: council) } label: { resource(L("How Bin Day works"), "questionmark.circle") }
                 NavigationLink { PrivacyView(council: council) } label: { resource(L("Privacy and Help"), "hand.raised") }
+                NavigationLink { AcknowledgementsView() } label: { resource(L("Acknowledgements"), "text.document") }
             } header: { KerbSectionHeader(L("Resources")) }
             .kerbFormRows()
 
@@ -234,13 +235,15 @@ private struct SettingsFormView: View {
             Button(L("Remove saved data"), role: .destructive, action: removeData)
                 .disabled(coordinator.isUpdating)
         } message: {
-            Text(L("This removes your saved address, schedule, app reminders and calendar events created by this version. Other calendar events and exported copies are kept. You will return to setup."))
+            Text(L("This removes your saved address, schedule, app reminders and calendar events created by this version. Other calendar events and exported copies are kept. You will return to setup.")
+                 + " " + L("It also deletes the pictures kept for Last sorted."))
         }
         .confirmationDialog(L("Calendar events could not be removed"), isPresented: $confirmLocalOnly, titleVisibility: .visible) {
             Button(L("Remove local data only"), role: .destructive) { removeLocalData(forgetCalendarConnection: true) }
                 .disabled(coordinator.isUpdating)
         } message: {
-            Text(L("This removes your saved data and disconnects calendar sync. Existing calendar events may remain and continue alerting. Remove them in Calendar; Bin Day NZ will no longer track them."))
+            Text(L("This removes your saved data and disconnects calendar sync. Existing calendar events may remain and continue alerting. Remove them in Calendar; Bin Day NZ will no longer track them.")
+                 + " " + L("It also deletes the pictures kept for Last sorted."))
         }
         .alert(L("Settings Update"), isPresented: Binding(get: { alertMessage != nil }, set: { if !$0 { alertMessage = nil } })) {
             Button(L("OK"), role: .cancel) { alertMessage = nil }
@@ -284,6 +287,7 @@ private struct SettingsFormView: View {
             if forgetCalendarConnection { CalendarService.shared.forgetConnection() }
             NotificationService.shared.cancelAllReminders()
             WidgetDataService.clear()
+            SortLogStore.shared.clear()
             LanguageManager.shared.apply("en")
         } catch {
             modelContext.rollback()

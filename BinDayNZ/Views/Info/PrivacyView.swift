@@ -14,8 +14,17 @@ struct PrivacyView: View {
             .kerbFormRows()
 
             Section {
+                Text(L("Sort reads camera frames on this device to recognise a thing. Frames are never sent anywhere. Camera access is optional; the list gives the same answers without it."))
+                Text(L("When you sort a thing, a small cut-out picture of it is kept on this device for Last sorted. Remove saved data in Settings deletes these pictures."))
+            } header: { KerbSectionHeader(L("Camera")) }
+            .kerbFormRows()
+
+            Section {
                 Text(L("Address search uses Apple Maps, which receives search requests. Using your current location is optional and requires your permission; you can enter a schedule manually instead."))
-                Text(L("Council links open the official website in your browser. The app does not upload your saved address to your council."))
+                Text(L("Where a council publishes its collection areas or each road's collection day as open data, Bin Day NZ suggests dates by matching your address and its map location with that data, which is stored in the app. The match happens on this device; nothing is sent to the council."))
+                Text(L("Get dates from Auckland Council opens the council's website inside the app and fills in the street and suburb from your address if you entered one. Your address search goes to Auckland Council under its privacy policy."))
+                Text(L("Bin Day NZ reads the collection dates and frequencies shown for the property you choose and keeps them on this device. The web view discards its cookies when you close it."))
+                Text(L("Check dates with … in the schedule editor opens your council's website in an in-app Safari view."))
             } header: { KerbSectionHeader(L("Address and location search")) }
             .kerbFormRows()
 

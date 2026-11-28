@@ -13,7 +13,7 @@ struct HowItWorksView: View {
                     Text(L("Bin Day NZ shows the schedule you saved. Your council's website is the source for your property's collection dates."))
                 }
                 Text(L("Dates follow your saved schedule. Add any council-confirmed changes in Change schedule."))
-                Text(L("An address labels your schedule. It does not set or verify your collection dates."))
+                Text(L("Your address labels your schedule. Collection dates come from your council, and you confirm them."))
                 if let council {
                     Link(L("Check dates with %@", council.name), destination: council.collectionDayURL)
                         .foregroundStyle(.tint)

@@ -1,20 +1,32 @@
 # Bin Day NZ privacy policy
 
-Prepared 6 September 2026 and published 2 November 2026 as the App Store privacy policy link for Bin Day NZ 1.2. It describes the app as released; the address lookup uses Apple mapping services only and no Bin Day NZ server receives your data.
+Prepared 6 September 2026 and first published 2 November 2026 as the App Store privacy policy for Bin Day NZ 1.2.
 
 Bin Day NZ helps you keep a household bin schedule. You do not create a Bin Day NZ account. The app stores your chosen address, any saved coordinates, collection schedule and preferences on your device. We do not operate a server that receives this household profile, and we do not sell it.
 
 ## Address and location
 
-When you search for an address, Apple mapping services process the search. Those requests leave your device. The app does not send your saved address to an in-app Council lookup API. Council source links open the official website externally; information you enter there is handled by Auckland Council. A network service can also receive technical information needed to handle a request, such as an IP address.
+When you search for an address in Bin Day NZ, Apple mapping services process the search. Those requests leave your device. A network service can also receive technical information needed to handle a request, such as an IP address.
 
-Using your device location is optional and requires iOS permission. You can enter an address without allowing device-location access. Typing three or more characters into the address field automatically requests suggestions from Apple's online address search. You enter and confirm the collection schedule yourself; it can be saved without a successful online address lookup.
+Using your device location is optional and requires iOS permission. You can enter an address without allowing device-location access. Typing three or more characters into the address field automatically requests suggestions from Apple's online address search. You can enter and confirm a schedule manually even if the online address search fails.
+
+Some councils publish their kerbside collection areas, each property's collection day or each road's collection day as open data: at present Christchurch, Invercargill and Palmerston North City Councils, and Carterton, Gisborne, Gore, Marlborough, Masterton, New Plymouth, South Wairarapa, Southland, Taupō and Waimakariri District Councils. For these councils, Bin Day NZ suggests collection dates by matching the address you choose, and its map location, with that data. The data is stored in the app and the match happens on your device, so your address and location are not sent to the council or to us. You check and confirm the suggested dates before they are saved.
+
+Choosing **Get dates from Auckland Council** opens the council's collection-day search inside the app. If you entered an address, the app fills in the street and suburb on the council's page. The address search and any information you enter there go to Auckland Council under its privacy policy. Once you choose a property, Bin Day NZ reads the collection dates and frequencies shown on the page and keeps them on your device. The web view discards its cookies when you close it.
+
+**Check dates with …** in the schedule editor opens your council's website in an in-app Safari view. The council's privacy policy applies there too.
 
 ## Saved schedules, widgets and reminders
 
 Your schedule and preferences are kept locally. The app shares the schedule and selected language with its own widget through an Apple App Group. The widget does not need your full address to calculate the next collection. iOS handles scheduled local notifications and permission settings. The app does not send the household profile to a Bin Day NZ push server.
 
 There is no application-level private iCloud sync or cross-device Bin Day NZ account. Device backups are controlled by your Apple settings and are separate from app sync. Saved schedules can be read offline; new source checks and online content need an internet connection.
+
+## Camera (Sort)
+
+In versions that have the Sort tab, it can use the camera to recognise a thing you are throwing away and name its bin. Camera access is optional and needs iOS permission; the searchable list gives the same answers without it. Camera frames are read on your device only and are never sent to the developer or anyone else.
+
+When you sort a thing, the app keeps a small cut-out picture of it on your device, with the bin it went in and the time, so it can show your last sorted things. These stay on the device. **Remove saved data** in Settings deletes them.
 
 ## Calendar access and exports
 

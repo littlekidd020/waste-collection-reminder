@@ -1,0 +1,190 @@
+{
+ "glass jar": [
+  "glass-jar"
+ ],
+ "glass bottle": [
+  "glass-bottle",
+  "beer-bottle"
+ ],
+ "wine bottle": [
+  "wine-bottle"
+ ],
+ "drinking glass": [
+  "drinking-glass"
+ ],
+ "ceramic mug": [
+  "ceramic-mug"
+ ],
+ "ceramic plate": [
+  "crockery"
+ ],
+ "light bulb": [
+  "light-bulb"
+ ],
+ "plastic drink bottle": [
+  "soft-drink-bottle",
+  "water-bottle",
+  "juice-bottle"
+ ],
+ "plastic milk bottle": [
+  "milk-bottle"
+ ],
+ "shampoo bottle": [
+  "shampoo-bottle"
+ ],
+ "spray bottle with trigger": [
+  "cleaning-bottle",
+  "trigger-spray"
+ ],
+ "yoghurt pot": [
+  "yoghurt-pot"
+ ],
+ "ice cream tub": [
+  "ice-cream-tub"
+ ],
+ "plastic meat tray": [
+  "meat-tray"
+ ],
+ "plastic bag": [
+  "plastic-bag",
+  "bread-bag"
+ ],
+ "cling film": [
+  "cling-film"
+ ],
+ "chip packet": [
+  "chip-packet"
+ ],
+ "bubble wrap": [
+  "bubble-wrap"
+ ],
+ "polystyrene foam packaging": [
+  "polystyrene-packaging",
+  "polystyrene-container",
+  "polystyrene-tray"
+ ],
+ "takeaway coffee cup": [
+  "coffee-cup"
+ ],
+ "milk or juice carton": [
+  "milk-carton",
+  "juice-carton"
+ ],
+ "aluminium drink can": [
+  "drink-can"
+ ],
+ "steel food tin": [
+  "food-tin"
+ ],
+ "aerosol can": [
+  "aerosol"
+ ],
+ "aluminium foil": [
+  "foil"
+ ],
+ "newspaper": [
+  "newspaper"
+ ],
+ "magazine": [
+  "magazine"
+ ],
+ "envelope": [
+  "envelope"
+ ],
+ "cardboard box": [
+  "cardboard-box"
+ ],
+ "pizza box": [
+  "pizza-box"
+ ],
+ "egg carton": [
+  "egg-carton"
+ ],
+ "paper towel roll": [
+  "paper-towel"
+ ],
+ "till receipt": [
+  "receipt"
+ ],
+ "banana skin": [
+  "banana-skin"
+ ],
+ "apple core": [
+  "apple-core"
+ ],
+ "eggshells": [
+  "eggshells"
+ ],
+ "coffee grounds": [
+  "coffee-grounds"
+ ],
+ "tea bag": [
+  "tea-bag"
+ ],
+ "bread": [
+  "bread"
+ ],
+ "chicken bones": [
+  "meat-scraps"
+ ],
+ "grass clippings": [
+  "grass-clippings"
+ ],
+ "fallen leaves": [
+  "leaves"
+ ],
+ "AA batteries": [
+  "aa-battery"
+ ],
+ "button cell battery": [
+  "button-battery"
+ ],
+ "mobile phone": [
+  "mobile-phone"
+ ],
+ "charging cable": [
+  "cable"
+ ],
+ "disposable vape": [
+  "vape"
+ ],
+ "paint tin": [
+  "paint-tin"
+ ],
+ "gas canister": [
+  "gas-bottle"
+ ],
+ "medicine blister pack": [
+  "medicines"
+ ],
+ "disposable nappy": [
+  "nappy"
+ ],
+ "t-shirt": [
+  "clothing"
+ ],
+ "pair of shoes": [
+  "shoes"
+ ],
+ "plastic toy": [
+  "toy"
+ ],
+ "frying pan": [
+  "pots-pans"
+ ],
+ "cutlery": [
+  "metal-cutlery"
+ ],
+ "toothpaste tube": [
+  "toothpaste-tube"
+ ],
+ "toothbrush": [
+  "toothbrush"
+ ],
+ "coat hanger": [
+  "coat-hanger"
+ ],
+ "compact disc": [
+  "cd-dvd"
+ ]
+}

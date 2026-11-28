@@ -80,10 +80,12 @@ struct ContentView: View {
     }
 }
 
-/// Three tabs, Today, Schedule and Guide, in Liquid Glass. Settings is a sheet behind the gear on Today.
+/// Three tabs in Liquid Glass: Today, Sort (the camera, with the list and the Bin guide behind it)
+/// and Schedule. Settings is a sheet behind the gear on Today.
 struct MainTabView: View {
     @State private var selectedTab: MainTab = .today
     @State private var showSettings = false
+    @State private var sortListRequested = false
     @AppStorage("pendingSetupComplete") private var pendingSetupComplete = false
 
     var body: some View {
@@ -91,29 +93,36 @@ struct MainTabView: View {
             Tab(L("Today"), systemImage: "sun.horizon", value: MainTab.today) {
                 TodayView(openSettings: { showSettings = true })
             }
+            Tab(L("Sort"), systemImage: "camera.viewfinder", value: MainTab.sort) {
+                SortView(isActive: selectedTab == .sort, listRequested: $sortListRequested)
+            }
             Tab(L("Schedule"), systemImage: "calendar", value: MainTab.schedule) {
                 ScheduleView()
-            }
-            Tab(L("Guide"), systemImage: "book", value: MainTab.guide) {
-                GuideView()
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .tint(Palette.accent)
         .onReceive(NotificationCenter.default.publisher(for: .binDayOpenTab)) { note in
             // Reminders carry the old tab indexes: 0 Today, 1 Schedule, 2 Guide, 3 Settings.
+            // The Guide now lives behind Sort's list, so 2 opens Sort with the list showing.
             switch note.object as? Int {
             case 1: selectedTab = .schedule
-            case 2: selectedTab = .guide
+            case 2: selectedTab = .sort; sortListRequested = true
             case 3: selectedTab = .today; showSettings = true
             default: selectedTab = .today
             }
         }
         .sheet(isPresented: $pendingSetupComplete) { SetupCompleteView() }
         .sheet(isPresented: $showSettings) { SettingsView() }
+        #if DEBUG
+        .onAppear {
+            // The Sort tab's launch flags open straight onto it.
+            if LensDebug.sample != nil || LensDebug.state != nil || LensDebug.openList { selectedTab = .sort }
+        }
+        #endif
     }
 }
 
 enum MainTab: Hashable {
-    case today, schedule, guide
+    case today, sort, schedule
 }

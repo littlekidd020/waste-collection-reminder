@@ -1,0 +1,8 @@
+## Labels with fewer than five photographs, and why
+Commons search ranks plain household nouns poorly (museum pieces, ads, logos, crowded shelves, people photos came first). I kept only photographs that passed a look, and did not pad. A second search pass was made only for milk or juice carton, plastic meat tray, apple core and grass clippings; it added one photograph each for apple core and grass clippings.
+- Zero: none.
+- One: apple core, grass clippings, milk or juice carton (only a clean single carton), plastic meat tray (the only usable image; real supermarket foam meat trays were not found as clean single-subject photos).
+- Two: ceramic plate, chicken bones, coffee grounds, eggshells, glass jar, mobile phone, newspaper, plastic milk bottle, wine bottle, yoghurt pot.
+- Three or four: see counts above.
+- Weak-fit notes: "chicken bones" images are fried-chicken remains (not raw bones); "coffee grounds" includes grounds in a mug and in a filter paper; "pair of shoes" includes sneakers and sandals; "cutlery" includes disposable plastic and wooden sets; "plastic bag" images are plain bags on a surface; "cling film" images are wrapped food; "t-shirt" includes printed and folded shirts; "envelope" images carry printed letterheads; "coat hanger" includes padded decorative hangers; "aluminium foil" includes small samples. The nappies are unused/unsoiled.
+- Labels where no suitable licence-clean photograph was found: none at zero, but apple core, grass clippings, milk or juice carton and plastic meat tray should be treated as unmeasurable (n of 1).

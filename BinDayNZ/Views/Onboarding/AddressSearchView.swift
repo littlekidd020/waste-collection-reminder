@@ -9,9 +9,12 @@ struct AddressSearchView: View {
     @Binding var scheduleReviewed: Bool
     let onBack: () -> Void
     let onContinue: () -> Void
-    @State private var showSchedule = false
     @State private var councilHint: Council?
     @State private var councilSuggested = false
+    /// Dates from council open data for the selected address, when its council publishes them.
+    @State private var proposal: AddressScheduleProposal?
+
+    private var showsProposal: Bool { proposal?.matches(selectedZone) == true }
 
     var body: some View {
         ScrollView {
@@ -30,20 +33,11 @@ struct AddressSearchView: View {
                 AddressEntryView(address: Binding(get: { selectedAddress ?? "" }, set: { selectedAddress = $0 }), coordinate: $selectedCoordinate, councilHint: $councilHint)
                 CouncilRow(council: Binding(get: { selectedCouncil }, set: { selectedCouncil = $0; councilSuggested = false }), suggested: councilSuggested)
                 VStack(alignment: .leading, spacing: 16) {
-                    // The step's one prominent action: setting up the schedule, then Continue once it is confirmed.
-                    if selectedZone == nil {
-                        Button { showSchedule = true } label: {
-                            KerbPrimaryButtonLabel(title: L("Set up manually"), systemImage: "calendar")
-                        }
-                        .buttonStyle(.glassProminent)
-                        .buttonBorderShape(.capsule)
-                        .tint(Palette.accent)
-                    } else {
-                        Button { showSchedule = true } label: {
-                            KerbPrimaryButtonLabel(title: L("Review bin schedule"), systemImage: "calendar", prominent: false)
-                        }
-                        .buttonStyle(.glass)
-                        .buttonBorderShape(.capsule)
+                    ScheduleEntryActions(zone: selectedZone, council: selectedCouncil, address: selectedAddress,
+                                         scheduleReviewed: scheduleReviewed,
+                                         editorIntro: showsProposal ? proposal?.editorIntro : nil) { schedule in
+                        selectedZone = schedule
+                        scheduleReviewed = true
                     }
                     if let zone = selectedZone {
                         Label {
@@ -54,10 +48,14 @@ struct AddressSearchView: View {
                                 .foregroundStyle(scheduleReviewed ? Palette.accent : Palette.attention)
                         }
                         .kerbFont(15, .medium, relativeTo: .subheadline)
+                        let details = CollectionBinRow.details(for: zone)
                         VStack(alignment: .leading, spacing: 10) {
                             ForEach(zone.schedules) { schedule in
-                                CollectionBinRow(bin: schedule.binType)
+                                CollectionBinRow(bin: schedule.binType, detail: details[schedule.binType])
                             }
+                        }
+                        if showsProposal, !scheduleReviewed, let proposal {
+                            ProposalSourceNote(proposal: proposal)
                         }
                     }
                 }
@@ -82,6 +80,9 @@ struct AddressSearchView: View {
             selectedCouncil = hint
             councilSuggested = true
         }
+        .task(id: AddressScheduleProposal.key(for: selectedCoordinate, councilID: selectedCouncil?.id)) {
+            await lookUpSchedule()
+        }
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 16) {
                 Button(action: onContinue) {
@@ -105,9 +106,35 @@ struct AddressSearchView: View {
                     .allowsHitTesting(false)
             }
         }
-        .sheet(isPresented: $showSchedule) {
-            ManualScheduleView(initialZone: selectedZone, council: selectedCouncil) { selectedZone = $0; scheduleReviewed = true }
+    }
+
+    /// Fills in the dates when the selected address falls in a council's published collection areas.
+    /// A schedule the person has confirmed is kept; an unconfirmed one follows the address, and a
+    /// draft from an earlier address is cleared when the new one has no published dates.
+    @MainActor private func lookUpSchedule() async {
+        guard let coordinate = selectedCoordinate, let councilID = selectedCouncil?.id else { return }
+        let found = await AddressScheduleService.shared.proposal(at: coordinate, address: selectedAddress, councilID: councilID)
+        guard !Task.isCancelled else { return }
+        let wasShowingProposal = showsProposal
+        proposal = found
+        guard !scheduleReviewed else { return }
+        if let found {
+            selectedZone = found.zone
+        } else if wasShowingProposal {
+            selectedZone = nil
         }
+    }
+}
+
+/// Where a draft schedule's dates came from, under its bins.
+struct ProposalSourceNote: View {
+    let proposal: AddressScheduleProposal
+
+    var body: some View {
+        Text(proposal.editorIntro)
+            .kerbFont(15, relativeTo: .subheadline)
+            .foregroundStyle(proposal.nearBoundary ? Palette.attention : Palette.muted)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
 
@@ -140,7 +167,7 @@ struct AddressEntryView: View {
                 .background(Palette.surface, in: .rect(cornerRadius: 14))
                 .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(focused ? Palette.accent.opacity(0.6) : Palette.line, lineWidth: focused ? 1 : 0.5) }
                 .disabled(resolving)
-            Text(L("An address labels your schedule. It does not set or verify your collection dates."))
+            Text(L("Your address labels your schedule. Collection dates come from your council, and you confirm them."))
                 .kerbFootnote()
             if resolving || search.isSearching { ProgressView().accessibilityLabel(L("Finding address")) }
             if showSuggestions {

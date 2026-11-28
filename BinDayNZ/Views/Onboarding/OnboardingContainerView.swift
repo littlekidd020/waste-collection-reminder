@@ -10,16 +10,25 @@ struct OnboardingContainerView: View {
     @State private var selectedAddress: String?
     @State private var selectedCoordinate: CLLocationCoordinate2D?
     @State private var selectedCouncil: Council?
+    @State private var scheduleRecovery: ScheduleRecovery?
+
+    private enum ScheduleRecovery {
+        case proposed, unavailable
+    }
 
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
                 if profile.hasCompletedOnboarding {
-                    Text(L("Please review your saved collection dates before continuing."))
-                        .kerbFont(15, relativeTo: .subheadline)
-                        .foregroundStyle(Palette.ink)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 24).padding(.top, 12)
+                    if let scheduleRecovery, !scheduleReviewed {
+                        Text(scheduleRecovery == .proposed
+                             ? L("We filled in dates from your earlier setup. Check them against your council's collection dates before confirming.")
+                             : L("We couldn't load your saved collection dates. Check your council's collection dates, then enter them again."))
+                            .kerbFont(15, relativeTo: .subheadline)
+                            .foregroundStyle(Palette.ink)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 24).padding(.top, 12)
+                    }
                     if let message = profile.integrationMessage {
                         Text(message)
                             .kerbFont(15, relativeTo: .subheadline)
@@ -49,11 +58,18 @@ struct OnboardingContainerView: View {
             if currentPage == 2 { currentPage = 1 }
         }
         .onAppear {
+            guard scheduleRecovery == nil else { return }
             selectedAddress = profile.address
             selectedCouncil = DataService.shared.council(for: profile)
             if let latitude = profile.latitude, let longitude = profile.longitude { selectedCoordinate = CLLocationCoordinate2D(latitude: latitude, longitude: longitude) }
-            // Existing ambiguous/parity-only data requires review; it is never guessed into an anchor.
-            if profile.hasCompletedOnboarding { currentPage = 1 }
+            // Prefill a draft from known legacy rules and ask the user to confirm the dates.
+            if profile.hasCompletedOnboarding, DataService.shared.zone(for: profile) == nil {
+                let proposal = SavedScheduleProposal.zone(for: profile, now: Date())
+                selectedZone = proposal
+                scheduleReviewed = false
+                scheduleRecovery = proposal == nil ? .unavailable : .proposed
+                currentPage = 1
+            }
         }
     }
 }

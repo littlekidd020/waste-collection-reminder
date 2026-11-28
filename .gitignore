@@ -18,3 +18,6 @@ build/
 
 # asc CLI local state and reports
 /.asc/
+
+# Python bytecode
+__pycache__/

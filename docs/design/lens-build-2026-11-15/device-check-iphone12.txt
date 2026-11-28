@@ -1,0 +1,29 @@
+Device check on an iPhone 12 (iOS 27.0.1), 15 November 2026.
+Debug build of Bin Day NZ 2.0 (7), launched once with -LensSelfTest; the app's console output:
+
+LENS DEVICE CHECK
+recogniser ready after 6212 ms: TinyCLIP ViT-40M/32 image encoder, Core ML 8-bit (CPU and Neural Engine), 155 label rows, usable: true
+  jar 1080x1920: glass-jar 0.86, small-container 0.05, glass-bottle 0.02; readings 23 17 16 16 16 16 ms; cut-out 186x297, 1 outline(s), 62 points in 654 ms
+  mug 1080x1920: ceramic-mug 0.79, tea-bag 0.07, coffee-cup 0.04; readings 18 16 16 16 16 16 ms; cut-out 267x302, 1 outline(s), 82 points in 302 ms
+  phone 1080x1920: mobile-phone 0.92, rechargeable-battery 0.02; readings 18 16 16 16 16 16 ms; cut-out 301x281, 1 outline(s), 84 points in 307 ms
+  scraps 1080x1920: eggshells 0.40, vegetable-scraps 0.16, citrus-peel 0.09; readings 17 16 16 16 16 16 ms; cut-out 440x249, 1 outline(s), 100 points in 310 ms
+  bag 1080x1920: cling-film 0.44, clear-plastic 0.15, bubble-wrap 0.09; readings 18 16 16 16 16 16 ms; cut-out 324x286, 1 outline(s), 94 points in 327 ms
+memory footprint: 79 MB
+LENS DEVICE CHECK END
+
+The same check in the Simulator on the Mac (processor only, no cut-outs there), same day:
+
+LENS DEVICE CHECK
+recogniser ready after 685 ms: TinyCLIP ViT-40M/32 image encoder, Core ML 8-bit (CPU only), 155 label rows, usable: true
+  jar 1080x1920: glass-jar 0.85, small-container 0.06, glass-bottle 0.02; readings 56 49 50 58 50 51 ms; no cut-out in 0 ms
+  mug 1080x1920: ceramic-mug 0.81, tea-bag 0.07, coffee-cup 0.04; readings 54 53 52 57 51 49 ms; no cut-out in 0 ms
+  phone 1080x1920: mobile-phone 0.92, rechargeable-battery 0.01; readings 51 50 48 49 49 49 ms; no cut-out in 0 ms
+  scraps 1080x1920: eggshells 0.34, vegetable-scraps 0.18, citrus-peel 0.10; readings 51 49 50 52 60 51 ms; no cut-out in 0 ms
+  bag 1080x1920: cling-film 0.47, clear-plastic 0.13, bubble-wrap 0.08; readings 55 67 76 60 69 108 ms; no cut-out in 0 ms
+memory footprint: 48 MB
+LENS DEVICE CHECK END
+
+Notes
+- "usable: true" means the model passed its start-up check (cosine 0.98 or more against the embedding computed on the Mac), so the phone uses the real model, not Apple's stock classifier.
+- The check reads the whole sample picture. The Sort tab reads only the square the ring covers, so the tab's own answers differ.
+- The pictures are stills bundled with debug builds. The live camera was not part of this check.

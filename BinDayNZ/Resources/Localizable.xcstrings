@@ -667,6 +667,41 @@
         }
       }
     },
+    "Acknowledgements": {
+      "comment": "Settings row and page title listing the licences of the recognition model.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acknowledgements"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "致谢"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngā mihi"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "감사의 말"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आभार"
+          }
+        }
+      }
+    },
     "Add change": {
       "localizations": {
         "en": {
@@ -906,40 +941,6 @@
         }
       }
     },
-    "An address labels your schedule. It does not set or verify your collection dates.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "An address labels your schedule. It does not set or verify your collection dates."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "地址用于标识您的安排，不会设置或核实收集日期。"
-          }
-        },
-        "mi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hei tapanga te wāhitau mō tō hōtaka. Kāore e tautuhi, e manatoko rānei i ō rā kohinga."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "주소는 일정을 구분하는 이름표입니다. 수거 날짜를 설정하거나 검증하지 않습니다."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "पता आपके कार्यक्रम की पहचान के लिए है। इससे संग्रह की तारीखें तय या सत्यापित नहीं होतीं।"
-          }
-        }
-      }
-    },
     "An exported file is a separate 90-day snapshot. It does not update automatically and importing it again may create duplicates.": {
       "localizations": {
         "en": {
@@ -970,6 +971,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "निर्यात की गई फ़ाइल 90 दिनों की अलग प्रति है। यह अपने आप अपडेट नहीं होती और दोबारा आयात करने पर डुप्लिकेट इवेंट बन सकते हैं।"
+          }
+        }
+      }
+    },
+    "Answer again": {
+      "comment": "Sort list, a thing's page: button that clears the answers given to the rules' question so it can be answered again.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Answer again"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新回答"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whakahuatia anō"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 답하기"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फिर से जवाब दें"
           }
         }
       }
@@ -1110,6 +1146,41 @@
         }
       }
     },
+    "Ask your council": {
+      "comment": "Sort: headline for a thing no official rule covers, in place of a bin name.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask your council"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "咨询您的议会"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pātaihia tō kaunihera"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "의회에 문의"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अपनी काउंसिल से पूछें"
+          }
+        }
+      }
+    },
     "Auckland": {
       "localizations": {
         "en": {
@@ -1140,6 +1211,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "ऑकलैंड"
+          }
+        }
+      }
+    },
+    "Auckland Council's page couldn't load.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auckland Council's page couldn't load."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载奥克兰市议会的网页。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kāore i taea te uta i te whārangi o te Kaunihera o Tāmaki Makaurau."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오클랜드 시의회 페이지를 불러오지 못했습니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऑकलैंड काउंसिल का पेज लोड नहीं हो सका।"
           }
         }
       }
@@ -1361,6 +1466,40 @@
         }
       }
     },
+    "Bin Day NZ reads the collection dates and frequencies shown for the property you choose and keeps them on this device. The web view discards its cookies when you close it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bin Day NZ reads the collection dates and frequencies shown for the property you choose and keeps them on this device. The web view discards its cookies when you close it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bin Day NZ 读取您所选物业页面上显示的收集日期和频率，并将其保存在此设备上。关闭内嵌网页时，其中的 Cookie 会被清除。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka pānui a Bin Day NZ i ngā rā me ngā auau kohikohi e whakaaturia ana mō te kāinga ka kōwhiria e koe, ā, ka pupuri i aua kōrero ki tēnei pūrere. Ka mukua ngā pihikete o te tirohanga tukutuku ina katia e koe."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bin Day NZ는 선택한 건물에 표시된 수거 날짜와 주기를 읽어 이 기기에 보관합니다. 웹 화면을 닫으면 해당 세션의 쿠키가 삭제됩니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bin Day NZ आपकी चुनी हुई संपत्ति के लिए दिखाई गई संग्रह की तारीखें और आवृत्तियाँ पढ़ता है और उन्हें इसी डिवाइस पर रखता है। ऐप के अंदर का वेब पेज बंद करने पर उसकी कुकीज़ मिट जाती हैं।"
+          }
+        }
+      }
+    },
     "Bin Day NZ shows the schedule you saved. The source for your property's collection dates is %@.": {
       "localizations": {
         "en": {
@@ -1425,6 +1564,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bin Day NZ आपका सहेजा गया कार्यक्रम दिखाता है। आपकी काउंसिल की वेबसाइट आपकी संपत्ति की संग्रह तारीखों का स्रोत है।"
+          }
+        }
+      }
+    },
+    "Bin guide": {
+      "comment": "Sort list: row and screen title that open the existing per-bin guide pages.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bin guide"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "垃圾桶指南"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aratohu ipu"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "분리배출 안내"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डिब्बों की गाइड"
           }
         }
       }
@@ -2080,6 +2254,76 @@
         }
       }
     },
+    "Camera": {
+      "comment": "Privacy and Help: section header about the Sort tab's use of the camera.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kāmera"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카메라"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैमरा"
+          }
+        }
+      }
+    },
+    "Camera access is off for Bin Day NZ. Turn it on in Settings to sort with the camera.": {
+      "comment": "Sort tab when camera permission was refused: first sentence under 'What bin?'.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camera access is off for Bin Day NZ. Turn it on in Settings to sort with the camera."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bin Day NZ 的相机权限已关闭。请在“设置”中开启，以便用相机分类。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kua whakaweto te whakaaetanga kāmera mō Bin Day NZ. Whakakāhia ki ngā Tautuhinga hei whakarōpū mā te kāmera."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bin Day NZ의 카메라 접근이 꺼져 있습니다. 카메라로 분류하려면 설정에서 켜 주세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bin Day NZ के लिए कैमरा एक्सेस बंद है। कैमरे से छाँटने के लिए सेटिंग्स में इसे चालू करें।"
+          }
+        }
+      }
+    },
     "Cancel": {
       "extractionState": "stale",
       "localizations": {
@@ -2456,6 +2700,40 @@
         }
       }
     },
+    "Check dates with … in the schedule editor opens your council's website in an in-app Safari view.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check dates with … in the schedule editor opens your council's website in an in-app Safari view."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在收集安排编辑器中选择“向…查询日期”，会在应用内的 Safari 视图中打开当地议会的网站。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mā te kōwhiri i te hononga tirotiro rā i te ētita hōtaka, ka huaki te paetukutuku o tō kaunihera ki tētahi tirohanga Safari i roto i te taupānga."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "일정 편집기에서 ‘…에서 날짜 확인’을 선택하면 앱 내 Safari 화면에서 관할 지방자치단체 웹사이트가 열립니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेड्यूल एडिटर में ‘… से तारीखें जाँचें’ चुनने पर आपकी स्थानीय परिषद की वेबसाइट ऐप के अंदर Safari व्यू में खुलती है।"
+          }
+        }
+      }
+    },
     "Check each bin's collection date and frequency before saving.": {
       "localizations": {
         "en": {
@@ -2486,6 +2764,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "सहेजने से पहले हर डिब्बे की संग्रह तारीख और आवृत्ति जाँचें।"
+          }
+        }
+      }
+    },
+    "Check the address and choose your property on Auckland Council's website.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the address and choose your property on Auckland Council's website."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请核对地址，然后在奥克兰市议会的网站上选择对应的物业。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tirohia te wāhitau, ka kōwhiri i tō kāinga i te paetukutuku o te Kaunihera o Tāmaki Makaurau."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주소를 확인한 뒤 오클랜드 시의회 웹사이트에서 해당 건물을 선택해 주세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पता जाँचें और ऑकलैंड काउंसिल की वेबसाइट पर अपनी संपत्ति चुनें।"
           }
         }
       }
@@ -2860,6 +3172,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "वीडियो बंद करें"
+          }
+        }
+      }
+    },
+    "Collection areas": {
+      "comment": "Acknowledgements section header for council open data about kerbside collection areas.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collection areas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集区域"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngā rohe kohinga"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수거 구역"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संग्रह क्षेत्र"
           }
         }
       }
@@ -3240,40 +3587,6 @@
         }
       }
     },
-    "Council links open the official website in your browser. The app does not upload your saved address to your council.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Council links open the official website in your browser. The app does not upload your saved address to your council."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "议会链接会在浏览器中打开官方网站。本应用不会将您保存的地址上传给您的议会。"
-          }
-        },
-        "mi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ka huaki ngā hononga kaunihera i te paetukutuku mana i tō pūtirotiro. Kāore te taupānga e tuku i tō wāhitau kua tiakina ki tō kaunihera."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "의회 링크는 브라우저에서 공식 웹사이트를 엽니다. 앱은 저장된 주소를 의회에 업로드하지 않습니다."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "काउंसिल लिंक आपके ब्राउज़र में आधिकारिक वेबसाइट खोलते हैं। ऐप आपका सहेजा गया पता आपकी काउंसिल को अपलोड नहीं करता।"
-          }
-        }
-      }
-    },
     "Council video (English)": {
       "localizations": {
         "en": {
@@ -3583,6 +3896,111 @@
         }
       }
     },
+    "Double tap to look now": {
+      "comment": "VoiceOver hint on the camera viewfinder ring: reads the thing in the ring again now.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double tap to look now"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "双击立即识别"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pāwhiri rua kia tiro nā"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 번 탭하여 지금 인식"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी देखने के लिए दो बार टैप करें"
+          }
+        }
+      }
+    },
+    "Double tap to put it in this bin": {
+      "comment": "VoiceOver hint on a lit bin button (port) at the bottom of the camera: sorts the thing into that bin.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double tap to put it in this bin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "双击放入此桶"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pāwhiri rua hei tuku ki tēnei ipu"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 번 탭하여 이 통에 넣기"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस डिब्बे में डालने के लिए दो बार टैप करें"
+          }
+        }
+      }
+    },
+    "Double tap to set it aside for a drop-off": {
+      "comment": "VoiceOver hint on the drop-off tray card, for a thing no kerbside bin takes.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double tap to set it aside for a drop-off"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "双击留作送往回收点"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pāwhiri rua hei wehe atu mō tētahi wāhi tuku"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 번 탭하여 수거함으로 보낼 것으로 따로 두기"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जमा-स्थान के लिए अलग रखने हेतु दो बार टैप करें"
+          }
+        }
+      }
+    },
     "Drinking glasses and ceramics": {
       "extractionState": "stale",
       "localizations": {
@@ -3858,6 +4276,76 @@
         }
       }
     },
+    "Find any thing in the list to see which bin it goes in under your council's rules.": {
+      "comment": "Sort tab when the device cannot sort with the camera: second sentence.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find any thing in the list to see which bin it goes in under your council's rules."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在列表中查找任何物品，查看按您所在议会的规定应放入哪个桶。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapua tētahi mea i te rārangi hei kite i te ipu e tukuna ai i raro i ngā ture a tō kaunihera."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록에서 물건을 찾아 의회 규정에 따라 어느 통에 넣는지 확인하세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सूची में कोई भी चीज़ खोजें और देखें कि आपकी काउंसिल के नियमों के अनुसार वह किस डिब्बे में जाती है।"
+          }
+        }
+      }
+    },
+    "Find it in the list": {
+      "comment": "Sort tab: button that opens the searchable list of things and where they go. Also the list button's VoiceOver label.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find it in the list"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在列表中查找"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapua i te rārangi"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록에서 찾기"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सूची में खोजें"
+          }
+        }
+      }
+    },
     "Find where an item goes": {
       "localizations": {
         "en": {
@@ -3888,6 +4376,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "जानें कि सामान कहाँ डालना है"
+          }
+        }
+      }
+    },
+    "Find your address and choose your property on Auckland Council's website.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find your address and choose your property on Auckland Council's website."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在奥克兰市议会的网站上搜索您的地址，然后选择对应的物业。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapua tō wāhitau i te paetukutuku o te Kaunihera o Tāmaki Makaurau, ka kōwhiri i tō kāinga."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오클랜드 시의회 웹사이트에서 주소를 검색하고 해당 건물을 선택해 주세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऑकलैंड काउंसिल की वेबसाइट पर अपना पता खोजें और अपनी संपत्ति चुनें।"
           }
         }
       }
@@ -4681,6 +5203,74 @@
         }
       }
     },
+    "Get dates from Auckland Council": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get dates from Auckland Council"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从奥克兰市议会获取收集日期"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tikina ngā rā kohikohi mai i te Kaunihera o Tāmaki Makaurau"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오클랜드 시의회에서 수거 날짜 가져오기"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऑकलैंड काउंसिल से संग्रह की तारीखें पाएँ"
+          }
+        }
+      }
+    },
+    "Get dates from Auckland Council opens the council's website inside the app and fills in the street and suburb from your address if you entered one. Your address search goes to Auckland Council under its privacy policy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get dates from Auckland Council opens the council's website inside the app and fills in the street and suburb from your address if you entered one. Your address search goes to Auckland Council under its privacy policy."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择“从奥克兰市议会获取收集日期”会在应用内打开市议会的网站。如果您已输入地址，应用会填入其中的街道和郊区。地址搜索请求会发送给奥克兰市议会，并按其隐私政策处理。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mā te kōwhiri i te pātene mō ngā rā kohikohi a te Kaunihera o Tāmaki Makaurau, ka huaki tana paetukutuku ki roto i te taupānga. Mēnā kua tāuru koe i tō wāhitau, ka whakakīia te tiriti me te takiwā. Ka tae tō rapunga wāhitau ki te Kaunihera i raro i tana kaupapahere tūmataiti."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘오클랜드 시의회에서 수거 날짜 가져오기’를 선택하면 앱 안에서 시의회 웹사이트가 열립니다. 주소를 입력했다면 해당 주소의 도로명과 교외 지역이 자동으로 채워집니다. 주소 검색 요청은 오클랜드 시의회로 전송되며 시의회의 개인정보 처리방침이 적용됩니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘ऑकलैंड काउंसिल से संग्रह की तारीखें पाएँ’ चुनने पर उसकी वेबसाइट ऐप के अंदर खुलती है। अगर आपने पता दर्ज किया है, तो ऐप उसमें से सड़क और उपनगर भर देता है। आपके पते की खोज ऑकलैंड काउंसिल को जाती है और उसकी गोपनीयता नीति के तहत संभाली जाती है।"
+          }
+        }
+      }
+    },
     "Get Started": {
       "extractionState": "stale",
       "localizations": {
@@ -4746,6 +5336,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "सहायता पाएँ"
+          }
+        }
+      }
+    },
+    "Getting ready…": {
+      "comment": "Sort tab: brief label beside a progress indicator while the recognition model loads.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting ready…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在准备…"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E whakareri ana…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "준비 중…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तैयार हो रहा है…"
           }
         }
       }
@@ -4955,41 +5580,6 @@
         }
       }
     },
-    "Guide": {
-      "comment": "Tab bar label of the third tab: the bin guide (one page per bin). Short noun.",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guide"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "指南"
-          }
-        },
-        "mi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aratohu"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "안내"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "गाइड"
-          }
-        }
-      }
-    },
     "Guide reviewed: %@": {
       "localizations": {
         "en": {
@@ -5123,6 +5713,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hazardous waste (paint, chemicals)"
+          }
+        }
+      }
+    },
+    "Hold one thing in the ring.": {
+      "comment": "Sort tab, camera live: hint under the circular viewfinder ring while it looks for a thing.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold one thing in the ring."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把一件物品放在圆圈里。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puritia tētahi mea ki roto i te porowhita."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "물건 하나를 원 안에 놓아 주세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "एक चीज़ को घेरे में रखें।"
           }
         }
       }
@@ -5299,6 +5924,111 @@
         }
       }
     },
+    "Is it one of these?": {
+      "comment": "Sort tab: small label above the things the camera thinks it might be.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Is it one of these?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "是其中之一吗？"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ko tētahi o ēnei?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 중 하나인가요?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "क्या यह इनमें से कोई है?"
+          }
+        }
+      }
+    },
+    "It also deletes the pictures kept for Last sorted.": {
+      "comment": "Settings, Remove saved data confirmation: added sentence. Last sorted is the Sort list's section of recently sorted things.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It also deletes the pictures kept for Last sorted."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同时也会删除为“最近分类”保存的图片。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka mukua hoki ngā pikitia i tiakina mō Whakarōpū whakamutunga."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "'최근 분류'에 저장된 이미지도 함께 삭제됩니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह “हाल में छाँटा गया” के लिए रखी तस्वीरें भी मिटा देता है।"
+          }
+        }
+      }
+    },
+    "It depends": {
+      "comment": "Sort list: VoiceOver summary for a thing whose bin depends on a yes-or-no question.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It depends"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "视情况而定"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka rerekē"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "상황에 따라 다름"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "निर्भर करता है"
+          }
+        }
+      }
+    },
     "Keep lids closed and leave footpaths, driveways and access to the bins clear.": {
       "localizations": {
         "en": {
@@ -5432,6 +6162,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "语言"
+          }
+        }
+      }
+    },
+    "Last sorted": {
+      "comment": "Sort list: section header for the last things the household sorted with the camera.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last sorted"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近分类"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whakarōpū whakamutunga"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최근 분류"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हाल में छाँटा गया"
           }
         }
       }
@@ -6159,6 +6924,41 @@
         }
       }
     },
+    "New Zealand rules": {
+      "comment": "Sort tab top bar when no council is set: the rules used are New Zealand's national ones.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Zealand rules"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新西兰规定"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngā ture o Aotearoa"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "뉴질랜드 규정"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "न्यूज़ीलैंड के नियम"
+          }
+        }
+      }
+    },
     "Next collections": {
       "comment": "Schedule tab: small uppercase section label above the list of the next six collection dates.",
       "localizations": {
@@ -6264,6 +7064,41 @@
         }
       }
     },
+    "No bin": {
+      "comment": "Sort tab verdict: the thing goes in no kerbside bin (it goes to a drop-off instead). Large heading.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No bin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无对应桶"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kāore he ipu"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "해당 통 없음"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कोई डिब्बा नहीं"
+          }
+        }
+      }
+    },
     "No recycling": {
       "comment": "Schedule tab, Next collections row: muted line under the bin list when that date is the off week of a fortnightly recycling schedule.",
       "localizations": {
@@ -6295,6 +7130,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "रीसाइक्लिंग नहीं"
+          }
+        }
+      }
+    },
+    "No usable collection dates were found for this property.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No usable collection dates were found for this property."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到此物业可用的收集日期。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kāore i kitea he rā kohikohi e taea ana te whakamahi mō tēnei kāinga."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 건물에 사용할 수 있는 수거 날짜를 찾지 못했습니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इस संपत्ति के लिए इस्तेमाल करने योग्य संग्रह की तारीखें नहीं मिलीं।"
           }
         }
       }
@@ -6364,6 +7233,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "आपके कार्यक्रम में नहीं"
+          }
+        }
+      }
+    },
+    "Not sure about this one.": {
+      "comment": "Sort tab: heading when the camera cannot tell confidently what the thing is.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not sure about this one."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个不太确定。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kāore i tino tau mō tēnei."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이건 잘 모르겠어요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसके बारे में पक्का नहीं है।"
+          }
+        }
+      }
+    },
+    "Not this?": {
+      "comment": "Sort tab: small button beside the recognised thing's name, to say the app got the thing wrong.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not this?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不是这个？"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ehara i tēnei?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이게 아닌가요?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह नहीं?"
           }
         }
       }
@@ -6932,6 +7871,41 @@
         }
       }
     },
+    "Open dataset": {
+      "comment": "Acknowledgements: a link to a council's open data page.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open dataset"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开数据集"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whakatuwheratia te huinga raraunga"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "데이터 세트 열기"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "डेटासेट खोलें"
+          }
+        }
+      }
+    },
     "Open on iPhone to add it: %@": {
       "localizations": {
         "en": {
@@ -6997,6 +7971,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open on YouTube"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "comment": "Sort tab when camera permission was refused: button that opens iOS Settings.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设置"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huakina ngā Tautuhinga"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 열기"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सेटिंग्स खोलें"
           }
         }
       }
@@ -7105,6 +8114,41 @@
         }
       }
     },
+    "Opens the source": {
+      "comment": "VoiceOver hint on the rule line under a verdict: opens the official page the rule comes from.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the source"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开来源"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka huaki i te pūtake"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "출처를 엽니다"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "स्रोत खोलता है"
+          }
+        }
+      }
+    },
     "Optional YouTube videos": {
       "localizations": {
         "en": {
@@ -7169,6 +8213,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "वैकल्पिक। वीडियो लोड करने पर YouTube से कनेक्शन बनता है। लिखित गाइड इंटरनेट कनेक्शन के बिना काम करती है।"
+          }
+        }
+      }
+    },
+    "Or: %@": {
+      "comment": "A thing's page: a second way to get rid of a part, %@ is a drop-off name such as 'Caps and lids drop-off'.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Or: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "或：%@"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rānei: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "또는: %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "या: %@"
           }
         }
       }
@@ -7449,6 +8528,41 @@
         }
       }
     },
+    "Pictures are read on your iPhone and never leave it.": {
+      "comment": "Sort tab intro: privacy sentence under 'What bin?'.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pictures are read on your iPhone and never leave it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片在您的 iPhone 上读取，绝不会离开设备。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka pānuitia ngā pikitia i runga i tō iPhone, ā, kāore e wehe atu i reira."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사진은 iPhone에서만 처리되며 밖으로 나가지 않습니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "तस्वीरें आपके iPhone पर ही पढ़ी जाती हैं और कभी बाहर नहीं जातीं।"
+          }
+        }
+      }
+    },
     "Plastic and foil wraps": {
       "localizations": {
         "en": {
@@ -7587,36 +8701,37 @@
         }
       }
     },
-    "Please review your saved collection dates before continuing.": {
+    "Point your camera at something you are throwing away. Bin Day names its bin under your council's rules.": {
+      "comment": "Sort tab intro: first sentence under 'What bin?'. 'Bin Day' is the app's short name.",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Please review your saved collection dates before continuing."
+            "value": "Point your camera at something you are throwing away. Bin Day names its bin under your council's rules."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请先检查已保存的收集日期，再继续。"
+            "value": "把相机对准您要扔掉的东西，Bin Day 会按您所在议会的规定告诉您该放入哪个桶。"
           }
         },
         "mi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arotakengia ō rā kohinga kua tiakina i mua i te haere tonu."
+            "value": "Tohua tō kāmera ki tētahi mea e makaina ana e koe. Ka tohu a Bin Day i tōna ipu i raro i ngā ture a tō kaunihera."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "계속하기 전에 저장된 수거일을 검토하세요."
+            "value": "버릴 물건에 카메라를 향하세요. Bin Day가 의회 규정에 따라 어느 통에 넣는지 알려 드립니다."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आगे बढ़ने से पहले कृपया अपनी सहेजी हुई संग्रह तारीखों की समीक्षा करें।"
+            "value": "जो चीज़ फेंक रहे हैं उस पर कैमरा रखें। Bin Day आपकी काउंसिल के नियमों के अनुसार उसका डिब्बा बताएगा।"
           }
         }
       }
@@ -7822,6 +8937,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "डिब्बे की गाइड पढ़ने से YouTube लोड नहीं होता। ‘वीडियो लोड करें’ चुनने पर गोपनीयता-संवर्धित प्लेयर और अस्थायी वेब सत्र के ज़रिए YouTube से कनेक्शन बनता है। लोड होते समय YouTube को नेटवर्क और डिवाइस की जानकारी मिल सकती है। YouTube अलग से खोलने पर उस ऐप या ब्राउज़र की गोपनीयता सेटिंग्स लागू होती हैं।"
+          }
+        }
+      }
+    },
+    "Reading collection dates…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading collection dates…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在读取收集日期…"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E pānui ana i ngā rā kohikohi…"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "수거 날짜를 읽는 중…"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "संग्रह की तारीखें पढ़ी जा रही हैं…"
           }
         }
       }
@@ -8683,6 +9832,41 @@
         }
       }
     },
+    "Retrieved %@": {
+      "comment": "Acknowledgements: the date a council's open data was downloaded, e.g. 'Retrieved 28 November 2026'.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retrieved %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获取于%@"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I tīkina i te %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가져온 날짜: %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ को प्राप्त किया गया"
+          }
+        }
+      }
+    },
     "Retry video": {
       "localizations": {
         "en": {
@@ -8885,6 +10069,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "垃圾"
+          }
+        }
+      }
+    },
+    "Rule: %@. Source: %@": {
+      "comment": "VoiceOver label for the line under a verdict: %1 is the rule's text, %2 the title of the official source.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rule: %@. Source: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "规则：%@。来源：%@"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te ture: %@. Te pūtake: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "규칙: %@. 출처: %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नियम: %@. स्रोत: %@"
+          }
+        }
+      }
+    },
+    "Rules: %@": {
+      "comment": "VoiceOver label for the council capsule at the top of the camera: %@ is the council's name, whose rules are used.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rules: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "规则：%@"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngā ture: %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "규칙: %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नियम: %@"
           }
         }
       }
@@ -9231,6 +10485,76 @@
         }
       }
     },
+    "Search things": {
+      "comment": "Sort list: placeholder in the search field for household things.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search things"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索物品"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapua mea"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "물건 검색"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "चीज़ें खोजें"
+          }
+        }
+      }
+    },
+    "See the rule": {
+      "comment": "Sort tab: a row under the verdict, shown when the rule line does not fit; opens the rule and its sources.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the rule"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看规则"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tirohia te ture"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "규칙 보기"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नियम देखें"
+          }
+        }
+      }
+    },
     "Set Collection Schedule": {
       "extractionState": "stale",
       "localizations": {
@@ -9509,6 +10833,111 @@
         }
       }
     },
+    "Shows other things it could be, and the list": {
+      "comment": "VoiceOver hint on 'Not this?'.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows other things it could be, and the list"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示其他可能的物品和列表"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka whakaatu i ētahi atu mea pea, me te rārangi"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 후보와 목록을 보여 줍니다"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दूसरी संभावित चीज़ें और सूची दिखाता है"
+          }
+        }
+      }
+    },
+    "Shows the rule and its sources": {
+      "comment": "VoiceOver hint for the See the rule row.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the rule and its sources"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示规则及其来源"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka whakaatu i te ture me ōna pūtake"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "규칙과 출처를 보여 줍니다"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नियम और उसके स्रोत दिखाता है"
+          }
+        }
+      }
+    },
+    "Shows where it goes": {
+      "comment": "VoiceOver hint on a candidate thing's button when the app is unsure.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows where it goes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示它应放在哪里"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka whakaatu i te wāhi e tukuna ai"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "어디에 넣는지 보여 줍니다"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "दिखाता है कि यह कहाँ जाता है"
+          }
+        }
+      }
+    },
     "Skip this collection": {
       "localizations": {
         "en": {
@@ -9641,6 +11070,111 @@
           "stringUnit": {
             "state": "translated",
             "value": "मिट्टी, पत्थर और उपचारित लकड़ी"
+          }
+        }
+      }
+    },
+    "Sort": {
+      "comment": "Tab bar: the camera tab that names the bin for a thing. Keep it short (one word).",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分类"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whakarōpū"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "분류"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छाँटें"
+          }
+        }
+      }
+    },
+    "Sort reads camera frames on this device to recognise a thing. Frames are never sent anywhere. Camera access is optional; the list gives the same answers without it.": {
+      "comment": "Privacy and Help, Camera section: first paragraph. Replaces the earlier wording.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort reads camera frames on this device to recognise a thing. Frames are never sent anywhere. Camera access is optional; the list gives the same answers without it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“分类”在此设备上读取相机画面来识别物品，画面绝不会发送到任何地方。相机权限是可选的；不用相机，列表也能给出同样的答案。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka pānuitia e Whakarōpū ngā anga kāmera i runga i tēnei pūrere hei tautuhi i tētahi mea. Kāore ngā anga e tukuna ki hea noa. He kōwhiringa te whakaaetanga kāmera; ka rite tonu ngā whakautu o te rārangi ahakoa kāore he kāmera."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "분류는 이 기기에서 카메라 화면을 읽어 물건을 인식합니다. 화면은 어디로도 전송되지 않습니다. 카메라 접근은 선택 사항이며, 카메라 없이도 목록에서 같은 답을 얻을 수 있습니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छाँटें इस डिवाइस पर कैमरे के फ़्रेम पढ़कर चीज़ को पहचानता है। फ़्रेम कहीं भेजे नहीं जाते। कैमरा एक्सेस वैकल्पिक है; इसके बिना भी सूची वही जवाब देती है।"
+          }
+        }
+      }
+    },
+    "Sort recognises things with a model made by others. Their licences follow.": {
+      "comment": "Acknowledgements page: short note above the licence texts.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort recognises things with a model made by others. Their licences follow."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“分类”使用他人制作的模型来识别物品。其许可证见下文。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka tautuhi a Whakarōpū i ngā mea mā tētahi tauira i hangaia e ētahi atu. Kei raro iho ō rātou raihana."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "분류는 다른 사람들이 만든 모델로 물건을 인식합니다. 해당 라이선스는 아래와 같습니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "छाँटें दूसरों के बनाए मॉडल से चीज़ों को पहचानता है। उनके लाइसेंस नीचे दिए हैं।"
           }
         }
       }
@@ -9846,6 +11380,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Styrofoam and polystyrene"
+          }
+        }
+      }
+    },
+    "Suggested collection dates come from council open data. Bin Day NZ simplified the area boundaries and road lines and worked out each bin's dates from the data.": {
+      "comment": "Acknowledgements, above the list of councils whose open data the app uses (CC BY attribution, including the changes made).",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggested collection dates come from council open data. Bin Day NZ simplified the area boundaries and road lines and worked out each bin's dates from the data."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "推荐的收集日期来自市议会的开放数据。Bin Day NZ 简化了区域边界和道路线条，并根据这些数据推算出每种垃圾桶的收集日期。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nō ngā raraunga tuwhera a ngā kaunihera ngā rā kohinga e marohitia ana. I whakamāmātia e Bin Day NZ ngā paenga o ngā rohe me ngā rārangi rori, ā, i tātaihia ngā rā o ia ipu i aua raraunga."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "제안된 수거일은 시의회의 공개 데이터에서 가져왔습니다. Bin Day NZ는 구역 경계와 도로 선을 단순화하고 이 데이터로 각 쓰레기통의 수거일을 계산했습니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सुझाई गई संग्रह तारीखें काउंसिल के ओपन डेटा से ली गई हैं। Bin Day NZ ने क्षेत्रों की सीमाएँ और सड़कों की रेखाएँ सरल कीं और इसी डेटा से हर डिब्बे की तारीखें निकालीं।"
           }
         }
       }
@@ -10160,6 +11729,76 @@
         }
       }
     },
+    "The camera is being used by something else. Sort will carry on when it is free.": {
+      "comment": "Sort tab when the camera is interrupted (for example by a call or another app).",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera is being used by something else. Sort will carry on when it is free."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机正被其他程序占用，空闲后“分类”会继续。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kei te whakamahia te kāmera e tētahi atu mea. Ka haere tonu a Whakarōpū ina wātea."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카메라를 다른 곳에서 사용 중입니다. 사용이 끝나면 분류가 계속됩니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैमरा किसी और चीज़ में इस्तेमाल हो रहा है। खाली होते ही छाँटें फिर चालू हो जाएगा।"
+          }
+        }
+      }
+    },
+    "The camera stopped working. Leave this tab and come back to try again.": {
+      "comment": "Sort tab when the camera failed.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera stopped working. Leave this tab and come back to try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机已停止工作。请离开此标签页后再回来重试。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kua mutu te mahi a te kāmera. Wehea tēnei ripa, ā, hoki mai anō kia whakamātau anō."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카메라가 작동을 멈췄습니다. 이 탭에서 나갔다가 다시 들어와 주세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैमरा काम करना बंद हो गया। इस टैब से बाहर जाकर वापस आएँ और फिर कोशिश करें।"
+          }
+        }
+      }
+    },
     "The collection schedule or reminder time is invalid. Check your schedule and try again.": {
       "localizations": {
         "en": {
@@ -10297,6 +11936,41 @@
         }
       }
     },
+    "The rule": {
+      "comment": "Sort tab: title of the sheet listing each part's rule line and its sources.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rule"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "规则"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te ture"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "규칙"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नियम"
+          }
+        }
+      }
+    },
     "The video could not load. Check your connection, retry, or read the guide above.": {
       "localizations": {
         "en": {
@@ -10400,6 +12074,109 @@
         }
       }
     },
+    "These dates and frequencies came from Auckland Council's page. Check them before confirming.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These dates and frequencies came from Auckland Council's page. Check them before confirming."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这些日期和收集频率来自奥克兰市议会的网页。请核对后再确认。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nō te whārangi o te Kaunihera o Tāmaki Makaurau ēnei rā me ngā auau kohikohi. Tirohia ēnei i mua i te whakaū."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 날짜와 수거 주기는 오클랜드 시의회 페이지에서 가져왔습니다. 확정하기 전에 확인해 주세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ये तारीखें और संग्रह की आवृत्तियाँ ऑकलैंड काउंसिल के पेज से ली गई हैं। पुष्टि करने से पहले इन्हें जाँचें।"
+          }
+        }
+      }
+    },
+    "These dates came from %@ open data for your address. Check them before confirming.": {
+      "comment": "Under a draft schedule and at the top of the schedule editor. %@ is a council's name, e.g. 'Christchurch City Council'.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These dates came from %@ open data for your address. Check them before confirming."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这些日期是根据您的地址，从%@的开放数据中得出的。请核对后再确认。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nō ngā raraunga tuwhera a %@ ēnei rā mō tō wāhitau. Tirohia ēnei i mua i te whakaū."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 날짜는 주소를 기준으로 %@의 공개 데이터에서 가져왔습니다. 확정하기 전에 확인해 주세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ये तारीखें आपके पते के लिए %@ के ओपन डेटा से ली गई हैं। पुष्टि करने से पहले इन्हें जाँचें।"
+          }
+        }
+      }
+    },
+    "These dates came from Auckland Council's page. We assumed the collection frequency for %@. Check the dates and frequencies before confirming.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These dates came from Auckland Council's page. We assumed the collection frequency for %@. Check the dates and frequencies before confirming."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这些日期来自奥克兰市议会的网页。%@的收集频率是按默认值填写的。确认前，请核对日期和收集频率。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nō te whārangi o te Kaunihera o Tāmaki Makaurau ēnei rā. I whakamahia he auau kohikohi taunoa mō %@. Tirohia ngā rā me ngā auau i mua i te whakaū."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 날짜는 오클랜드 시의회 페이지에서 가져왔습니다. %@의 수거 주기는 기본값으로 입력했습니다. 확정하기 전에 날짜와 수거 주기를 확인해 주세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ये तारीखें ऑकलैंड काउंसिल के पेज से ली गई हैं। %@ के लिए संग्रह की आवृत्ति अनुमान से भरी गई है। पुष्टि करने से पहले तारीखें और आवृत्तियाँ जाँचें।"
+          }
+        }
+      }
+    },
     "They are at the kerb. Reminders for this collection are off.": {
       "comment": "Sentence after the bins were marked as out at the kerb; the app has cancelled this collection's reminders.",
       "localizations": {
@@ -10431,6 +12208,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "डिब्बे सड़क किनारे हैं। इस संग्रह के अनुस्मारक बंद हैं।"
+          }
+        }
+      }
+    },
+    "This device can't sort with the camera.": {
+      "comment": "Sort tab when there is no camera or no recogniser on this device: first sentence.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device can't sort with the camera."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此设备无法用相机分类。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kāore e taea e tēnei pūrere te whakarōpū mā te kāmera."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 기기는 카메라로 분류할 수 없습니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह डिवाइस कैमरे से नहीं छाँट सकता।"
           }
         }
       }
@@ -10606,6 +12418,40 @@
         }
       }
     },
+    "Try again": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngana anō"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 시도"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फिर से कोशिश करें"
+          }
+        }
+      }
+    },
     "Turn on reminders": {
       "comment": "Prominent button on Today when app reminders are switched off; opens Settings.",
       "localizations": {
@@ -10637,6 +12483,111 @@
           "stringUnit": {
             "state": "translated",
             "value": "अनुस्मारक चालू करें"
+          }
+        }
+      }
+    },
+    "Turn on the camera": {
+      "comment": "Sort tab intro: primary button that asks for camera permission.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on the camera"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启相机"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whakakāhia te kāmera"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카메라 켜기"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैमरा चालू करें"
+          }
+        }
+      }
+    },
+    "Turn the torch off": {
+      "comment": "VoiceOver label for the torch button on the camera when the torch is on.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the torch off"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭手电筒"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whakawetohia te rama"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "손전등 끄기"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टॉर्च बंद करें"
+          }
+        }
+      }
+    },
+    "Turn the torch on": {
+      "comment": "VoiceOver label for the torch button on the camera when the torch is off.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the torch on"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开手电筒"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whakakāhia te rama"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "손전등 켜기"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "टॉर्च चालू करें"
           }
         }
       }
@@ -10950,6 +12901,41 @@
         }
       }
     },
+    "Viewfinder": {
+      "comment": "VoiceOver label for the circular camera ring that reads the thing inside it.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viewfinder"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取景框"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porowhita tirotiro"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "뷰파인더"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "व्यूफ़ाइंडर"
+          }
+        }
+      }
+    },
     "Waikato": {
       "comment": "Place name; identical in te reo Māori.",
       "localizations": {
@@ -10981,6 +12967,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "वाइकाटो"
+          }
+        }
+      }
+    },
+    "We couldn't load your saved collection dates. Check your council's collection dates, then enter them again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't load your saved collection dates. Check your council's collection dates, then enter them again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载您保存的收运日期。请查看您所在地方议会公布的收运日期，然后重新输入。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kāore i taea te uta i ō rā kohikohi kua tiakina. Tirohia ngā rā kohikohi a tō kaunihera, kātahi ka tāuru anō."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 수거 날짜를 불러오지 못했습니다. 관할 지방자치단체의 수거 날짜를 확인한 뒤 다시 입력해 주세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी सहेजी गई संग्रह की तारीखें लोड नहीं हो सकीं। अपनी स्थानीय परिषद की संग्रह तारीखें देखें, फिर उन्हें दोबारा दर्ज करें।"
+          }
+        }
+      }
+    },
+    "We filled in dates from your earlier setup. Check them against your council's collection dates before confirming.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We filled in dates from your earlier setup. Check them against your council's collection dates before confirming."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我们已根据您之前的设置填入收运日期。确认前，请与您所在地方议会公布的收运日期核对。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I whakakī mātou i ngā rā kohikohi mai i tō tatūnga o mua. Whakatauritea ki ngā rā kohikohi a tō kaunihera i mua i te whakaū."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 설정의 수거 날짜를 채워 넣었습니다. 확인하기 전에 관할 지방자치단체의 수거 날짜와 비교해 주세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हमने आपके पिछले सेटअप से संग्रह की तारीखें भर दी हैं। पुष्टि करने से पहले उन्हें अपनी स्थानीय परिषद की संग्रह तारीखों से मिलाएँ।"
           }
         }
       }
@@ -11190,6 +13244,251 @@
         }
       }
     },
+    "What bin?": {
+      "comment": "Sort tab: large title on the intro screen, and the list's navigation title.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What bin?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "哪个桶？"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ko tēhea ipu?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "어느 통?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कौन सा डिब्बा?"
+          }
+        }
+      }
+    },
+    "What each of your council's bins takes, with the council's own pages.": {
+      "comment": "Sort list: footnote under the 'Bin guide' row.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What each of your council's bins takes, with the council's own pages."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您所在议会的每个桶可放什么，附议会自己的页面。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngā mea e whakaaetia ana e ia ipu a tō kaunihera, me ngā whārangi a te kaunihera ake."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "의회의 각 통에 무엇을 넣을 수 있는지, 의회 자체 페이지와 함께 안내합니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी काउंसिल के हर डिब्बे में क्या जाता है, काउंसिल के अपने पन्नों के साथ।"
+          }
+        }
+      }
+    },
+    "When you sort a thing, a small cut-out picture of it is kept on this device for Last sorted. Remove saved data in Settings deletes these pictures.": {
+      "comment": "Privacy and Help, Camera section: second paragraph. 'Last sorted' and 'Remove saved data' are names of things in the app.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you sort a thing, a small cut-out picture of it is kept on this device for Last sorted. Remove saved data in Settings deletes these pictures."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分类一件物品时，其小幅抠图会保存在此设备上，用于“最近分类”。在设置中选择“删除已保存的数据”会删除这些图片。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ina whakarōpūhia e koe tētahi mea, ka tiakina tētahi pikitia iti kua tapahia o taua mea ki tēnei pūrere mō Whakarōpū whakamutunga. Ka mukua ēnei pikitia e Tangohia ngā raraunga kua tiakina i ngā Tautuhinga."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "물건을 분류하면 '최근 분류'를 위해 그 물건의 작은 누끼 이미지가 이 기기에 저장됩니다. 설정의 '저장된 데이터 삭제'를 선택하면 이 이미지가 삭제됩니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जब आप कोई चीज़ छाँटते हैं, तो “हाल में छाँटा गया” के लिए उसकी एक छोटी कटी हुई तस्वीर इस डिवाइस पर रखी जाती है। सेटिंग्स में “सहेजा गया डेटा हटाएँ” इन तस्वीरों को मिटा देता है।"
+          }
+        }
+      }
+    },
+    "Where a council publishes its collection areas or each road's collection day as open data, Bin Day NZ suggests dates by matching your address and its map location with that data, which is stored in the app. The match happens on this device; nothing is sent to the council.": {
+      "comment": "Privacy and Help, Address and location search section.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where a council publishes its collection areas or each road's collection day as open data, Bin Day NZ suggests dates by matching your address and its map location with that data, which is stored in the app. The match happens on this device; nothing is sent to the council."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果市议会以开放数据形式发布其收集区域或每条道路的收集日，Bin Day NZ 会将您的地址及其地图位置与应用内存储的这些数据进行比对，从而推荐日期。比对在此设备上完成，不会向市议会发送任何信息。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mēnā ka whakaputaina e tētahi kaunihera ōna rohe kohinga, te rā kohinga rānei o ia rori, hei raraunga tuwhera, ka marohi a Bin Day NZ i ngā rā mā te whakarite i tō wāhitau me tōna tauwāhi mahere ki aua raraunga, e penapenatia ana ki roto i te taupānga. Ka mahia te whakarite ki tēnei pūrere; kāore he mea e tukuna ki te kaunihera."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시의회가 수거 구역이나 도로별 수거일을 공개 데이터로 게시한 경우, Bin Day NZ는 주소와 그 지도상 위치를 앱에 저장된 해당 데이터와 대조해 날짜를 제안합니다. 대조는 이 기기에서 이루어지며 시의회로는 아무것도 전송되지 않습니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जहाँ कोई काउंसिल अपने संग्रह क्षेत्रों या हर सड़क के संग्रह दिवस को ओपन डेटा के रूप में प्रकाशित करती है, वहाँ Bin Day NZ आपके पते और उसकी मानचित्र स्थिति को ऐप में रखे उस डेटा से मिलाकर तारीखें सुझाता है। यह मिलान इसी डिवाइस पर होता है; काउंसिल को कुछ नहीं भेजा जाता।"
+          }
+        }
+      }
+    },
+    "Where is the %@?": {
+      "comment": "VoiceOver label for the 'Where?' button on the drop-off tray: %@ is the drop-off's name, such as 'battery drop-off'.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where is the %@?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@在哪里？"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kei hea te %@?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@은(는) 어디에 있나요?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ कहाँ है?"
+          }
+        }
+      }
+    },
+    "Where?": {
+      "comment": "Button on the drop-off tray that opens an official page saying where to take the thing.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在哪里？"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kei hea?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "어디에?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कहाँ?"
+          }
+        }
+      }
+    },
+    "Which one is it?": {
+      "comment": "Sort tab: heading over other possible things after 'Not this?' is tapped.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which one is it?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "是哪一个？"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ko tēhea tēnei?"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "어느 것인가요?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इनमें से कौन सा है?"
+          }
+        }
+      }
+    },
     "Window glass and mirrors": {
       "localizations": {
         "en": {
@@ -11289,6 +13588,145 @@
           "stringUnit": {
             "state": "translated",
             "value": "अनुमति न मिलने पर भी आप सेटअप पूरा कर सकते हैं। ‘आज’ और ‘सेटिंग्स’ में बाद में अनुस्मारक सक्षम करने का तरीका बताया जाएगा।"
+          }
+        }
+      }
+    },
+    "You can still find any thing in the list.": {
+      "comment": "Sort tab when the camera is interrupted or failed: second sentence.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can still find any thing in the list."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您仍可在列表中查找任何物品。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka taea tonutia te rapu i tētahi mea i te rārangi."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "목록에서 여전히 물건을 찾을 수 있습니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आप सूची में अब भी कोई भी चीज़ खोज सकते हैं।"
+          }
+        }
+      }
+    },
+    "Your address is near the edge of a collection area, so these dates may not apply to your property. Check them with %@ before confirming.": {
+      "comment": "Under a draft schedule from council open data when the address is close to a collection area boundary. %@ is a council's name.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your address is near the edge of a collection area, so these dates may not apply to your property. Check them with %@ before confirming."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您的地址靠近收集区域的边界，这些日期可能不适用于您的房产。请先向%@核对，再确认。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kei te taha o tētahi rohe kohinga tō wāhitau, nō reira tērā pea kāore ēnei rā e hāngai ki tō whare. Tirohia ēnei ki %@ i mua i te whakaū."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주소가 수거 구역 경계와 가까워 이 날짜가 해당 주소에 맞지 않을 수 있습니다. 확정하기 전에 %@에서 확인해 주세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका पता किसी संग्रह क्षेत्र की सीमा के पास है, इसलिए हो सकता है कि ये तारीखें आपकी संपत्ति पर लागू न हों। पुष्टि करने से पहले इन्हें %@ से जाँचें।"
+          }
+        }
+      }
+    },
+    "Your address labels your schedule. Collection dates come from your council, and you confirm them.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your address labels your schedule. Collection dates come from your council, and you confirm them."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地址用于标记您的收集安排。收集日期由当地议会提供，并由您确认。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka noho tō wāhitau hei tapanga mō tō hōtaka. Nō tō kaunihera ngā rā kohikohi, ā, māu e whakaū."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "주소는 수거 일정을 구분하는 데 쓰입니다. 수거 날짜는 관할 지방자치단체에서 안내하며, 사용자가 확인합니다."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपका पता आपके शेड्यूल की पहचान बताता है। संग्रह की तारीखें आपकी स्थानीय परिषद से आती हैं और आप उनकी पुष्टि करते हैं।"
+          }
+        }
+      }
+    },
+    "Your bins": {
+      "comment": "Sort list: section header above the 'Bin guide' row.",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your bins"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您的垃圾桶"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ō ipu"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내 쓰레기통"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपके डिब्बे"
           }
         }
       }

@@ -1,0 +1,149 @@
+[
+  {
+    "councilIds": [
+      "christchurch-city-council"
+    ],
+    "publisher": "Christchurch City Council",
+    "datasets": [
+      "Refuse Collection (OpenData)",
+      "Recycling Collection (OpenData)",
+      "Organic Collection (OpenData)"
+    ],
+    "url": "https://opendata-christchurchcity.hub.arcgis.com/",
+    "licence": "CC BY 4.0",
+    "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-29"
+  },
+  {
+    "councilIds": [
+      "gisborne-district-council"
+    ],
+    "publisher": "Gisborne District Council",
+    "datasets": [
+      "Refuse and Recycling Collection Day"
+    ],
+    "url": "https://www.arcgis.com/home/item.html?id=d27ecbb6a0c24a338bb50b27acc1dc0f",
+    "licence": "CC BY 4.0",
+    "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-29"
+  },
+  {
+    "councilIds": [
+      "gore-district-council"
+    ],
+    "publisher": "Gore District Council",
+    "datasets": [
+      "Southland Refuse Collection Days (Environment Southland)"
+    ],
+    "url": "https://www.arcgis.com/home/item.html?id=3cb7eb47f21741ccae60500d984e7c19",
+    "licence": "CC BY 4.0",
+    "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-29"
+  },
+  {
+    "councilIds": [
+      "invercargill-city-council"
+    ],
+    "publisher": "Invercargill City Council",
+    "datasets": [
+      "Southland Refuse Collection Days (Environment Southland)"
+    ],
+    "url": "https://www.arcgis.com/home/item.html?id=3cb7eb47f21741ccae60500d984e7c19",
+    "licence": "CC BY 4.0",
+    "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-29"
+  },
+  {
+    "councilIds": [
+      "marlborough-district-council"
+    ],
+    "publisher": "Marlborough District Council",
+    "datasets": [
+      "Recycling/Waste Collection Day"
+    ],
+    "url": "https://data-marlborough.opendata.arcgis.com/datasets/marlborough::recycling-waste-collection-day",
+    "licence": "CC BY 4.0",
+    "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-29"
+  },
+  {
+    "councilIds": [
+      "masterton-district-council",
+      "carterton-district-council",
+      "south-wairarapa-district-council"
+    ],
+    "publisher": "Masterton District Council",
+    "datasets": [
+      "Masterton Rubbish Collection Zones"
+    ],
+    "url": "https://www.arcgis.com/home/item.html?id=df36ed771684408496f78aee7de2ec18",
+    "licence": "CC BY 3.0 NZ",
+    "licenceURL": "https://creativecommons.org/licenses/by/3.0/nz/",
+    "retrieved": "2026-11-29"
+  },
+  {
+    "councilIds": [
+      "new-plymouth-district-council"
+    ],
+    "publisher": "New Plymouth District Council",
+    "datasets": [
+      "NPDC Cadastral: Rated Refuse Properties"
+    ],
+    "url": "https://www.arcgis.com/home/item.html?id=4e3edebb805b46588fac4e7b3a26e93f",
+    "licence": "CC BY 4.0",
+    "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-29"
+  },
+  {
+    "councilIds": [
+      "palmerston-north-city-council"
+    ],
+    "publisher": "Palmerston North City Council",
+    "datasets": [
+      "PNCC Refuse Collection"
+    ],
+    "url": "https://catalogue.data.govt.nz/dataset/pncc-refuse-collection",
+    "licence": "CC BY 4.0",
+    "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-29"
+  },
+  {
+    "councilIds": [
+      "southland-district-council"
+    ],
+    "publisher": "Southland District Council",
+    "datasets": [
+      "Southland Refuse Collection Days (Environment Southland)"
+    ],
+    "url": "https://www.arcgis.com/home/item.html?id=3cb7eb47f21741ccae60500d984e7c19",
+    "licence": "CC BY 4.0",
+    "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-29"
+  },
+  {
+    "councilIds": [
+      "taupo-district-council"
+    ],
+    "publisher": "Taupō District Council",
+    "datasets": [
+      "Refuse Collection"
+    ],
+    "url": "https://www.arcgis.com/home/item.html?id=afb17180a3df48c885bf71e83401aa5b",
+    "licence": "CC BY 4.0",
+    "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-29"
+  },
+  {
+    "councilIds": [
+      "waimakariri-district-council"
+    ],
+    "publisher": "Waimakariri District Council",
+    "datasets": [
+      "Kerbside Collection Areas"
+    ],
+    "url": "https://www.arcgis.com/home/item.html?id=d1b73145c7e14c4d9f66aab91ec9fca4",
+    "licence": "CC BY 4.0",
+    "licenceURL": "https://creativecommons.org/licenses/by/4.0/",
+    "retrieved": "2026-11-29"
+  }
+]

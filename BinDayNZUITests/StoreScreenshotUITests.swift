@@ -25,21 +25,44 @@ final class StoreScreenshotUITests: XCTestCase {
         sleep(1)
         capture("03-schedule-editor")
 
-        // Rubbish stays weekly and recycling fortnightly (the defaults); food scraps becomes
-        // fortnightly on the other week.
-        // The form is lazy, so the rows are found by position under the Food Scraps toggle.
-        let foodScrapsToggle = app.switches["Food Scraps"]
-        reveal(foodScrapsToggle)
-        let foodScrapsFrequency = try XCTUnwrap(firstControl(below: foodScrapsToggle,
-            in: app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Frequency, "))))
-        reveal(foodScrapsFrequency)
-        foodScrapsFrequency.tap()
-        app.buttons["Fortnightly"].tap()
-        let foodScrapsNextDate = try XCTUnwrap(firstControl(below: foodScrapsToggle, in: app.segmentedControls))
-        reveal(foodScrapsNextDate)
-        foodScrapsNextDate.buttons.element(boundBy: 1).tap()
-        sleep(1)
-        capture("03b-schedule-editor-food-scraps")
+        // On iPad the editor is a centred form sheet whose picker popovers XCUITest cannot drive
+        // reliably, so the iPad set keeps the default schedule and skips the food scraps capture.
+        if UIDevice.current.userInterfaceIdiom != .pad {
+            // Rubbish stays weekly and recycling fortnightly (the defaults); food scraps becomes
+            // fortnightly on the other week.
+            // The form is lazy, so the rows are found by position under the Food Scraps toggle.
+            let foodScrapsToggle = app.switches["Food Scraps"]
+            reveal(foodScrapsToggle)
+            let foodScrapsFrequency = try XCTUnwrap(firstControl(below: foodScrapsToggle,
+                in: app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Frequency, "))))
+            // On iPad the editor is a centred sheet whose bottom edge clips a row that is only just
+            // hittable, and the frequency popover is still animating when its items first exist. Bring
+            // the next row inside first, wait before choosing, and confirm the choice took.
+            if let dayRow = firstControl(below: foodScrapsToggle,
+                in: app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Collection day, "))) {
+                reveal(dayRow)
+            }
+            reveal(foodScrapsFrequency)
+            for attempt in 1...3 {
+                if !app.buttons["Fortnightly"].exists { foodScrapsFrequency.tap() }
+                let fortnightly = app.buttons["Fortnightly"]
+                XCTAssertTrue(fortnightly.waitForExistence(timeout: 3), "The frequency menu must open")
+                sleep(1)
+                fortnightly.tap()
+                if waitUntil(foodScrapsFrequency, matches: "label == %@", "Frequency, Fortnightly") { break }
+                XCTAssertLessThan(attempt, 3, "Choosing Fortnightly must change the Food Scraps frequency")
+            }
+            // The Next collection picker appears once the frequency menu has closed; wait for a second
+            // segmented control (recycling already has one) before locating the one under Food Scraps.
+            XCTAssertTrue(app.segmentedControls.element(boundBy: 1).waitForExistence(timeout: 5),
+                          "Food Scraps must show a Next collection picker once fortnightly")
+            reveal(foodScrapsToggle)
+            let foodScrapsNextDate = try XCTUnwrap(firstControl(below: foodScrapsToggle, in: app.segmentedControls))
+            reveal(foodScrapsNextDate)
+            foodScrapsNextDate.buttons.element(boundBy: 1).tap()
+            sleep(1)
+            capture("03b-schedule-editor-food-scraps")
+        }
 
         let confirmation = app.switches["These dates look right"]
         reveal(confirmation.switches.firstMatch)
@@ -82,7 +105,7 @@ final class StoreScreenshotUITests: XCTestCase {
         sleep(1)
         capture("04b-schedule-next-collections")
 
-        tab("Guide").tap()
+        openGuide()
         XCTAssertTrue(guideHeading("Rubbish").waitForExistence(timeout: 5))
         sleep(1)
         capture("06-guide")
@@ -92,6 +115,7 @@ final class StoreScreenshotUITests: XCTestCase {
         sleep(1)
         capture("06b-guide-second-bin")
 
+        closeGuide()
         tab("Today").tap()
         let settings = app.buttons["Settings"].firstMatch
         XCTAssertTrue(settings.waitForExistence(timeout: 5))
@@ -100,6 +124,56 @@ final class StoreScreenshotUITests: XCTestCase {
         sleep(1)
         capture("07-settings")
         app.navigationBars["Settings"].buttons["Done"].tap()
+    }
+
+    /// Listing captures that need a set-up app: run this after testCaptureStoreScreenshots on the
+    /// same simulator without uninstalling. Rolls the bins to the kerb, undoes it, then captures
+    /// Today and the Guide in the dark appearance before restoring light.
+    func testCaptureExtraScreenshots() throws {
+        XCTAssertTrue(tab("Today").waitForExistence(timeout: 10))
+        let stage = app.descendants(matching: .any).matching(NSPredicate(format: "label ENDSWITH %@", " bins")).firstMatch
+        XCTAssertTrue(stage.waitForExistence(timeout: 10), "Today must show the household's bins")
+        let from = stage.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.6))
+        let to = stage.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.6))
+        from.press(forDuration: 0.1, thenDragTo: to, withVelocity: .default, thenHoldForDuration: 0.1)
+        let done = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Done for tonight")).firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 5), "The swipe must roll the bins to the kerb")
+        sleep(2)
+        capture("01b-today-at-kerb")
+        app.buttons["Undo"].firstMatch.tap()
+        let back = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Out tonight")).firstMatch
+        XCTAssertTrue(back.waitForExistence(timeout: 5), "Undo must bring the bins back")
+
+        XCUIDevice.shared.appearance = .dark
+        sleep(5) // iPad takes several seconds to re-render the whole screen
+        capture("01c-today-dark")
+        openGuide()
+        XCTAssertTrue(guideHeading("Rubbish").waitForExistence(timeout: 5))
+        sleep(1)
+        capture("06c-guide-dark")
+        XCUIDevice.shared.appearance = .light
+        sleep(1)
+        closeGuide()
+        tab("Today").tap()
+    }
+
+    /// The Guide lives behind the Sort tab's list since 2.0: Sort, Find it in the list, Bin guide.
+    private func openGuide() {
+        tab("Sort").tap()
+        let list = app.buttons["Find it in the list"].firstMatch
+        XCTAssertTrue(list.waitForExistence(timeout: 5))
+        list.tap()
+        let guide = app.buttons["Bin guide"].firstMatch
+        XCTAssertTrue(guide.waitForExistence(timeout: 5))
+        guide.tap()
+    }
+
+    /// Back out of the Guide and close the list sheet so the tab bar is reachable again.
+    private func closeGuide() {
+        app.navigationBars["Bin guide"].buttons.element(boundBy: 0).tap()
+        let done = app.buttons["Done"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        done.tap()
     }
 
     /// The large bin name heading a Guide page.
@@ -171,6 +245,12 @@ final class StoreScreenshotUITests: XCTestCase {
         hierarchy.lifetime = .keepAlways
         add(hierarchy)
         XCTAssertTrue(element.isHittable, "Control must remain reachable: \(element)")
+    }
+
+    /// Waits until the element satisfies the predicate, without registering an expectation on the test.
+    private func waitUntil(_ element: XCUIElement, matches format: String, _ value: String, timeout: TimeInterval = 3) -> Bool {
+        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: format, value), object: element)
+        return XCTWaiter().wait(for: [expectation], timeout: timeout) == .completed
     }
 
     private func capture(_ name: String) {

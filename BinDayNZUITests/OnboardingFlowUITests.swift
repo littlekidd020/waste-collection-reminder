@@ -74,11 +74,12 @@ final class OnboardingFlowUITests: XCTestCase {
         tab("Schedule").tap()
         XCTAssertTrue(app.staticTexts["Next collections"].waitForExistence(timeout: 5))
         capture("07-schedule")
-        tab("Guide").tap()
+        openGuide()
         XCTAssertTrue(guideHeading("Rubbish").waitForExistence(timeout: 5))
         XCTAssertFalse(app.webViews.firstMatch.exists)
         capture("08-guide-rubbish")
 
+        closeGuide()
         tab("Today").tap()
         let settings = app.buttons["Settings"].firstMatch
         XCTAssertTrue(settings.waitForExistence(timeout: 5))
@@ -114,9 +115,10 @@ final class OnboardingFlowUITests: XCTestCase {
         tab("Schedule").tap()
         XCTAssertTrue(app.staticTexts["Next collections"].waitForExistence(timeout: 5))
         capture("15-saved-schedule")
-        tab("Guide").tap()
+        openGuide()
         XCTAssertTrue(guideHeading("Rubbish").waitForExistence(timeout: 5))
         capture("16-saved-guide")
+        closeGuide()
         tab("Schedule").tap()
         let collection = app.buttons.matching(NSPredicate(format: "value CONTAINS %@", "Rubbish")).firstMatch
         reveal(collection)
@@ -246,6 +248,25 @@ final class OnboardingFlowUITests: XCTestCase {
         if bottom.exists { return bottom }
         let candidates = app.buttons.matching(identifier: name).allElementsBoundByIndex
         return candidates.first(where: { $0.isHittable }) ?? app.buttons[name].firstMatch
+    }
+
+    /// The Guide lives behind the Sort tab's list since 2.0: Sort, Find it in the list, Bin guide.
+    private func openGuide() {
+        tab("Sort").tap()
+        let list = app.buttons["Find it in the list"].firstMatch
+        XCTAssertTrue(list.waitForExistence(timeout: 5))
+        list.tap()
+        let guide = app.buttons["Bin guide"].firstMatch
+        XCTAssertTrue(guide.waitForExistence(timeout: 5))
+        guide.tap()
+    }
+
+    /// Back out of the Guide and close the list sheet so the tab bar is reachable again.
+    private func closeGuide() {
+        app.navigationBars["Bin guide"].buttons.element(boundBy: 0).tap()
+        let done = app.buttons["Done"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        done.tap()
     }
 
     /// The large bin name heading a Guide page.
