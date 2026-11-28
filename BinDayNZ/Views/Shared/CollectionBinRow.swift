@@ -13,7 +13,7 @@ struct CollectionBinRow: View {
                 .foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(bin.displayName)
+        // The sphere is hidden from accessibility, so the text alone names the row. An explicit
+        // label here made Toggle read the name twice ("Food Scraps, Food Scraps").
     }
 }

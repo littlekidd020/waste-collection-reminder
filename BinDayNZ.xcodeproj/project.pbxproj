@@ -34,6 +34,7 @@
 		46D932F39372EE31B4918ACF /* CollectionBinRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A21112579EC0E296A4B2C459 /* CollectionBinRow.swift */; };
 		480598E301C3D1C0D766BA2B /* CouncilPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8F7738B97E9A3EEFC2FB40 /* CouncilPickerView.swift */; };
 		4BB0E3D5331AA395E142D447 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04FD07FF4983F4C665BB7129 /* NotificationService.swift */; };
+		4E52341AA98252E3D41371FA /* SavedScheduleProposalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CFBA6B5868613F918CCF212 /* SavedScheduleProposalTests.swift */; };
 		51E88D8772113FE1D335DA06 /* LidSphere.swift in Sources */ = {isa = PBXBuildFile; fileRef = E89BAF90AD62A0E498A31D3C /* LidSphere.swift */; };
 		528B42112604697BB537FC75 /* ShareAndHolidayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E0FA664B09ED906518E27A3 /* ShareAndHolidayTests.swift */; };
 		558AB47D183F2DF406216976 /* ReminderEnhancementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97A1B03B3421B25702E9F341 /* ReminderEnhancementTests.swift */; };
@@ -43,6 +44,7 @@
 		7B19D4D5D72E811AA5C1D70A /* BinDayNZWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4C1D865B0B57CE06228046D6 /* BinDayNZWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7E5C9DBF9DC8F2D3B1B73D06 /* BinDayNZWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2981DA82CD2DF9EC4C3FB889 /* BinDayNZWidget.swift */; };
 		85D00E3C21B3651361571A6C /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = E933392050D92A2A4AAC3C67 /* UserProfile.swift */; };
+		87FAC0E29F8A26937F7BD4EA /* SavedScheduleProposal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E4C5D32EAA44582DCABC7A4 /* SavedScheduleProposal.swift */; };
 		880D8FAD10452DE547B081F8 /* LanguageManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7157F17A5CE0322C0CA1E323 /* LanguageManager.swift */; };
 		8976F901A954C1E9EA5E747C /* UpcomingCollection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 054562B446E399A964099556 /* UpcomingCollection.swift */; };
 		95DE6BE377D626897882D4B7 /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCF0EBB5534BAAFC527436D4 /* CalendarService.swift */; };
@@ -156,6 +158,7 @@
 		4D178E60E1478050531170C3 /* HowItWorksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HowItWorksView.swift; sourceTree = "<group>"; };
 		5698D8DCD1882DD90766D371 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
 		59E680EC9E02B006FF141F45 /* ScheduleMonthGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleMonthGrid.swift; sourceTree = "<group>"; };
+		5CFBA6B5868613F918CCF212 /* SavedScheduleProposalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedScheduleProposalTests.swift; sourceTree = "<group>"; };
 		5E0FA664B09ED906518E27A3 /* ShareAndHolidayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareAndHolidayTests.swift; sourceTree = "<group>"; };
 		5F3FF0D355A1E34BC674B9A9 /* IconographyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconographyTests.swift; sourceTree = "<group>"; };
 		608758E1855EB60D44D82BC4 /* BinDayNZUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = BinDayNZUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -168,6 +171,7 @@
 		7157F17A5CE0322C0CA1E323 /* LanguageManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageManager.swift; sourceTree = "<group>"; };
 		795E5ABEDEE853158CDDD5A6 /* ChangeAddressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChangeAddressView.swift; sourceTree = "<group>"; };
 		7C602DACDBD7E8EE18AE3CE8 /* BinDayNZApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinDayNZApp.swift; sourceTree = "<group>"; };
+		7E4C5D32EAA44582DCABC7A4 /* SavedScheduleProposal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedScheduleProposal.swift; sourceTree = "<group>"; };
 		7E9A60E42058263ACDAEBFB1 /* CollectionSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollectionSchedule.swift; sourceTree = "<group>"; };
 		7F63FC860715FB04548D4018 /* BinType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinType.swift; sourceTree = "<group>"; };
 		8198819FA539DE5E1BC01095 /* DataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataService.swift; sourceTree = "<group>"; };
@@ -281,6 +285,7 @@
 				7157F17A5CE0322C0CA1E323 /* LanguageManager.swift */,
 				0540C34F907DEA5778E8B893 /* LocationManager.swift */,
 				04FD07FF4983F4C665BB7129 /* NotificationService.swift */,
+				7E4C5D32EAA44582DCABC7A4 /* SavedScheduleProposal.swift */,
 				69E0EBAE77BB08142AAE2BA3 /* ScheduleCoordinator.swift */,
 				2FF0B056C382561CEED2F5B9 /* ScheduleEngine.swift */,
 				B6AD307241E49D968781AF04 /* ScheduleLink.swift */,
@@ -414,6 +419,7 @@
 				5F3FF0D355A1E34BC674B9A9 /* IconographyTests.swift */,
 				2D876C6B543CB4D429F85BD0 /* ManualScheduleTests.swift */,
 				97A1B03B3421B25702E9F341 /* ReminderEnhancementTests.swift */,
+				5CFBA6B5868613F918CCF212 /* SavedScheduleProposalTests.swift */,
 				5E0FA664B09ED906518E27A3 /* ShareAndHolidayTests.swift */,
 				CF901131A23C635AF7BA961B /* TodayCopyTests.swift */,
 				2C219D3CD620B17D6E4E3B1F /* VideoSourceTests.swift */,
@@ -605,6 +611,7 @@
 				A3C9FF54690FC1B5DAB50A8F /* IconographyTests.swift in Sources */,
 				E67835E50514A813A8D17FC9 /* ManualScheduleTests.swift in Sources */,
 				558AB47D183F2DF406216976 /* ReminderEnhancementTests.swift in Sources */,
+				4E52341AA98252E3D41371FA /* SavedScheduleProposalTests.swift in Sources */,
 				528B42112604697BB537FC75 /* ShareAndHolidayTests.swift in Sources */,
 				071B6BBDAA0228FF4711FE10 /* TodayCopyTests.swift in Sources */,
 				FD7538A49CCBE33E7816C451 /* VideoSourceTests.swift in Sources */,
@@ -671,6 +678,7 @@
 				C138C2FD20270D69E1722945 /* Palette.swift in Sources */,
 				7528902A079CCB4181E8F94C /* PrivacyView.swift in Sources */,
 				C007FEF2D733813801F2CA24 /* SafariView.swift in Sources */,
+				87FAC0E29F8A26937F7BD4EA /* SavedScheduleProposal.swift in Sources */,
 				1B0C7355FEB1C1721C6E7D79 /* ScheduleCoordinator.swift in Sources */,
 				12FA7B0973F3FABD9268C9AD /* ScheduleEngine.swift in Sources */,
 				A9F7C322F30F2C4803D33506 /* ScheduleLink.swift in Sources */,
@@ -829,7 +837,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -849,7 +857,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = BinDayNZ/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 2.0.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -913,7 +921,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 9;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -927,7 +935,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = BinDayNZ/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 1.2.1;
+				MARKETING_VERSION = 2.0.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

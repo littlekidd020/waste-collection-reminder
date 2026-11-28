@@ -1,22 +1,22 @@
 # Bin Day NZ — release checklist
 
-Candidate defaults: **1.2.1 (5)**, iPhone and iPad, iOS 17+. This is a working checklist, not a release certificate; the record below covers the 1.2.1 (5) candidate (1.2 (4) was approved and released on 2 November 2026, submission `a0c4dbe0…`). Keep the audit of 6 September unchanged and attach new evidence for each repaired finding.
+Candidate defaults: **2.0.1 (9)**, iPhone and iPad, iOS 26+. This is a working checklist, not a release certificate; the record below covers the 2.0.1 (9) candidate, a fix-only update to 2.0 (7). 2.0 (7) was submitted on 9 November 2026 (review submission `68a74c06…`) and was live on 28 November; 1.2 (4) and 1.2.1 (5) were approved and released on 2 and 3 November 2026. Keep the audit of 6 September unchanged and attach new evidence for each repaired finding.
 
 Release record:
 
 | Field | Value to record |
 |---|---|
-| Date and responsible reviewer | 3 November 2026 (NZDT), Kexin Li; prepared with Claude Code |
-| Commit / working-tree state | `821ed00` on `main` plus the 1.2.1 version bump, `metadata/version/1.2.1` and this record |
-| Generated project / tool versions | XcodeGen from `project.yml`; Xcode 26.3 (iOS 26.2 SDK) on macOS 26; asc CLI 6.3.0 |
-| Archive version and build | 1.2.1 (5), archived from a Release build with automatic development signing (`DEVELOPMENT_TEAM` passed on the command line), exported with manual Apple Distribution signing and the "Bin Day NZ App Store 2026-11-02" / "Bin Day NZ Widget App Store 2026-11-02" profiles (App Groups and Time Sensitive Notifications verified in the export summary, `get-task-allow` false) |
-| Devices and OS versions | Unit tests on the iPhone 17 Pro simulator (iOS 26.2); notification snooze action and refresh behaviour exercised by hand on the same simulator; no physical-device run and no UI-test run recorded for this build |
-| Automated results and screenshots | 42 unit tests pass (2 skipped by design); the new strings were reviewed per language against the catalog; store screenshots are the 1.2 set |
-| Remaining limitations and decision | Build 5 uploaded, processed VALID with export compliance exempt, attached to App Store version 1.2.1 (`3a9904f8…`), readiness validation clean with two advisories (SDK version not reported by the API; App Privacy publish state not verifiable via API). Tap-to-open from a notification was not exercised on the simulator. Submitted for review on 3 November 2026 (NZDT) with the owner's go-ahead: review submission `124ca18c-337b-4f9d-ad49-70a102945555`, version state WAITING_FOR_REVIEW. |
+| Date and responsible reviewer | 28 November 2026 (NZDT), Kexin Li; prepared with Claude Code and Codex |
+| Commit / working-tree state | Branch `release/2.0.1` from `06cc89b`, the commit 2.0 (7) was built from, plus: the 2.0 (7) accessibility fix for the shared bin row; the 2.0.1 version bump; the carry-over fix for profiles from 1.1 (`SavedScheduleProposal`, the setup recovery banner, "Review bin schedule" as the main action until the dates are confirmed) with its unit tests and strings in all five languages; `metadata/version/2.0` (the live 2.0 text); `metadata/version/2.0.1`; and this record. The Sort tab, the council lookup and the other unreleased work on `main` are not in this build |
+| Generated project / tool versions | XcodeGen 2.45.3 from `project.yml`; Xcode 26.3 (iOS 26.2 SDK) on macOS 26; asc CLI 6.3.0 |
+| Archive version and build | 2.0.1 (9) for the app and the widget, minimum iOS 26.0. Archived from a Release build with automatic development signing (`DEVELOPMENT_TEAM` on the command line), then exported with manual Apple Distribution signing and the "Bin Day NZ App Store 2026-11-02" / "Bin Day NZ Widget App Store 2026-11-02" profiles. Checked in the exported IPA: the signatures verify; the entitlements carry the App Group, Time Sensitive Notifications (app only) and `get-task-allow` false; and there is no camera usage text, no embedded framework and no Sort or council-lookup code |
+| Devices and OS versions | iPhone 17 Pro simulator (iOS 26.2) with a recreated 1.1 profile (setup done, zone `akl-dynamic-4-odd`, no saved dates). Setup reopens with the recovery banner and a Thursday draft, and "Review bin schedule" is the main action. Confirming the dates enables Continue, and setup finishes on Today with the next Thursday collection. Setup stays closed after two relaunches. No physical-device run of build 9 |
+| Automated results and screenshots | 68 unit tests pass (2 skipped by design), including `SavedScheduleProposalTests`; localisation check passes (379 keys); UI tests not run for this build; store screenshots stay the 2.0 set |
+| Remaining limitations and decision | Not uploaded or submitted; waiting for the owner's go-ahead. The recovery banner was seen only in the simulator, and the no-recoverable-dates case ("We couldn't load your saved collection dates…") was not exercised by hand. |
 
 ## Build, signing and metadata
 
-- [ ] Generate from `project.yml`; confirm generation does not introduce unexplained configuration drift. Both app and widget use version 1.2.1/build 5, family 1,2 and the expected App Group.
+- [ ] Generate from `project.yml`; confirm generation does not introduce unexplained configuration drift. Both app and widget use version 2.0.1/build 9, family 1,2 and the expected App Group.
 - [ ] Build and run unit/UI tests on an isolated simulator. Verify shared scheme target membership and bundled resources, including permission translations and app/widget privacy manifests.
 - [ ] Produce a signed release archive. Inspect the actual archive's version, device family, entitlements, required-reason declarations and privacy report; simulator signing bypasses do not establish this.
 - [ ] Check latest App Store processing/validation requirements before upload. Record the result only after a real validation. No upload or submission is implied by checking this document.

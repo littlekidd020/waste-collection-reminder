@@ -39,11 +39,15 @@ struct AddressSearchView: View {
                         .buttonBorderShape(.capsule)
                         .tint(Palette.accent)
                     } else {
-                        Button { showSchedule = true } label: {
-                            KerbPrimaryButtonLabel(title: L("Review bin schedule"), systemImage: "calendar", prominent: false)
+                        let reviewButton = Button { showSchedule = true } label: {
+                            KerbPrimaryButtonLabel(title: L("Review bin schedule"), systemImage: "calendar", prominent: !scheduleReviewed)
                         }
-                        .buttonStyle(.glass)
                         .buttonBorderShape(.capsule)
+                        if scheduleReviewed {
+                            reviewButton.buttonStyle(.glass)
+                        } else {
+                            reviewButton.buttonStyle(.glassProminent).tint(Palette.accent)
+                        }
                     }
                     if let zone = selectedZone {
                         Label {

@@ -7587,40 +7587,6 @@
         }
       }
     },
-    "Please review your saved collection dates before continuing.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Please review your saved collection dates before continuing."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请先检查已保存的收集日期，再继续。"
-          }
-        },
-        "mi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arotakengia ō rā kohinga kua tiakina i mua i te haere tonu."
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "계속하기 전에 저장된 수거일을 검토하세요."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "आगे बढ़ने से पहले कृपया अपनी सहेजी हुई संग्रह तारीखों की समीक्षा करें।"
-          }
-        }
-      }
-    },
     "Polystyrene food containers and trays": {
       "localizations": {
         "en": {
@@ -10981,6 +10947,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "वाइकाटो"
+          }
+        }
+      }
+    },
+    "We couldn't load your saved collection dates. Check your council's collection dates, then enter them again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't load your saved collection dates. Check your council's collection dates, then enter them again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法加载您保存的收运日期。请查看您所在地方议会公布的收运日期，然后重新输入。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kāore i taea te uta i ō rā kohikohi kua tiakina. Tirohia ngā rā kohikohi a tō kaunihera, kātahi ka tāuru anō."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "저장된 수거 날짜를 불러오지 못했습니다. 관할 지방자치단체의 수거 날짜를 확인한 뒤 다시 입력해 주세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आपकी सहेजी गई संग्रह की तारीखें लोड नहीं हो सकीं। अपनी स्थानीय परिषद की संग्रह तारीखें देखें, फिर उन्हें दोबारा दर्ज करें।"
+          }
+        }
+      }
+    },
+    "We filled in dates from your earlier setup. Check them against your council's collection dates before confirming.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We filled in dates from your earlier setup. Check them against your council's collection dates before confirming."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我们已根据您之前的设置填入收运日期。确认前，请与您所在地方议会公布的收运日期核对。"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I whakakī mātou i ngā rā kohikohi mai i tō tatūnga o mua. Whakatauritea ki ngā rā kohikohi a tō kaunihera i mua i te whakaū."
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이전 설정의 수거 날짜를 채워 넣었습니다. 확인하기 전에 관할 지방자치단체의 수거 날짜와 비교해 주세요."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "हमने आपके पिछले सेटअप से संग्रह की तारीखें भर दी हैं। पुष्टि करने से पहले उन्हें अपनी स्थानीय परिषद की संग्रह तारीखों से मिलाएँ।"
           }
         }
       }
