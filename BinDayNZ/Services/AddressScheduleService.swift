@@ -240,6 +240,9 @@ struct CollectionAreaMap {
                   let next = rule.nextDate(onOrAfter: today) else { return nil }
             return CollectionSchedule(id: bin.rawValue, binType: bin, frequency: rule.frequency, anchorDate: next)
         }
+        // A date past the end of the calendar the cycle was read from isn't one the data vouches for,
+        // so a draft that would need one isn't offered.
+        if let validUntil, schedules.contains(where: { $0.anchorDate > validUntil }) { return nil }
         // Validity does not depend on the zone's name, so the localised name is left to the caller.
         guard CollectionZone(id: DataService.manualZoneID, name: "", suburbs: [], schedules: schedules).isValid else { return nil }
         return AddressScheduleProposal(schedules: schedules, councilName: council.name, source: source, nearBoundary: nearBoundary)

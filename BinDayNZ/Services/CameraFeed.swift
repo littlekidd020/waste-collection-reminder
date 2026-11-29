@@ -157,6 +157,9 @@ final class CameraFeed: NSObject, SortFrameSource {
     private func configure(_ device: AVCaptureDevice) -> Bool {
         session.beginConfiguration()
         defer { session.commitConfiguration() }
+        // a retry after a failed configuration starts from an empty session
+        session.inputs.forEach(session.removeInput)
+        session.outputs.forEach(session.removeOutput)
         session.sessionPreset = session.canSetSessionPreset(.hd1920x1080) ? .hd1920x1080 : .high
         guard let input = try? AVCaptureDeviceInput(device: device), session.canAddInput(input) else { return false }
         session.addInput(input)

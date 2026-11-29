@@ -60,6 +60,10 @@ struct SortView: View {
             source?.setPaused(!hunting)
         }
         .onChange(of: source == nil) { _, _ in source?.setPaused(model?.phase != .looking) }
+        // An interrupted or failed camera is stopped and can't recover by itself: coming back to
+        // the tab or the app tries it again.
+        .onChange(of: isActive) { _, active in if active { model?.retryCamera() } }
+        .onChange(of: scenePhase) { _, phase in if phase == .active, isActive { model?.retryCamera() } }
         .onAppear(perform: build)
         .onChange(of: household) { _, _ in build() }
         .onChange(of: listRequested, initial: true) { _, requested in
@@ -188,7 +192,7 @@ struct SortWelcomeView: View {
         switch phase {
         case .denied:
             return [L("Camera access is off for Bin Day NZ. Turn it on in Settings to sort with the camera."),
-                    L("Pictures are read on your iPhone and never leave it.")]
+                    L("Pictures are read on this device and never leave it.")]
         case .unavailable(.interrupted):
             return [L("The camera is being used by something else. Sort will carry on when it is free."),
                     L("You can still find any thing in the list.")]
@@ -200,7 +204,7 @@ struct SortWelcomeView: View {
                     L("Find any thing in the list to see which bin it goes in under your council's rules.")]
         default:
             return [L("Point your camera at something you are throwing away. Bin Day names its bin under your council's rules."),
-                    L("Pictures are read on your iPhone and never leave it.")]
+                    L("Pictures are read on this device and never leave it.")]
         }
     }
 

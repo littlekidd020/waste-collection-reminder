@@ -1,35 +1,33 @@
 import SwiftUI
 
+/// What the schedule entry buttons open: the Auckland Council lookup or the per-bin editor.
+/// The screen owns it and presents it with `scheduleEntrySheet` on its root view.
+enum ScheduleEntrySheet: Identifiable {
+    case lookup
+    case editor(ScheduleEntryEditor)
+
+    var id: String {
+        switch self {
+        case .lookup: return "lookup"
+        case .editor: return "editor"
+        }
+    }
+}
+
+struct ScheduleEntryEditor {
+    let zone: CollectionZone?
+    var intro: String?
+}
+
 /// Opens the same schedule editor from setup and from Change schedule.
 struct ScheduleEntryActions: View {
     let zone: CollectionZone?
     let council: Council?
-    let address: String?
     var scheduleReviewed = false
     var isChangingSchedule = false
     /// Shown at the top of the editor, such as where a draft's dates came from.
     var editorIntro: String? = nil
-    let onSave: (CollectionZone) -> Void
-
-    @State private var sheet: Sheet?
-    @State private var pendingEditor: Editor?
-
-    private struct Editor {
-        let zone: CollectionZone?
-        var intro: String?
-    }
-
-    private enum Sheet: Identifiable {
-        case lookup
-        case editor(Editor)
-
-        var id: String {
-            switch self {
-            case .lookup: return "lookup"
-            case .editor: return "editor"
-            }
-        }
-    }
+    @Binding var sheet: ScheduleEntrySheet?
 
     private var offersLookup: Bool { council?.id == CouncilDirectory.auckland.id }
 
@@ -47,34 +45,6 @@ struct ScheduleEntryActions: View {
                 }
             }
         }
-        .sheet(item: $sheet, onDismiss: advanceFromLookup) { sheet in
-            switch sheet {
-            case .lookup:
-                AucklandCollectionLookupView(address: address, onCancel: { self.sheet = nil }, onProposal: { proposal in
-                    finishLookup(with: Editor(zone: proposal.zone,
-                                              intro: councilIntro(assuming: proposal.assumedFrequencyBins)))
-                }, onManual: {
-                    finishLookup(with: Editor(zone: zone))
-                })
-            case .editor(let editor):
-                ManualScheduleView(
-                    initialZone: editor.zone, council: council,
-                    intro: editor.intro,
-                    onSave: onSave
-                )
-            }
-        }
-    }
-
-    private func councilIntro(assuming bins: [BinType]) -> String {
-        guard !bins.isEmpty else {
-            return L("These dates and frequencies came from Auckland Council's page. Check them before confirming.")
-        }
-        let names = bins.map(\.displayName)
-        let formatter = ListFormatter()
-        formatter.locale = LanguageManager.shared.locale
-        let list = formatter.string(from: names) ?? names.joined(separator: ", ")
-        return L("These dates came from Auckland Council's page. We assumed the collection frequency for %@. Check the dates and frequencies before confirming.", list)
     }
 
     private func lookupButton(prominent: Bool) -> some View {
@@ -99,10 +69,61 @@ struct ScheduleEntryActions: View {
     }
 
     private func openEditor() {
-        sheet = .editor(Editor(zone: zone, intro: editorIntro))
+        sheet = .editor(ScheduleEntryEditor(zone: zone, intro: editorIntro))
+    }
+}
+
+extension View {
+    /// Presents what `ScheduleEntryActions` opens. Apply it to the screen's root view, not next to the
+    /// buttons: presented from inside the screen's content, the editor's menus (Frequency, Collection
+    /// day) closed again as soon as they opened.
+    func scheduleEntrySheet(_ sheet: Binding<ScheduleEntrySheet?>, zone: CollectionZone?, council: Council?,
+                            address: String?, onSave: @escaping (CollectionZone) -> Void) -> some View {
+        modifier(ScheduleEntryPresenter(sheet: sheet, zone: zone, council: council, address: address, onSave: onSave))
+    }
+}
+
+private struct ScheduleEntryPresenter: ViewModifier {
+    @Binding var sheet: ScheduleEntrySheet?
+    let zone: CollectionZone?
+    let council: Council?
+    let address: String?
+    let onSave: (CollectionZone) -> Void
+
+    @State private var pendingEditor: ScheduleEntryEditor?
+
+    func body(content: Content) -> some View {
+        content.sheet(item: $sheet, onDismiss: advanceFromLookup) { sheet in
+            switch sheet {
+            case .lookup:
+                AucklandCollectionLookupView(address: address, onCancel: { self.sheet = nil }, onProposal: { proposal in
+                    finishLookup(with: ScheduleEntryEditor(zone: proposal.zone,
+                                                           intro: councilIntro(assuming: proposal.assumedFrequencyBins)))
+                }, onManual: {
+                    finishLookup(with: ScheduleEntryEditor(zone: zone))
+                })
+            case .editor(let editor):
+                ManualScheduleView(
+                    initialZone: editor.zone, council: council,
+                    intro: editor.intro,
+                    onSave: onSave
+                )
+            }
+        }
     }
 
-    private func finishLookup(with editor: Editor) {
+    private func councilIntro(assuming bins: [BinType]) -> String {
+        guard !bins.isEmpty else {
+            return L("These dates and frequencies came from Auckland Council's page. Check them before confirming.")
+        }
+        let names = bins.map(\.displayName)
+        let formatter = ListFormatter()
+        formatter.locale = LanguageManager.shared.locale
+        let list = formatter.string(from: names) ?? names.joined(separator: ", ")
+        return L("These dates came from Auckland Council's page. We assumed the collection frequency for %@. Check the dates and frequencies before confirming.", list)
+    }
+
+    private func finishLookup(with editor: ScheduleEntryEditor) {
         guard case .lookup? = sheet else { return }
         pendingEditor = editor
         sheet = nil

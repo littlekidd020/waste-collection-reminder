@@ -13,6 +13,7 @@ struct AddressSearchView: View {
     @State private var councilSuggested = false
     /// Dates from council open data for the selected address, when its council publishes them.
     @State private var proposal: AddressScheduleProposal?
+    @State private var scheduleSheet: ScheduleEntrySheet?
 
     private var showsProposal: Bool { proposal?.matches(selectedZone) == true }
 
@@ -33,12 +34,10 @@ struct AddressSearchView: View {
                 AddressEntryView(address: Binding(get: { selectedAddress ?? "" }, set: { selectedAddress = $0 }), coordinate: $selectedCoordinate, councilHint: $councilHint)
                 CouncilRow(council: Binding(get: { selectedCouncil }, set: { selectedCouncil = $0; councilSuggested = false }), suggested: councilSuggested)
                 VStack(alignment: .leading, spacing: 16) {
-                    ScheduleEntryActions(zone: selectedZone, council: selectedCouncil, address: selectedAddress,
+                    ScheduleEntryActions(zone: selectedZone, council: selectedCouncil,
                                          scheduleReviewed: scheduleReviewed,
-                                         editorIntro: showsProposal ? proposal?.editorIntro : nil) { schedule in
-                        selectedZone = schedule
-                        scheduleReviewed = true
-                    }
+                                         editorIntro: showsProposal ? proposal?.editorIntro : nil,
+                                         sheet: $scheduleSheet)
                     if let zone = selectedZone {
                         Label {
                             Text(scheduleReviewed ? L("User-confirmed schedule") : L("Schedule needs confirmation"))
@@ -70,6 +69,10 @@ struct AddressSearchView: View {
             .frame(maxWidth: .infinity)
         }
         .background { LinenGround() }
+        .scheduleEntrySheet($scheduleSheet, zone: selectedZone, council: selectedCouncil, address: selectedAddress) { schedule in
+            selectedZone = schedule
+            scheduleReviewed = true
+        }
         .tint(Palette.accent)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) { OnboardingBackButton(action: onBack) }

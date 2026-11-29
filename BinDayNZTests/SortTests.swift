@@ -254,6 +254,22 @@ final class SortTests: XCTestCase {
         XCTAssertEqual(model.phase, .unavailable(.failed))
     }
 
+    /// The stopped camera never says it is free again, so coming back to the tab tries it once more.
+    func testComingBackRetriesAnInterruptedOrFailedCamera() async throws {
+        let (model, _) = makeModel([.searching])
+        model.interrupted(true)
+        model.retryCamera()
+        XCTAssertEqual(model.phase, .looking)
+        model.failed()
+        model.retryCamera()
+        XCTAssertEqual(model.phase, .looking)
+        for phase: SortModel.Phase in [.denied, .intro, .unavailable(.noCamera), .unavailable(.noRecognizer)] {
+            model.force(phase)
+            model.retryCamera()
+            XCTAssertEqual(model.phase, phase)
+        }
+    }
+
     func testFixtureLocksWithoutReading() async throws {
         let jar = try item("glass-jar")
         let recognizer = FakeRecognizer(guesses: [])

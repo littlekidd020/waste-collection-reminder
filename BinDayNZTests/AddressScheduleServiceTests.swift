@@ -192,6 +192,26 @@ final class AddressScheduleServiceTests: XCTestCase {
         XCTAssertThrowsError(try CollectionAreaMap(data: Data(json.replacingOccurrences(of: "2026-12-31", with: "2026-12-32").utf8)))
     }
 
+    /// While the calendar still runs, a draft is offered only when every next date falls within it:
+    /// a fortnight that next comes round in January isn't one the calendar vouches for.
+    func testNoDraftNeedsADateAfterTheCalendarEnds() throws {
+        let json = """
+        {"format":1,"councilId":"test","source":{"publisher":"Test Council","datasets":["Areas"],"url":"https://example.org/areas",\
+        "licence":"CC BY 3.0 NZ","licenceURL":"https://creativecommons.org/licenses/by/3.0/nz/","retrieved":"2026-11-28"},\
+        "validUntil":"2026-12-31","layers":[{"name":"collection","areas":[{"id":"a","bbox":[0,0,10,10],"rings":[[0,0,10,0,0,10,-10,0,0,-10]],\
+        "rules":[{"bin":"rubbish","frequency":"weekly","anchor":"2026-12-04"},{"bin":"recycling","frequency":"fortnightly","anchor":"2026-12-18"}]}]}]}
+        """
+        let map = try CollectionAreaMap(data: Data(json.utf8))
+        let council = try XCTUnwrap(CouncilDirectory.council(id: waimakariri))
+        let point = CLLocationCoordinate2D(latitude: 0.00005, longitude: 0.00005)
+        let within = try XCTUnwrap(map.proposal(at: point, council: council, now: day(2026, 12, 12, hour: 12)))
+        XCTAssertEqual(within.schedules.map(\.anchorDate), [day(2026, 12, 18), day(2026, 12, 18)])
+        // On 19 December rubbish next goes out on the 25th, but recycling not until 1 January.
+        XCTAssertTrue(map.isCurrent(at: day(2026, 12, 19, hour: 12)))
+        XCTAssertNil(map.proposal(at: point, council: council, now: day(2026, 12, 19, hour: 12)))
+        XCTAssertNil(map.proposal(at: point, council: council, now: day(2026, 12, 26, hour: 12)))
+    }
+
     func testDecoderReadsRoads() throws {
         let json = """
         {"format":1,"councilId":"test","source":{"publisher":"Test Council","datasets":["Roads"],"url":"https://example.org/roads",\
@@ -352,8 +372,21 @@ final class AddressScheduleServiceTests: XCTestCase {
         let url = try XCTUnwrap(Bundle.main.url(forResource: "collection-areas-" + waimakariri, withExtension: "json"))
         let end = try XCTUnwrap(CollectionAreaMap(data: Data(contentsOf: url)).validUntil)
         let point = CLLocationCoordinate2D(latitude: -43.390371, longitude: 172.653150)
+        XCTAssertEqual(end, day(2026, 12, 31))
+        // On Christmas Eve every bin's next collection is still in the calendar: rubbish and organics
+        // that day, recycling on the 31st.
+        let christmasEve = await AddressScheduleService().proposal(at: point, councilID: waimakariri, now: day(2026, 12, 24, hour: 12))
+        XCTAssertEqual(christmasEve?.schedules, [
+            schedule(.rubbish, .fortnightly, day(2026, 12, 24)),
+            schedule(.recycling, .fortnightly, day(2026, 12, 31)),
+            schedule(.organics, .weekly, day(2026, 12, 24)),
+        ])
+        // From Christmas Day rubbish next goes out on 7 January, after the calendar ends, so nothing
+        // is offered even though the data is still current.
+        let christmas = await AddressScheduleService().proposal(at: point, councilID: waimakariri, now: day(2026, 12, 25, hour: 12))
+        XCTAssertNil(christmas)
         let lastDay = await AddressScheduleService().proposal(at: point, councilID: waimakariri, now: end.addingTimeInterval(12 * 3600))
-        XCTAssertNotNil(lastDay)
+        XCTAssertNil(lastDay)
         let afterwards = await AddressScheduleService().proposal(at: point, councilID: waimakariri, now: end.addingTimeInterval(36 * 3600))
         XCTAssertNil(afterwards)
     }

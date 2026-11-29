@@ -5237,36 +5237,36 @@
         }
       }
     },
-    "Get dates from Auckland Council opens the council's website inside the app and fills in the street and suburb from your address if you entered one. Your address search goes to Auckland Council under its privacy policy.": {
+    "Get dates from Auckland Council opens the council's website inside the app and fills in the street address and suburb from your address if you entered one. Your address search goes to Auckland Council under its privacy policy.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Get dates from Auckland Council opens the council's website inside the app and fills in the street and suburb from your address if you entered one. Your address search goes to Auckland Council under its privacy policy."
+            "value": "Get dates from Auckland Council opens the council's website inside the app and fills in the street address and suburb from your address if you entered one. Your address search goes to Auckland Council under its privacy policy."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "选择“从奥克兰市议会获取收集日期”会在应用内打开市议会的网站。如果您已输入地址，应用会填入其中的街道和郊区。地址搜索请求会发送给奥克兰市议会，并按其隐私政策处理。"
+            "value": "选择“从奥克兰市议会获取收集日期”会在应用内打开市议会的网站。如果您已输入地址，应用会填入其中的街道地址（含门牌号）和郊区。地址搜索请求会发送给奥克兰市议会，并按其隐私政策处理。"
           }
         },
         "mi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mā te kōwhiri i te pātene mō ngā rā kohikohi a te Kaunihera o Tāmaki Makaurau, ka huaki tana paetukutuku ki roto i te taupānga. Mēnā kua tāuru koe i tō wāhitau, ka whakakīia te tiriti me te takiwā. Ka tae tō rapunga wāhitau ki te Kaunihera i raro i tana kaupapahere tūmataiti."
+            "value": "Mā te kōwhiri i te pātene mō ngā rā kohikohi a te Kaunihera o Tāmaki Makaurau, ka huaki tana paetukutuku ki roto i te taupānga. Mēnā kua tāuru koe i tō wāhitau, ka whakakīia te wāhitau tiriti (me te nama whare) me te takiwā. Ka tae tō rapunga wāhitau ki te Kaunihera i raro i tana kaupapahere tūmataiti."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "‘오클랜드 시의회에서 수거 날짜 가져오기’를 선택하면 앱 안에서 시의회 웹사이트가 열립니다. 주소를 입력했다면 해당 주소의 도로명과 교외 지역이 자동으로 채워집니다. 주소 검색 요청은 오클랜드 시의회로 전송되며 시의회의 개인정보 처리방침이 적용됩니다."
+            "value": "‘오클랜드 시의회에서 수거 날짜 가져오기’를 선택하면 앱 안에서 시의회 웹사이트가 열립니다. 주소를 입력했다면 해당 주소의 번지를 포함한 도로명 주소와 교외 지역이 자동으로 채워집니다. 주소 검색 요청은 오클랜드 시의회로 전송되며 시의회의 개인정보 처리방침이 적용됩니다."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "‘ऑकलैंड काउंसिल से संग्रह की तारीखें पाएँ’ चुनने पर उसकी वेबसाइट ऐप के अंदर खुलती है। अगर आपने पता दर्ज किया है, तो ऐप उसमें से सड़क और उपनगर भर देता है। आपके पते की खोज ऑकलैंड काउंसिल को जाती है और उसकी गोपनीयता नीति के तहत संभाली जाती है।"
+            "value": "‘ऑकलैंड काउंसिल से संग्रह की तारीखें पाएँ’ चुनने पर उसकी वेबसाइट ऐप के अंदर खुलती है। अगर आपने पता दर्ज किया है, तो ऐप उसमें से मकान नंबर सहित सड़क का पता और उपनगर भर देता है। आपके पते की खोज ऑकलैंड काउंसिल को जाती है और उसकी गोपनीयता नीति के तहत संभाली जाती है।"
           }
         }
       }
@@ -8528,37 +8528,37 @@
         }
       }
     },
-    "Pictures are read on your iPhone and never leave it.": {
+    "Pictures are read on this device and never leave it.": {
       "comment": "Sort tab intro: privacy sentence under 'What bin?'.",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pictures are read on your iPhone and never leave it."
+            "value": "Pictures are read on this device and never leave it."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "图片在您的 iPhone 上读取，绝不会离开设备。"
+            "value": "图片在此设备上读取，绝不会离开设备。"
           }
         },
         "mi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ka pānuitia ngā pikitia i runga i tō iPhone, ā, kāore e wehe atu i reira."
+            "value": "Ka pānuitia ngā pikitia i runga i tēnei pūrere, ā, kāore e wehe atu i reira."
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "사진은 iPhone에서만 처리되며 밖으로 나가지 않습니다."
+            "value": "사진은 이 기기에서만 처리되며 밖으로 나가지 않습니다."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "तस्वीरें आपके iPhone पर ही पढ़ी जाती हैं और कभी बाहर नहीं जातीं।"
+            "value": "तस्वीरें इसी डिवाइस पर पढ़ी जाती हैं और कभी बाहर नहीं जातीं।"
           }
         }
       }

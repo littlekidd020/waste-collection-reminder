@@ -356,6 +356,15 @@ final class SortModel {
         phase = .unavailable(.failed)
     }
 
+    /// Coming back to the tab or the app: try the camera again after an interruption or a failure.
+    /// The camera is stopped in both, so it can't report that it is free again by itself; if the
+    /// cause remains it falls back once more. Permission and a missing camera are left alone.
+    func retryCamera() {
+        guard phase == .unavailable(.interrupted) || phase == .unavailable(.failed) else { return }
+        resume()
+        phase = .looking
+    }
+
     // MARK: Debug
 
     /// Sets a phase directly, for forced stills.

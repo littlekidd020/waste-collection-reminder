@@ -15,6 +15,7 @@ struct ChangeAddressView: View {
     @State private var councilFromProfile = false
     @State private var zone: CollectionZone?
     @State private var scheduleAddress = ""
+    @State private var scheduleSheet: ScheduleEntrySheet?
     @State private var saving = false
     @State private var initialized = false
     @State private var reviewed = false
@@ -38,13 +39,10 @@ struct ChangeAddressView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     AddressEntryView(address: $address, coordinate: $coordinate, councilHint: $councilHint)
                     CouncilRow(council: Binding(get: { council }, set: { council = $0; councilSuggested = false; councilFromProfile = false; reviewed = false }), suggested: councilSuggested)
-                    ScheduleEntryActions(zone: scheduleForAddress, council: council, address: address,
+                    ScheduleEntryActions(zone: scheduleForAddress, council: council,
                                          isChangingSchedule: true,
-                                         editorIntro: showsProposal ? proposal?.editorIntro : nil) { schedule in
-                        zone = schedule
-                        scheduleAddress = address
-                        reviewed = true
-                    }
+                                         editorIntro: showsProposal ? proposal?.editorIntro : nil,
+                                         sheet: $scheduleSheet)
                     if let schedule = scheduleForAddress {
                         let details = CollectionBinRow.details(for: schedule)
                         VStack(alignment: .leading, spacing: 10) {
@@ -70,6 +68,11 @@ struct ChangeAddressView: View {
                 .frame(maxWidth: .infinity)
             }
             .background { LinenGround() }
+            .scheduleEntrySheet($scheduleSheet, zone: scheduleForAddress, council: council, address: address) { schedule in
+                zone = schedule
+                scheduleAddress = address
+                reviewed = true
+            }
             .navigationTitle(L("Change schedule"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

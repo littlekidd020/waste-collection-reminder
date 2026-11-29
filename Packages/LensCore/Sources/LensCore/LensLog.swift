@@ -15,6 +15,11 @@ public final class LensLog {
     public init(directory: URL) {
         self.directory = directory
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        // the pictures stay on the device: kept out of iCloud and computer backups
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        var folder = directory
+        try? folder.setResourceValues(values)
         if let data = try? Data(contentsOf: indexURL),
            let saved = try? JSONDecoder.lens.decode([LensLogEntry].self, from: data) {
             entries = saved
