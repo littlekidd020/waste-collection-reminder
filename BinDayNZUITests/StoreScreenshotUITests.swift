@@ -7,11 +7,87 @@ import XCTest
 final class StoreScreenshotUITests: XCTestCase {
     private var app: XCUIApplication!
 
+    private let baseArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_NZ"]
+
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_NZ"]
+        app.launchArguments = baseArguments
+        // The 2.1 tests seed the sample household and set their own launch flags.
+        if name.contains("Sort") || name.contains("Council") || name.contains("Address") { return }
         app.launch()
+    }
+
+    /// 2.1: Sort result and "not sure" with debug fixtures (the Simulator has no camera). Debug
+    /// flags: see BinDayNZ/App/LensDebug.swift. The sample household is Auckland (DebugSeed).
+    func testCaptureSortScreenshots() throws {
+        app.launchArguments = baseArguments + ["-BinDaySeedSample", "-LensFixture", "glass-jar"]
+        app.launch()
+        XCTAssertTrue(tab("Sort").waitForExistence(timeout: 15))
+        tab("Sort").tap()
+        sleep(6)
+        capture("N1-sort-result")
+        app.terminate()
+
+        app.launchArguments = baseArguments + ["-BinDaySeedSample", "-LensState", "unsure"]
+        app.launch()
+        XCTAssertTrue(tab("Sort").waitForExistence(timeout: 15))
+        tab("Sort").tap()
+        XCTAssertTrue(app.staticTexts["Not sure about this one."].waitForExistence(timeout: 15))
+        sleep(2)
+        capture("N2-sort-not-sure")
+    }
+
+    /// 2.1: Auckland Council's real web page, loaded in the app's lookup sheet. Needs a network.
+    func testCaptureCouncilPageScreenshot() throws {
+        app.launchArguments = baseArguments + ["-BinDaySeedSample"]
+        app.launch()
+        XCTAssertTrue(tab("Today").waitForExistence(timeout: 15))
+        let settings = app.buttons["Settings"].firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+        let change = app.buttons["Change schedule"].firstMatch
+        reveal(change)
+        change.tap()
+        let lookup = app.buttons["Get dates from Auckland Council"].firstMatch
+        reveal(lookup)
+        lookup.tap()
+        sleep(45) // the council's page loads over the network
+        capture("N4-council-page")
+    }
+
+    /// 2.1: dates drafted from an address, for a council that publishes open data (Christchurch).
+    /// Run with `-only-testing` after the setup flow is reachable: onboarding, address, council.
+    func testCaptureAddressDraftScreenshot() throws {
+        app.launch()
+        XCTAssertTrue(app.buttons["Get Started"].waitForExistence(timeout: 10))
+        app.buttons["Get Started"].tap()
+        let field = app.textFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.tap()
+        field.typeText(ProcessInfo.processInfo.environment["BINDAY_SHOT_ADDRESS"] ?? "Christchurch Town Hall")
+        sleep(4)
+        capture("N3-address-suggestions")
+        let suggestion = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", "Christchurch")).firstMatch
+        XCTAssertTrue(suggestion.waitForExistence(timeout: 10), "A Christchurch suggestion must appear")
+        suggestion.tap()
+        let note = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "open data for your address")).firstMatch
+        XCTAssertTrue(note.waitForExistence(timeout: 20), "Dates must be drafted from the address")
+        sleep(1)
+        capture("N3-draft-top")
+        // Drag from the Council label, not the map, which would take the gesture.
+        let councilLabel = app.staticTexts["Council"].firstMatch
+        let top = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.27))
+        councilLabel.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(forDuration: 0.05, thenDragTo: top, withVelocity: .slow, thenHoldForDuration: 0.3)
+        sleep(3)
+        capture("N3-address-draft")
+        // The plan's shot: the schedule editor with the drafted dates and where they came from.
+        let review = app.buttons["Review bin schedule"].firstMatch
+        XCTAssertTrue(review.waitForExistence(timeout: 5))
+        review.tap()
+        XCTAssertTrue(app.navigationBars["Your bin schedule"].waitForExistence(timeout: 5))
+        sleep(2)
+        capture("N3-editor-draft")
     }
 
     func testCaptureStoreScreenshots() throws {
