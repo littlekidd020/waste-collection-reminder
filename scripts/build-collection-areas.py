@@ -10,24 +10,34 @@ BinDayNZ/Resources/CollectionAreas. The app matches an address's map location (a
 roads, its street name) against these files on the phone; no address is sent anywhere.
 
 Usage: scripts/build-collection-areas.py [--cache DIR] [--today YYYY-MM-DD]
+       scripts/build-collection-areas.py --auckland CONFIG.json [--out DIR] [--today YYYY-MM-DD]
   --cache DIR   keep the raw downloads in DIR and reuse them on the next run
   --today       the build date (default: today in New Zealand). Anchors are written on or after it.
+  --auckland    build only Auckland's file, from a file Auckland Council has supplied and the config
+                that describes it. Nothing is downloaded. See docs/auckland-data-import.md.
+  --out DIR     with --auckland, write to DIR instead of the app's resources
 
 The script stops if a council's data no longer matches what the rules below assume, if a property
 checked by hand against the council's own information comes out differently, or if the council
 calendar a fortnight was read from has run out. Run it before each release and review the printed
 summary and the diff. See docs/collection-area-data.md.
 
-Never point this script at a council's website or address search: only at published open data.
+Never point this script at a council's website or address search: only at published open data or,
+for Auckland, at a file the council itself has supplied.
 """
 import argparse
+import codecs
+import csv
 import datetime
 import json
 import math
 import re
+import struct
 import sys
+import unicodedata
 import urllib.parse
 import urllib.request
+import zipfile
 from collections import Counter
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -1141,15 +1151,1107 @@ def build(council, cache, today):
     return {"councilId": council["councilId"], **document["source"]}
 
 
+# ---------------------------------------------------------------------------------------------
+# Auckland Council: a file council supplies, read from disk
+#
+# Auckland Council publishes no collection-day data, so it is not among the councils above and
+# nothing in this section downloads anything. It turns a file council itself has supplied into the
+# same kind of area file, in one of two shapes that a JSON config chooses between:
+# - "areas": a map of collection areas, as GeoJSON or a zipped shapefile, in WGS84 or NZTM2000;
+# - "properties": a row per property (CSV). Each row's address is found in an address-point CSV
+#   (LINZ's NZ Addresses) and the properties become stretches of road, which the app matches by
+#   street name as it does Gisborne's.
+# Council's 2025-26 calendar: rubbish and food scraps weekly, recycling fortnightly in "Week 1" or
+# "Week 2", all on one weekday. Council's field names and values are not known yet, so the config
+# names the fields and says what every value means, and a value it doesn't list stops the build.
+# The config must also give the Monday of a Week 1 (never guessed), the licence, the day council
+# supplied the file and the last day its dates are good for. See docs/auckland-data-import.md.
+
+
+class ConfigError(Exception):
+    """The import's config leaves out something it must state, or states something that can't be right."""
+
+
+AUCKLAND_ID = "auckland-council"
+AUCKLAND_PUBLISHER = "Auckland Council"         # the council's name in the app's directory
+AUCKLAND_BOUNDS = (174.0, -37.5, 176.0, -35.8)  # a longitude and latitude box around the region, Aotea included
+LOCAL_IMPORTS = (AUCKLAND_ID,)                  # area files made from a local file, which build() never writes
+MAXIMUM_DATA_AGE_DAYS = 400                     # AddressScheduleService.maximumDataAgeInDays
+ROAD_REACH_M = 150.0                            # AddressScheduleService.roadReach
+BOUNDARY_MARGIN_M = 30.0                        # AddressScheduleService.boundaryMargin
+REPORT_NAME = "auckland-import-report.json"
+UNMATCHED_NAME = "auckland-unmatched.csv"
+RULE_FIELDS = ("day", "week", "rubbish", "recycling", "foodScraps")
+PLACE_FIELDS = ("address", "suburb", "lon", "lat", "easting", "northing")
+CONFIG_KEYS = ("kind", "datasets", "url", "licence", "retrieved", "validUntil", "week1Monday", "fields", "values",
+               "defaults", "areas", "properties", "points", "notes")
+
+# NZTM2000 (EPSG:2193): a transverse Mercator projection of the GRS80 ellipsoid.
+GRS80_A = 6_378_137.0
+GRS80_F = 1 / 298.257222101
+NZTM_MERIDIAN, NZTM_SCALE, NZTM_EASTING, NZTM_NORTHING = 173.0, 0.9996, 1_600_000.0, 10_000_000.0
+
+
+def _kruger():
+    """The rectifying radius, Krüger's forward and inverse series (to n^4, well under a millimetre)
+    and the eccentricity, for GRS80."""
+    n = GRS80_F / (2 - GRS80_F)
+    n2, n3, n4 = n * n, n ** 3, n ** 4
+    radius = GRS80_A / (1 + n) * (1 + n2 / 4 + n4 / 64)
+    forward = (n / 2 - 2 * n2 / 3 + 5 * n3 / 16 + 41 * n4 / 180,
+               13 * n2 / 48 - 3 * n3 / 5 + 557 * n4 / 1440,
+               61 * n3 / 240 - 103 * n4 / 140,
+               49561 * n4 / 161280)
+    inverse = (n / 2 - 2 * n2 / 3 + 37 * n3 / 96 - n4 / 360,
+               n2 / 48 + n3 / 15 - 437 * n4 / 1440,
+               17 * n3 / 480 - 37 * n4 / 840,
+               4397 * n4 / 161280)
+    return radius, forward, inverse, math.sqrt(GRS80_F * (2 - GRS80_F))
+
+
+KRUGER = _kruger()
+
+
+def nztm_from_lonlat(lon, lat):
+    """NZTM2000 easting and northing, in metres, of a longitude and latitude in degrees."""
+    radius, forward, _, e = KRUGER
+    sine = math.sin(math.radians(lat))
+    t = math.sinh(math.atanh(sine) - e * math.atanh(e * sine))  # the tangent of the conformal latitude
+    lam = math.radians(lon - NZTM_MERIDIAN)
+    xi, eta = math.atan2(t, math.cos(lam)), math.atanh(math.sin(lam) / math.hypot(1.0, t))
+    east = eta + sum(a * math.cos(2 * j * xi) * math.sinh(2 * j * eta) for j, a in enumerate(forward, 1))
+    north = xi + sum(a * math.sin(2 * j * xi) * math.cosh(2 * j * eta) for j, a in enumerate(forward, 1))
+    return NZTM_EASTING + NZTM_SCALE * radius * east, NZTM_NORTHING + NZTM_SCALE * radius * north
+
+
+def lonlat_from_nztm(easting, northing):
+    """Longitude and latitude, in degrees, of an NZTM2000 easting and northing in metres."""
+    radius, _, inverse, e = KRUGER
+    xi = (northing - NZTM_NORTHING) / (NZTM_SCALE * radius)
+    eta = (easting - NZTM_EASTING) / (NZTM_SCALE * radius)
+    xi1 = xi - sum(b * math.sin(2 * j * xi) * math.cosh(2 * j * eta) for j, b in enumerate(inverse, 1))
+    eta1 = eta - sum(b * math.cos(2 * j * xi) * math.sinh(2 * j * eta) for j, b in enumerate(inverse, 1))
+    conformal = math.sin(xi1) / math.cosh(eta1)  # the sine of the conformal latitude
+    isometric = math.atanh(conformal)
+    sine = conformal
+    for _ in range(12):  # each pass gains more than two decimal places
+        sine = math.tanh(isometric + e * math.atanh(e * sine))
+    return NZTM_MERIDIAN + math.degrees(math.atan2(math.sinh(eta1), math.cos(xi1))), math.degrees(math.asin(sine))
+
+
+def crs_kind(name, source):
+    """"nztm" or "lonlat" for a coordinate system's name, such as EPSG:2193; None without a name."""
+    if not name:
+        return None
+    text = re.sub(r"[\s_]+", "", str(name)).upper()
+    if "2193" in text or "NZTM" in text or "NEWZEALANDTRANSVERSEMERCATOR" in text:
+        return "nztm"
+    if any(code in text for code in ("4326", "CRS84", "4167", "WGS84", "NZGD2000")):
+        return "lonlat"
+    raise DataChanged(f"{source}: coordinates are in {name}, which this script can't read. Ask for NZTM2000 or WGS84")
+
+
+def crs_of_prj(text, source):
+    """"nztm" or "lonlat" from a shapefile's .prj (ESRI well-known text)."""
+    flat = re.sub(r"\s+", "", text).upper()
+    if flat.startswith(("GEOGCS", "GEOGCRS", "GEODCRS", "GEODETICCRS")):
+        return "lonlat"
+
+    def parameter(name):
+        match = re.search(r'PARAMETER\["%s",([-+0-9.E]+)' % name, flat)
+        return float(match.group(1)) if match else None
+
+    found = tuple(parameter(name) for name in ("CENTRAL_MERIDIAN", "SCALE_FACTOR", "FALSE_EASTING", "FALSE_NORTHING"))
+    nztm = (NZTM_MERIDIAN, NZTM_SCALE, NZTM_EASTING, NZTM_NORTHING)
+    if "TRANSVERSE_MERCATOR" in flat and (found == nztm or (found == (None,) * 4 and "NEW_ZEALAND_TRANSVERSE_MERCATOR" in flat)):
+        return "nztm"
+    raise DataChanged(f"{source}: its .prj is neither NZTM2000 nor longitude and latitude ({text.strip()[:80]}...). "
+                      "Ask for NZTM2000 or WGS84")
+
+
+def guessed_crs(features, source):
+    """NZTM eastings and northings are in the millions, so they can't be mistaken for degrees."""
+    for feature in features:
+        for ring in rings_of(feature.get("geometry")):
+            x, y = ring[0][0], ring[0][1]
+            if abs(x) <= 180 and abs(y) <= 90:
+                return "lonlat"
+            if 800_000 <= x <= 2_400_000 and 4_500_000 <= y <= 6_500_000:
+                return "nztm"
+            raise DataChanged(f"{source}: coordinates like ({x}, {y}) are neither NZTM2000 nor longitude and latitude")
+    raise DataChanged(f"{source}: no areas in the file")
+
+
+def shapefile_shapes(data, source):
+    """Each record's rings, as lists of (x, y), from the bytes of a polygon .shp."""
+    if len(data) < 100 or struct.unpack(">i", data[:4])[0] != 9994:
+        raise DataChanged(f"{source}: the .shp is not a shapefile")
+    kinds = {5: "polygons", 15: "polygons", 25: "polygons"}
+    if struct.unpack("<i", data[32:36])[0] not in kinds:
+        raise DataChanged(f"{source}: the shapefile holds shape type {struct.unpack('<i', data[32:36])[0]}, not polygons")
+    shapes, offset = [], 100
+    while offset + 8 <= len(data):
+        length = 2 * struct.unpack(">i", data[offset + 4:offset + 8])[0]  # the header counts 16-bit words
+        content = data[offset + 8:offset + 8 + length]
+        offset += 8 + length
+        if len(content) < max(length, 4):
+            raise DataChanged(f"{source}: the .shp ends partway through record {len(shapes) + 1}")
+        kind = struct.unpack("<i", content[:4])[0]
+        if kind == 0:  # a record with no shape
+            shapes.append([])
+            continue
+        if kind not in kinds:
+            raise DataChanged(f"{source}: record {len(shapes) + 1} is shape type {kind}, not a polygon")
+        part_count, point_count = struct.unpack("<ii", content[36:44])
+        starts = struct.unpack(f"<{part_count}i", content[44:44 + 4 * part_count])
+        first = 44 + 4 * part_count
+        flat = struct.unpack(f"<{2 * point_count}d", content[first:first + 16 * point_count])
+        points = list(zip(flat[0::2], flat[1::2]))
+        shapes.append([points[a:b] for a, b in zip(starts, starts[1:] + (point_count,))])
+    return shapes
+
+
+def polygons_from_rings(rings):
+    """A shapefile record's rings as GeoJSON polygons (an outline, then its holes). A shapefile runs
+    outlines clockwise and holes anticlockwise; a hole goes to the smallest outline around it."""
+    rings = [[[x, y] for x, y in ring] for ring in rings if len(ring) >= 4]
+    areas = [twice_area(ring) for ring in rings]
+    outlines = [i for i, area in enumerate(areas) if area < 0] or list(range(len(rings)))
+    polygons = {i: [rings[i]] for i in outlines}
+    for i, ring in enumerate(rings):
+        if i in polygons:
+            continue
+        around = [o for o in outlines if contains([rings[o]], ring[0][0], ring[0][1])]
+        if around:
+            polygons[min(around, key=lambda o: abs(areas[o]))].append(ring)
+        else:  # not inside anything: an outline drawn the other way round
+            polygons[i] = [ring]
+    return [polygons[i] for i in sorted(polygons)]
+
+
+def dbf_records(data, encoding, source):
+    """A .dbf's records as dicts (None for a deleted record): text stripped, whole numbers as int."""
+    if len(data) < 33:
+        raise DataChanged(f"{source}: the .dbf is empty")
+    count, header_length, record_length = struct.unpack("<IHH", data[4:12])
+    fields, offset = [], 32
+    while offset + 32 <= header_length and data[offset] != 0x0D:
+        name = data[offset:offset + 11].split(b"\x00", 1)[0].decode("ascii", "replace").strip()
+        fields.append((name, chr(data[offset + 11]), data[offset + 16]))
+        offset += 32
+
+    def value(raw, kind):
+        if kind in "NF":
+            number = raw.decode("ascii", "replace").strip()
+            if not number or set(number) <= {"*"}:
+                return None
+            try:
+                return int(number)
+            except ValueError:
+                try:
+                    return float(number)
+                except ValueError:
+                    return number
+        if kind == "L":
+            return {b"Y": True, b"T": True, b"N": False, b"F": False}.get(raw.upper())
+        try:
+            decoded = raw.decode(encoding)
+        except UnicodeDecodeError:
+            decoded = raw.decode("latin-1")
+        return decoded.replace("\x00", " ").strip()
+
+    records = []
+    for index in range(count):
+        row = data[header_length + index * record_length:header_length + (index + 1) * record_length]
+        if len(row) < record_length:
+            raise DataChanged(f"{source}: the .dbf ends partway through record {index + 1}")
+        position, record = 1, {}
+        for name, kind, length in fields:
+            record[name] = value(row[position:position + length], kind)
+            position += length
+        records.append(None if row[:1] == b"*" else record)
+    return records
+
+
+def dbf_encoding(codepage):
+    """The text encoding a shapefile's .cpg names (UTF-8 without one)."""
+    name = (codepage or b"").decode("ascii", "replace").strip().lower()
+    for candidate in (name, "cp" + name):
+        try:
+            return codecs.lookup(candidate).name
+        except LookupError:
+            continue
+    return "utf-8"
+
+
+def shapefile_features(path):
+    """The features of a zipped shapefile and, from its .prj, their coordinate system (or None)."""
+    try:
+        archive = zipfile.ZipFile(path)
+    except zipfile.BadZipFile:
+        raise DataChanged(f"{path.name} is not a zip file; zip the shapefile's .shp, .dbf and .prj together") from None
+    with archive:
+        names = [name for name in archive.namelist() if not name.startswith("__MACOSX/") and not name.endswith("/")]
+        shapes = [name for name in names if name.lower().endswith(".shp")]
+        if len(shapes) != 1:
+            raise DataChanged(f"{path.name}: expected one .shp file inside, found {len(shapes)}")
+        stem = shapes[0][:-4].lower()
+
+        def member(extension):
+            return next((archive.read(name) for name in names if name.lower() == stem + extension), None)
+
+        table, projection, codepage = member(".dbf"), member(".prj"), member(".cpg")
+        if table is None:
+            raise DataChanged(f"{path.name}: no .dbf beside the .shp, so the areas have no collection days")
+        geometry = shapefile_shapes(archive.read(shapes[0]), path.name)
+    records = dbf_records(table, dbf_encoding(codepage), path.name)
+    if len(records) != len(geometry):
+        raise DataChanged(f"{path.name}: {len(geometry)} shapes but {len(records)} rows of fields")
+    features = [{"type": "Feature", "properties": record,
+                 "geometry": {"type": "MultiPolygon", "coordinates": polygons_from_rings(rings)}}
+                for record, rings in zip(records, geometry) if record is not None]
+    return features, crs_of_prj(projection.decode("utf-8", "replace"), path.name) if projection else None
+
+
+def geojson_features(path):
+    """A GeoJSON file's features and the coordinate system its `crs` names (or None)."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+    except ValueError as error:
+        raise DataChanged(f"{path.name} is not JSON: {error}") from None
+    if not isinstance(data, dict) or data.get("type") != "FeatureCollection" or not isinstance(data.get("features"), list):
+        raise DataChanged(f"{path.name} is not a GeoJSON FeatureCollection")
+    features = [{"type": "Feature", "properties": feature.get("properties") or {}, "geometry": feature.get("geometry")}
+                for feature in data["features"]]
+    name = ((data.get("crs") or {}).get("properties") or {}).get("name")
+    return features, crs_kind(name, path.name)
+
+
+def local_features(path, declared):
+    """A local area file's features with their shapes in longitude and latitude. Every shape must
+    lie in the Auckland region, which catches a wrong projection or swapped axes."""
+    if not path.exists():
+        raise ConfigError(f"{path} is not there")
+    if path.suffix.lower() == ".zip":
+        features, kind = shapefile_features(path)
+    elif path.suffix.lower() in (".geojson", ".json"):
+        features, kind = geojson_features(path)
+    else:
+        raise ConfigError(f"{path.name}: expected a .geojson file or a zipped shapefile (.zip)")
+    kind = crs_kind(declared, "the config's areas.crs") or kind or guessed_crs(features, path.name)
+    west, south, east, north = AUCKLAND_BOUNDS
+    for feature in features:
+        polygons = []
+        for polygon in polygons_of(feature.get("geometry")):
+            rings = []
+            for ring in polygon:
+                points = [list(lonlat_from_nztm(p[0], p[1])) if kind == "nztm" else [float(p[0]), float(p[1])] for p in ring]
+                outside = next((p for p in points if not (west <= p[0] <= east and south <= p[1] <= north)), None)
+                if outside:
+                    raise DataChanged(f"{path.name}: a shape reaches ({outside[0]:.4f}, {outside[1]:.4f}), outside the Auckland "
+                                      f"region. Its coordinates were read as {'NZTM2000' if kind == 'nztm' else 'longitude and latitude'}; "
+                                      "check the projection, or set areas.crs in the config")
+                rings.append(points)
+            polygons.append(rings)
+        feature["geometry"] = {"type": "MultiPolygon", "coordinates": polygons}
+    return features
+
+
+# Road names. The app matches a street to a road by CollectionAreaMap.roadKey in
+# AddressScheduleService.swift; road_key must give the same key for the same name, and street_in
+# is its street(in:). The tests hold both to the app's own examples.
+
+ROAD_TYPES = {
+    "AV": "AVENUE", "AVE": "AVENUE", "BLVD": "BOULEVARD", "CCT": "CIRCUIT", "CL": "CLOSE", "CR": "CRESCENT",
+    "CRES": "CRESCENT", "CRT": "COURT", "CT": "COURT", "DR": "DRIVE", "ESP": "ESPLANADE", "GDNS": "GARDENS",
+    "GLN": "GLEN", "GR": "GROVE", "GRN": "GREEN", "GRV": "GROVE", "HTS": "HEIGHTS", "HWY": "HIGHWAY",
+    "LN": "LANE", "MWY": "MOTORWAY", "PDE": "PARADE", "PK": "PARK", "PKWY": "PARKWAY", "PL": "PLACE",
+    "PROM": "PROMENADE", "QY": "QUAY", "RD": "ROAD", "RDG": "RIDGE", "SQ": "SQUARE", "ST": "STREET",
+    "TCE": "TERRACE", "TRK": "TRACK", "VW": "VIEW", "WY": "WAY",
+}
+ROAD_TYPE_NAMES = set(ROAD_TYPES.values())
+DIRECTIONS = {"N": "NORTH", "S": "SOUTH", "E": "EAST", "W": "WEST"}
+UNIT_WORDS = ("APARTMENT", "APT", "FLAT", "LEVEL", "OFFICE", "ROOM", "SHOP", "STUDIO", "SUITE", "TOWNHOUSE", "UNIT", "VILLA")
+HOUSE_NUMBER = re.compile(r"(?:([0-9A-Z]+)/)?([0-9]+[A-Z]?)(?:-[0-9]+[A-Z]?)?")
+
+
+def folded(text):
+    """Capitals without accents or apostrophes."""
+    plain = "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))
+    return plain.upper().replace("'", "").replace("’", "")
+
+
+def road_key(name):
+    words = re.findall(r"[^\W_]+", folded(name))
+    if len(words) < 2:
+        return " ".join(words)
+    type_index = len(words) - 1
+    last = words[type_index]
+    direction = DIRECTIONS.get(last) or (last if last in DIRECTIONS.values() else None)
+    if len(words) >= 3 and direction and (words[type_index - 1] in ROAD_TYPES or words[type_index - 1] in ROAD_TYPE_NAMES):
+        words[type_index] = direction
+        type_index -= 1
+    words[type_index] = ROAD_TYPES.get(words[type_index], words[type_index])
+    return " ".join(words)
+
+
+def street_in(address):
+    parts = [part for part in (address or "").split(",") if part]
+    words = parts[0].split() if parts else []
+    while words and any(character.isnumeric() for character in words[0]):
+        words.pop(0)
+    return " ".join(words) or None
+
+
+def suburb_key(parts):
+    """The suburb among the parts of an address after its street: the first that is not the city,
+    the country or a postcode. "Mt" and "St" are spelt one way so two sources agree."""
+    for part in parts:
+        words = [word for word in part.split() if not re.fullmatch(r"[0-9]{4}", word)]
+        if len(words) > 1 and words[-1] == "AUCKLAND" and words[-2] not in ("WEST", "SOUTH", "EAST", "NORTH", "CENTRAL"):
+            words.pop()
+        if not words or words in (["AUCKLAND"], ["NEW", "ZEALAND"], ["NZ"]):
+            continue
+        words = ["MOUNT" if word == "MT" else word for word in words]
+        if words[0] == "ST":
+            words[0] = "SAINT"
+        return " ".join(words)
+    return None
+
+
+def address_parts(text, road=None):
+    """An address such as "2/14 Valley Rd, Mt Eden, Auckland 1024" as its unit, its house number and
+    its readings: (road key, suburb) pairs. None without a house number and a street. An address
+    written with commas has one reading. Without commas the street can't be told from the suburb
+    for sure, so each place the street might end is a reading, the longest street first. `road` is
+    the road's name where the data has a field for it."""
+    parts = [" ".join(re.sub(r"[^0-9A-Z/ -]", " ", part).split()) for part in folded(text or "").split(",")]
+    parts = [part for part in parts if part]
+    if not parts:
+        return None
+    words, unit = parts[0].split(), None
+    if len(words) >= 2 and words[0] in UNIT_WORDS:
+        if len(words) == 2 and len(parts) > 1:  # "Flat 2, 14 Valley Road"
+            unit, parts = words[1], parts[1:]
+            words = parts[0].split()
+        elif "/" in words[1]:  # "Unit 2/14 Valley Road"
+            words = words[1:]
+        elif len(words) >= 3:  # "Unit 2 14 Valley Road"
+            unit, words = words[1], words[2:]
+    match = HOUSE_NUMBER.fullmatch(words[0])
+    if not match or len(words) < 2:
+        return None
+    unit, number, name = match.group(1) or unit, match.group(2), words[1:]
+    if road:
+        return unit, number, [(road_key(road), suburb_key(parts[1:]))]
+    if len(parts) > 1:
+        return unit, number, [(road_key(" ".join(name)), suburb_key(parts[1:]))]
+    readings = [(road_key(" ".join(name)), None)]
+    for end in range(len(name) - 1, 0, -1):
+        word, before = name[end - 1], name[end - 2] if end > 1 else None
+        is_type = word in ROAD_TYPES or word in ROAD_TYPE_NAMES
+        is_direction = (word in DIRECTIONS or word in DIRECTIONS.values()) and (before in ROAD_TYPES or before in ROAD_TYPE_NAMES)
+        if end > 1 and (is_type or is_direction):
+            readings.append((road_key(" ".join(name[:end])), suburb_key([" ".join(name[end:])])))
+    return unit, number, readings
+
+
+def metres_per_unit(latitude):
+    """Metres in one stored unit of longitude and of latitude near a latitude, as the app counts them."""
+    return 111_320.0 * math.cos(math.radians(latitude)) / E5, 110_540.0 / E5
+
+
+def metres_to_lines(x, y, lines, kx, ky):
+    """Metres from a point to the nearest point on any of the lines, all in stored units
+    (CollectionAreaMap.distance)."""
+    best = math.inf
+    for line in lines:
+        px, py = (line[0][0] - x) * kx, (line[0][1] - y) * ky
+        if len(line) == 1:
+            best = min(best, math.hypot(px, py))
+        for vx, vy in line[1:]:
+            cx, cy = (vx - x) * kx, (vy - y) * ky
+            ex, ey = cx - px, cy - py
+            length2 = ex * ex + ey * ey
+            t = min(1.0, max(0.0, -(px * ex + py * ey) / length2)) if length2 > 0 else 0.0
+            best = min(best, math.hypot(px + ex * t, py + ey * t))
+            px, py = cx, cy
+    return best
+
+
+def rule_set(record):
+    return frozenset((r["bin"], r["frequency"], r["anchor"]) for r in record["rules"])
+
+
+def match_road(decoded, lon, lat, street):
+    """CollectionAreaMap.matchRoad, to check a build the way the app will read it: the rules of the
+    nearest stretch of the address's own street within reach, and whether a stretch with other
+    rules is nearly as close. None without a street, or with no stretch of that street in reach.
+    `decoded` is [(road record, its lines in stored units)]."""
+    if not street:
+        return None
+    key, x, y = road_key(street), lon * E5, lat * E5
+    kx, ky = metres_per_unit(lat)
+    candidates = []
+    for record, lines in decoded:
+        x0, y0, x1, y1 = record["bbox"]
+        if (road_key(record["road"]) == key and x0 - ROAD_REACH_M / kx <= x <= x1 + ROAD_REACH_M / kx
+                and y0 - ROAD_REACH_M / ky <= y <= y1 + ROAD_REACH_M / ky):
+            distance = metres_to_lines(x, y, lines, kx, ky)
+            if distance <= ROAD_REACH_M:
+                candidates.append((distance, record))
+    if not candidates:
+        return None
+    nearest, chosen = min(candidates, key=lambda candidate: candidate[0])
+    uncertain = any(rule_set(record) != rule_set(chosen) and distance <= nearest + BOUNDARY_MARGIN_M
+                    for distance, record in candidates)
+    return chosen["rules"], uncertain
+
+
+def auckland_config(path):
+    """The config, checked. Whatever the build would otherwise have to guess is required."""
+    path = Path(path)
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8-sig"))
+    except OSError as error:
+        raise ConfigError(f"can't read the config {path}: {error}") from None
+    except ValueError as error:
+        raise ConfigError(f"the config {path} is not JSON: {error}") from None
+    if not isinstance(raw, dict):
+        raise ConfigError(f"the config {path} must be a JSON object")
+    unknown = sorted(set(raw) - set(CONFIG_KEYS))
+    if unknown:
+        raise ConfigError(f"the config has keys this script doesn't know: {', '.join(unknown)}")
+    base = path.resolve().parent
+
+    def text(holder, key, label, why):
+        value = holder.get(key) if isinstance(holder, dict) else None
+        if not isinstance(value, str) or not value.strip():
+            raise ConfigError(f"the config must give {label}: {why}")
+        return value.strip()
+
+    def day(key, why):
+        value = text(raw, key, key, why)
+        try:
+            return datetime.date.fromisoformat(value)
+        except ValueError:
+            raise ConfigError(f"the config's {key} ({value!r}) is not a date like 2027-01-31") from None
+
+    def link(value, label):
+        parsed = urllib.parse.urlparse(value)
+        if parsed.scheme not in ("http", "https") or not parsed.netloc:
+            raise ConfigError(f"the config's {label} ({value!r}) must be a web address; the Acknowledgements page links to it")
+        return value
+
+    def table(holder, key, label):
+        value = holder.get(key, {})
+        if not isinstance(value, dict):
+            raise ConfigError(f"the config's {label} must be an object")
+        return value
+
+    def number(holder, key, label, default, low, high):
+        value = holder.get(key, default)
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not low <= value <= high:
+            raise ConfigError(f"the config's {label} must be a number from {low} to {high}")
+        return float(value)
+
+    kind = raw.get("kind")
+    if kind not in ("areas", "properties"):
+        raise ConfigError('the config must give kind: "areas" (a map of collection areas) or "properties" (a row per property)')
+    datasets = raw.get("datasets")
+    if not isinstance(datasets, list) or not datasets or not all(isinstance(name, str) and name.strip() for name in datasets):
+        raise ConfigError("the config must give datasets: council's names for the data, for the Acknowledgements page")
+    url = link(text(raw, "url", "url", "where the data, or council's release of it, can be seen"), "url")
+    licence = (text(raw.get("licence"), "name", "licence.name",
+                    "the reuse terms council stated, such as CC BY 4.0. Without them the data can't ship in the app"),
+               link(text(raw.get("licence"), "url", "licence.url", "where those terms can be read"), "licence.url"))
+    retrieved = day("retrieved", "the day council supplied the file")
+    valid_until = day("validUntil", "the last day council's data and calendar are good for. The app offers no dates after it")
+
+    fields, defaults = dict(table(raw, "fields", "fields")), dict(table(raw, "defaults", "defaults"))
+    unknown = sorted(set(fields) - set(RULE_FIELDS) - set(PLACE_FIELDS))
+    if unknown:
+        raise ConfigError(f"the config's fields has keys this script doesn't know: {', '.join(unknown)}")
+    if "day" not in fields:
+        raise ConfigError("the config must give fields.day: the field holding the collection weekday")
+
+    def meaning(name, value):
+        if name == "day":
+            if value is None:
+                return None
+            if isinstance(value, str) and weekday_index(value) is not None:
+                return weekday_index(value)
+            raise ConfigError(f"the config's values.day maps to {value!r}; use a weekday name, or null where there is no collection")
+        if name == "week":
+            if value is None or value == "weekly" or (type(value) is int and value in (1, 2)):
+                return value
+            raise ConfigError(f'the config\'s values.week maps to {value!r}; use 1, 2, "weekly", or null to leave recycling to the person')
+        if isinstance(value, bool):
+            return value
+        raise ConfigError(f"the config's values.{name} maps to {value!r}; use true or false")
+
+    values = {}
+    for name in RULE_FIELDS:
+        if name not in fields:
+            continue
+        if not isinstance(fields[name], str) or not fields[name]:
+            raise ConfigError(f"the config's fields.{name} must be a field name")
+        given = table(raw, "values", "values").get(name)
+        if not isinstance(given, dict) or not given:
+            raise ConfigError(f"the config must give values.{name}: what each value of the field {fields[name]!r} means")
+        values[name] = {}
+        for value, meant in given.items():
+            key = value.strip().casefold()
+            if key in values[name]:
+                raise ConfigError(f"the config's values.{name} lists {value!r} twice")
+            values[name][key] = meaning(name, meant)
+
+    unknown = sorted(set(defaults) - {"rubbish", "recycling", "foodScraps"})
+    if unknown or not all(isinstance(value, bool) for value in defaults.values()):
+        raise ConfigError("the config's defaults may only set rubbish, recycling and foodScraps to true or false")
+    week1 = None
+    if "week" in fields:
+        if any(week in (1, 2) for week in values["week"].values()):
+            week1 = day("week1Monday", 'the Monday of any recycling "Week 1", from council. It is never guessed')
+            if week1.weekday() != 0:
+                raise ConfigError(f"the config's week1Monday ({week1}) is a {week1:%A}, not a Monday")
+    elif defaults.get("recycling") is not False:
+        raise ConfigError("the config must give fields.week (the field holding the recycling week), or set "
+                          "defaults.recycling to false to leave recycling to the person")
+    if "foodScraps" not in fields and "foodScraps" not in defaults:
+        raise ConfigError("the config must give fields.foodScraps, or defaults.foodScraps (true or false) when the data "
+                          "doesn't say which properties have a food scraps bin")
+    defaults = {"rubbish": True, "recycling": True, **defaults}
+
+    spec = raw.get(kind)
+    if not isinstance(spec, dict):
+        raise ConfigError(f"the config must give {kind}: where council's file is")
+    result = {"base": base, "kind": kind, "datasets": [name.strip() for name in datasets], "url": url, "licence": licence,
+              "retrieved": retrieved, "validUntil": valid_until, "week1": week1, "fields": fields, "values": values,
+              "defaults": defaults, "points": []}
+    source = base / text(spec, "path", f"{kind}.path", "council's file, relative to the config")
+    if kind == "areas":
+        if set(fields) & set(PLACE_FIELDS):
+            raise ConfigError("fields.address and the other place fields only apply to kind \"properties\"")
+        if not isinstance(spec.get("dissolve", False), bool):
+            raise ConfigError("the config's areas.dissolve must be true or false")
+        try:
+            crs_kind(spec.get("crs"), "the config's areas.crs")
+        except DataChanged as error:
+            raise ConfigError(str(error)) from None
+        result["areas"] = {"path": source, "crs": spec.get("crs"), "dissolve": spec.get("dissolve", False)}
+    else:
+        address = fields.get("address")
+        address = [address] if isinstance(address, str) else address
+        if not isinstance(address, list) or not address or not all(isinstance(name, str) and name for name in address):
+            raise ConfigError("the config must give fields.address: the field (or list of fields) holding each property's address")
+        fields["address"] = address
+        if not all(isinstance(fields[name], str) and fields[name] for name in PLACE_FIELDS[1:] if name in fields):
+            raise ConfigError("the config's fields.suburb and its coordinate fields must each be one field name")
+        own = [pair for pair in (("lon", "lat"), ("easting", "northing")) if pair[0] in fields or pair[1] in fields]
+        if len(own) > 1 or any((pair[0] in fields) != (pair[1] in fields) for pair in own):
+            raise ConfigError("give fields.lon with fields.lat, or fields.easting with fields.northing, not a mix")
+        addresses = None
+        if not own:
+            given = spec.get("addresses")
+            if not isinstance(given, dict):
+                raise ConfigError("the config must give properties.addresses (an address-point CSV such as LINZ's NZ Addresses), "
+                                  "or fields.lon and fields.lat when council's rows carry their own coordinates")
+            names = {"address": "full_address", "road": "full_road_name", "lon": "gd2000_xcoord", "lat": "gd2000_ycoord",
+                     **table(given, "fields", "properties.addresses.fields")}
+            where = table(given, "where", "properties.addresses.where")
+            if set(names) != {"address", "road", "lon", "lat"} or not all(isinstance(v, str) and v for v in [*names.values(), *where.values()]):
+                raise ConfigError("properties.addresses.fields names the address, road, lon and lat columns; where maps columns to the text they must hold")
+            addresses = {"path": base / text(given, "path", "properties.addresses.path", "the address-point CSV, relative to the config"),
+                         "fields": names, "where": dict(where), "encoding": given.get("encoding", "utf-8-sig")}
+        result["properties"] = {
+            "path": source, "encoding": spec.get("encoding", "utf-8-sig"), "addresses": addresses,
+            "minimumMatched": number(spec, "minimumMatched", "properties.minimumMatched", 0.95, 0.5, 1),
+            "maxGapMetres": number(spec, "maxGapMetres", "properties.maxGapMetres", 200, 20, 1000),
+            "simplifyMetres": number(spec, "simplifyMetres", "properties.simplifyMetres", 5, 0, 15),
+        }
+
+    points = raw.get("points", [])
+    if not isinstance(points, list):
+        raise ConfigError("the config's points must be a list")
+    for point in points:
+        try:
+            checked = {"lon": float(point["lon"]), "lat": float(point["lat"]),
+                       "from": datetime.date.fromisoformat(point["from"]),
+                       "expect": {bin_type: [str(expected[0]), datetime.date.fromisoformat(expected[1]).isoformat()]
+                                  for bin_type, expected in point["expect"].items()},
+                       "address": point.get("address")}
+        except (KeyError, TypeError, ValueError, IndexError):
+            raise ConfigError(f"a checked point needs lon, lat, from (a date) and expect ({{bin: [frequency, date]}}): {point!r}") from None
+        if not checked["expect"] or (kind == "properties" and not isinstance(checked["address"], str)):
+            raise ConfigError(f"a checked point needs something to expect, and for properties its address as the app writes it: {point!r}")
+        result["points"].append(checked)
+    return result
+
+
+def auckland_rules(config, seen):
+    """The rules for one area's or property's fields, as the councils above have: rubbish weekly,
+    recycling in its week, food scraps weekly where the property has them, all on its weekday.
+    `seen` counts each combination for the summary."""
+    fields, values, defaults, week1 = config["fields"], config["values"], config["defaults"], config["week1"]
+
+    def meaning(name, props):
+        field = fields[name]
+        if field not in props:
+            raise DataChanged(f"Auckland: the data has no field {field!r} (the config's fields.{name}). It has: {', '.join(sorted(map(str, props)))}")
+        value = props[field]
+        if isinstance(value, float) and value.is_integer():
+            value = int(value)
+        text = "" if value is None else str(value).strip()
+        if text.casefold() not in values[name]:
+            raise DataChanged(f"Auckland: the field {field!r} has the value {text!r}, which the config's values.{name} doesn't "
+                              "explain. Find out from council what it means, then add it")
+        return values[name][text.casefold()]
+
+    def has(name, props):
+        return meaning(name, props) if name in fields else defaults[name]
+
+    def rules(props, today):
+        weekday = meaning("day", props)
+        if weekday is None:
+            seen["no collection day"] += 1
+            return []
+        first, result, label = next_on_or_after(today, weekday), [], [WEEKDAYS[weekday].title()]
+        if has("rubbish", props):
+            result.append(rule("rubbish", "weekly", first, today))
+            label.append("rubbish")
+        if has("recycling", props):
+            week = meaning("week", props) if "week" in fields else None
+            if week == "weekly":
+                result.append(rule("recycling", "weekly", first, today))
+                label.append("recycling weekly")
+            elif week in (1, 2):
+                monday = week1 + datetime.timedelta(days=7 * (week - 1))
+                result.append(rule("recycling", "fortnightly", in_week(monday, weekday), today))
+                label.append(f"recycling week {week}")
+        if has("foodScraps", props):
+            result.append(rule("foodScraps", "weekly", first, today))
+            label.append("food scraps")
+        seen[", ".join(label)] += 1
+        return result
+    return rules
+
+
+def csv_rows(path, encoding, columns):
+    """A CSV's rows as dicts, once it is known to have the columns the config names."""
+    if not path.exists():
+        raise ConfigError(f"{path} is not there")
+    csv.field_size_limit(1 << 30)
+    try:
+        with open(path, newline="", encoding=encoding) as handle:
+            reader = csv.DictReader(handle)
+            header = [(name or "").strip() for name in reader.fieldnames or []]
+            reader.fieldnames = header
+            missing = sorted(set(columns) - set(header))
+            if missing:
+                raise DataChanged(f"{path.name} has no column {', '.join(map(repr, missing))} (named in the config). It has: {', '.join(header)}")
+            for row in reader:
+                yield {name: (value or "") if isinstance(value, str) or value is None else "" for name, value in row.items() if name is not None}
+    except UnicodeDecodeError:
+        raise DataChanged(f"{path.name} is not {encoding} text; save it as CSV UTF-8, or set its encoding in the config (cp1252 for Excel's plain CSV)") from None
+
+
+def address_index(spec):
+    """Address points in the Auckland region by (house number, road key), each (unit, suburb, x, y,
+    road name) with x and y in stored units, and counts of the rows left out."""
+    fields, where = spec["fields"], spec["where"]
+    west, south, east, north = AUCKLAND_BOUNDS
+    index, counts = {}, Counter()
+    for row in csv_rows(spec["path"], spec["encoding"], set(fields.values()) | set(where)):
+        if any(row[column].strip() != value for column, value in where.items()):
+            counts["filtered out"] += 1
+            continue
+        try:
+            lon, lat = float(row[fields["lon"]]), float(row[fields["lat"]])
+        except ValueError:
+            counts["without coordinates"] += 1
+            continue
+        if not (west <= lon <= east and south <= lat <= north):
+            counts["outside the region"] += 1
+            continue
+        road = " ".join(row[fields["road"]].upper().split())
+        parts = address_parts(row[fields["address"]], road=road or None)
+        if parts is None:
+            counts["without a house number"] += 1
+            continue
+        unit, number, readings = parts
+        key, suburb = readings[0]
+        # Hundreds of thousands of points share a few thousand road and suburb names.
+        index.setdefault((number, sys.intern(key)), []).append(
+            (unit, suburb and sys.intern(suburb), round(lon * E5), round(lat * E5), sys.intern(road or key)))
+        counts["points"] += 1
+    if not index:
+        raise DataChanged(f"{spec['path'].name}: no address points in the Auckland region; check the file and the config's column names")
+    return index, counts
+
+
+def locate(parts, index, same_site_m=150.0):
+    """The address point for an address's parts, as (x, y, road name), or the reason it has none.
+    A reading whose suburb agrees with the address points wins. Otherwise the address must be in
+    one place only: the same house number and road in two suburbs is no match. A unit takes its own
+    point, or its building's."""
+    unit, number, readings = parts
+    reason = "no address point with this house number and road"
+    for needs_suburb in (True, False):
+        for road, suburb in readings:
+            pool = index.get((number, road))
+            if not pool:
+                continue
+            in_suburb = [entry for entry in pool if suburb and entry[1] == suburb]
+            if needs_suburb and not in_suburb:
+                continue
+            pool = in_suburb or pool
+            if unit and any(entry[0] == unit for entry in pool):
+                pool = [entry for entry in pool if entry[0] == unit]
+            elif not unit and any(entry[0] is None for entry in pool):
+                pool = [entry for entry in pool if entry[0] is None]
+            xs, ys = [entry[2] for entry in pool], [entry[3] for entry in pool]
+            kx, ky = metres_per_unit(sum(ys) / len(ys) / E5)
+            if math.hypot((max(xs) - min(xs)) * kx, (max(ys) - min(ys)) * ky) <= same_site_m:
+                x, y, road_name = min((entry[2], entry[3], entry[4]) for entry in pool)
+                return x, y, road_name
+            reason = "this house number and road are in more than one place, and the suburb doesn't settle which"
+    return reason
+
+
+def stretches(points, max_gap_m):
+    """Joins a road's address points (stored units) into paths along it. Each point is linked to its
+    neighbours by the shortest links that connect everything within `max_gap_m` (a minimum spanning
+    tree), so no link is longer than the gap, and places further apart, such as two streets of one
+    name in different suburbs, stay separate. Returns the paths; a point on its own is a path of one."""
+    points = sorted(set(points))
+    if not points:
+        return []
+    kx, ky = metres_per_unit(sum(y for _, y in points) / len(points) / E5)
+    cell_x, cell_y = max_gap_m / kx, max_gap_m / ky
+    grid = {}
+    for index, (x, y) in enumerate(points):
+        grid.setdefault((int(x // cell_x), int(y // cell_y)), []).append(index)
+    links = []
+    for index, (x, y) in enumerate(points):
+        cx, cy = int(x // cell_x), int(y // cell_y)
+        for gx in (cx - 1, cx, cx + 1):
+            for gy in (cy - 1, cy, cy + 1):
+                for other in grid.get((gx, gy), ()):
+                    if other > index:
+                        distance2 = ((points[other][0] - x) * kx) ** 2 + ((points[other][1] - y) * ky) ** 2
+                        if distance2 <= max_gap_m ** 2:
+                            links.append((distance2, index, other))
+    links.sort()
+    group = list(range(len(points)))
+
+    def find(index):
+        while group[index] != index:
+            group[index] = group[group[index]]
+            index = group[index]
+        return index
+
+    neighbours = [set() for _ in points]
+    for _, a, b in links:
+        root_a, root_b = find(a), find(b)
+        if root_a != root_b:
+            group[root_a] = root_b
+            neighbours[a].add(b)
+            neighbours[b].add(a)
+    degree = [len(linked) for linked in neighbours]
+    paths = []
+    # Start from the ends, so a street comes out as a few long paths and not many short ones.
+    for start in sorted(range(len(points)), key=lambda index: (degree[index] != 1, index)):
+        if degree[start] == 0:
+            paths.append([points[start]])
+        while neighbours[start]:
+            path, current = [start], start
+            while neighbours[current]:
+                following = min(neighbours[current])
+                neighbours[current].discard(following)
+                neighbours[following].discard(current)
+                path.append(following)
+                current = following
+            paths.append([points[index] for index in path])
+    return paths
+
+
+def road_records(name, groups, max_gap_m, tolerance_m):
+    """One record per road and rules, as roads_from_features writes them, from address points.
+    `groups` maps (road key, rules as JSON) to (rules, a Counter of the road's spellings, a set of
+    points in stored units). Every point must end up beside a stretch of its own record."""
+    roads, decoded, counts = [], [], Counter()
+    for index, key in enumerate(sorted(groups)):
+        rules, spellings, points = groups[key]
+        road = min(spellings, key=lambda spelling: (-spellings[spelling], spelling))
+        kx, ky = metres_per_unit(sum(y for _, y in points) / len(points) / E5)
+        encoded, absolute = [], []
+        for path in stretches(points, max_gap_m):
+            if len(path) == 1:  # a property on its own: a metre of road at its point
+                line = [(path[0][0] / E5, path[0][1] / E5), ((path[0][0] + 1) / E5, path[0][1] / E5)]
+                counts["properties on their own"] += 1
+            else:
+                line = simplify([(x / E5, y / E5) for x, y in path], tolerance_m, closed=False)
+            flat, kept = encode_line(line)
+            furthest = max(metres_to_lines(x, y, [kept], kx, ky) for x, y in path)
+            if furthest > tolerance_m + 0.5:
+                raise DataChanged(f"Auckland: a property on {road.title()} is {furthest:.0f} m from its own stretch of road after simplifying")
+            encoded.append(flat)
+            absolute.append(kept)
+        xs = [p[0] for line in absolute for p in line]
+        ys = [p[1] for line in absolute for p in line]
+        record = {"id": f"{name}-{index}", "road": road, "rules": rules, "bbox": [min(xs), min(ys), max(xs), max(ys)], "lines": encoded}
+        roads.append(record)
+        decoded.append((record, absolute))
+        counts["points"] += len(points)
+        counts["stretches"] += len(encoded)
+        counts["vertices"] += len(xs)
+    return roads, decoded, counts
+
+
+def auckland_areas(config, make_rules, today):
+    """The layer for a map of collection areas, its decoded areas, and counts for the report."""
+    spec = config["areas"]
+    features = local_features(spec["path"], spec["crs"])
+    if spec["dissolve"]:
+        records, entries, unscheduled, dropped, vertices_in = areas_by_dissolving("collection", features, make_rules, today, None)
+    else:
+        records, entries, unscheduled, dropped, vertices_in = areas_from_features("collection", features, make_rules, today, None, [])
+    vertices_out = sum(len(ring) for _, absolute in entries for ring in absolute)
+    print(f"    collection: {len(records) - unscheduled} areas with rules, {unscheduled} kept without dates (left to the person)"
+          + (f", {dropped} dropped" if dropped else ""))
+    counts = {"features": len(features), "areas": len(records), "withoutDates": unscheduled, "dropped": dropped,
+              "pointsIn": vertices_in, "pointsOut": vertices_out}
+    return {"name": "collection", "areas": records}, entries, counts
+
+
+def auckland_roads(config, make_rules, today, report_dir):
+    """The layer of road stretches for a row per property, its decoded roads, and counts for the
+    report. Rows whose address has no address point go to a file beside the report; too many stop
+    the build."""
+    spec, fields = config["properties"], config["fields"]
+    own = next((pair for pair in (("lon", "lat"), ("easting", "northing")) if pair[0] in fields), None)
+    index, index_counts = address_index(spec["addresses"]) if not own else ({}, Counter())
+    columns = {name for key, value in fields.items() for name in (value if isinstance(value, list) else [value])}
+    west, south, east, north = AUCKLAND_BOUNDS
+    groups, unmatched, rules_at, total = {}, [], {}, 0
+    for row in csv_rows(spec["path"], spec["encoding"], columns):
+        total += 1
+        rules = make_rules(row, today)
+        address = " ".join(" ".join(row[column].split()) for column in fields["address"] if row[column].strip())
+        if fields.get("suburb") and row[fields["suburb"]].strip():
+            address += ", " + row[fields["suburb"]].strip()
+        parts = address_parts(address)
+        if parts is None:
+            unmatched.append((total, address, "no house number and street in the address"))
+            continue
+        if own:
+            try:
+                first, second = float(row[fields[own[0]]]), float(row[fields[own[1]]])
+            except ValueError:
+                unmatched.append((total, address, "no coordinates in the row"))
+                continue
+            lon, lat = (first, second) if own[0] == "lon" else lonlat_from_nztm(first, second)
+            if not (west <= lon <= east and south <= lat <= north):
+                unmatched.append((total, address, "its coordinates are outside the Auckland region"))
+                continue
+            if len(parts[2]) > 1:
+                unmatched.append((total, address, "can't tell the street from the suburb; put commas between them, or name the suburb's field in fields.suburb"))
+                continue
+            place = (round(lon * E5), round(lat * E5), parts[2][0][0])
+        else:
+            place = locate(parts, index)
+            if isinstance(place, str):
+                unmatched.append((total, address, place))
+                continue
+        x, y, road = place
+        key = json.dumps(rules, sort_keys=True)
+        group = groups.setdefault((road_key(road), key), (rules, Counter(), set()))
+        group[1][road] += 1
+        group[2].add((x, y))
+        rules_at.setdefault((road_key(road), x, y), set()).add(key)
+
+    report_dir.mkdir(parents=True, exist_ok=True)
+    unmatched_path = report_dir / UNMATCHED_NAME
+    with open(unmatched_path, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["row", "address", "reason"])
+        writer.writerows(unmatched)
+    matched = total - len(unmatched)
+    if not total:
+        raise DataChanged(f"Auckland: {spec['path'].name} has no rows")
+    print(f"    {matched} of {total} rows placed on the map ({matched / total:.1%})"
+          + (f"; {len(unmatched)} not placed, listed in {unmatched_path}" if unmatched else ""))
+    if matched / total < spec["minimumMatched"]:
+        raise DataChanged(f"Auckland: only {matched} of {total} rows could be placed on the map, under the "
+                          f"{spec['minimumMatched']:.0%} floor. See {unmatched_path}")
+    roads, decoded, counts = road_records("collection", groups, spec["maxGapMetres"], spec["simplifyMetres"])
+    names = Counter(key for key, _ in groups)
+    changing = sorted(name.title() for name, count in names.items() if count > 1)
+    unscheduled = sum(not road["rules"] for road in roads)
+    shared = sum(len(keys) > 1 for keys in rules_at.values())
+    print(f"    {len(names)} roads, {len(changing)} with more than one set of days"
+          + (f", such as {', '.join(changing[:5])}" if changing else ""))
+    print(f"    collection: {len(roads) - unscheduled} road records with rules, {unscheduled} kept without dates (left to the person); "
+          f"{counts['stretches']} stretches, {counts['properties on their own']} of them one property on its own")
+    if shared:
+        print(f"    note: {shared} address points have rows with different days (units of one building, perhaps); the app calls those uncertain")
+    result = {"rows": total, "matched": matched, "matchRate": round(matched / total, 4), "unmatchedFile": str(unmatched_path),
+              "addressPoints": dict(index_counts), "roads": len(names), "roadsWithMoreThanOneSetOfDays": len(changing),
+              "records": len(roads), "withoutDates": unscheduled, "stretches": counts["stretches"],
+              "propertiesOnTheirOwn": counts["properties on their own"], "pointsIn": counts["points"], "pointsOut": counts["vertices"],
+              "pointsWithDifferentDays": shared}
+    return {"name": "collection", "roads": roads}, decoded, result
+
+
+def check_points(points, kind, decoded):
+    """Properties checked by hand against council's own page must come out the same, as for the
+    councils above. A road layer is asked the way the app asks: by the address's street."""
+    for point in points:
+        if kind == "roads":
+            match = match_road(decoded, point["lon"], point["lat"], street_in(point["address"]))
+            rules = match[0] if match else []
+        else:
+            x, y = round(point["lon"] * E5), round(point["lat"] * E5)
+            rules = [r for area, absolute in decoded if contains(absolute, x, y) for r in area["rules"]]
+        found = {r["bin"]: [r["frequency"], advance(datetime.date.fromisoformat(r["anchor"]), 7 if r["frequency"] == "weekly" else 14,
+                                                    point["from"]).isoformat()] for r in rules}
+        for bin_type, expected in point["expect"].items():
+            if found.get(bin_type) != expected:
+                raise DataChanged(f"checked property at {point['lon']}, {point['lat']}: {bin_type} is {found.get(bin_type)}, council said {expected}")
+        print(f"    checked property matches council's information: {', '.join(f'{b} {v[1]}' for b, v in point['expect'].items())}")
+
+
+def update_manifest(out_dir, entry):
+    """Puts one council's source in the Acknowledgements manifest, as main() writes it, leaving the
+    other councils' entries as they are."""
+    manifest = out_dir / "collection-area-sources.json"
+    sources = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else []
+    source = {key: value for key, value in entry.items() if key != "councilId"}
+    kept = []
+    for existing in sources:
+        ids = [council_id for council_id in existing["councilIds"] if council_id != entry["councilId"]]
+        if ids:
+            kept.append({**existing, "councilIds": ids})
+    same = next((s for s in kept if {k: v for k, v in s.items() if k != "councilIds"} == source), None)
+    if same:
+        same["councilIds"].append(entry["councilId"])
+    else:
+        kept.append({"councilIds": [entry["councilId"]], **source})
+    kept.sort(key=lambda s: s["publisher"])
+    manifest.write_text(json.dumps(kept, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return manifest
+
+
+def kept_imports(out_dir, today):
+    """Manifest entries for the area files a full build doesn't write (Auckland's, imported from a
+    local file), so rebuilding the other councils keeps their credit. Nothing unless such a file
+    exists. Like a council's calendar, an imported file whose dates have run out stops the build."""
+    entries = []
+    for council_id in LOCAL_IMPORTS:
+        path = out_dir / f"collection-areas-{council_id}.json"
+        if not path.exists():
+            continue
+        document = json.loads(path.read_text(encoding="utf-8"))
+        until = document.get("validUntil")
+        if until and today > datetime.date.fromisoformat(until):
+            raise DataChanged(f"{council_id}: the imported file's dates ran out on {until}. Import council's current file "
+                              f"with --auckland, or remove {path.name}")
+        print(f"{council_id}: kept as imported on {document['source']['retrieved']}" + (f"; the app offers no dates after {until}" if until else ""))
+        entries.append({"councilId": document["councilId"], **document["source"]})
+    return entries
+
+
+def import_auckland(config_path, today, out_dir=OUT, report_dir=None):
+    """Builds Auckland's area file from the local files a config describes, adds it to the
+    Acknowledgements manifest, and writes a report beside the config. Returns the report."""
+    config = auckland_config(config_path)
+    out_dir = Path(out_dir)
+    report_dir = Path(report_dir) if report_dir else config["base"]
+    resources = out_dir.resolve()
+    for folder in (config["base"], report_dir.resolve()):
+        if folder == resources or resources in folder.parents:
+            raise ConfigError(f"keep the config, council's files and the report outside {out_dir}: everything in it ships in the app")
+    retrieved, until = config["retrieved"], config["validUntil"]
+    if retrieved > today:
+        raise ConfigError(f"the config's retrieved ({retrieved}) is after the build date ({today})")
+    if (today - retrieved).days >= MAXIMUM_DATA_AGE_DAYS:
+        raise DataChanged(f"Auckland: council supplied this file on {retrieved}, {MAXIMUM_DATA_AGE_DAYS} days ago or more. "
+                          "The app offers no dates from data that old; ask council for a current file")
+    if today > until:
+        raise DataChanged(f"Auckland: the config's validUntil ({until}) has passed. Check with council that the data and "
+                          "calendar still hold, then update it")
+    spec = config[config["kind"]]
+    print(f"{AUCKLAND_ID} ({AUCKLAND_PUBLISHER}), from {spec['path'].name}")
+    if (until - today).days <= CALENDAR_WARNING_DAYS:
+        print(f"    note: validUntil is {until}; the app offers no dates after that")
+    seen = Counter()
+    make_rules = auckland_rules(config, seen)
+    if config["kind"] == "areas":
+        layer, decoded, counts = auckland_areas(config, make_rules, today)
+    else:
+        layer, decoded, counts = auckland_roads(config, make_rules, today, report_dir)
+    kind = "roads" if "roads" in layer else "areas"
+    if not any(record["rules"] for record in layer[kind]):
+        raise DataChanged("Auckland: nothing in the file got collection dates; check the config's fields and values")
+    for label, count in sorted(seen.items(), key=lambda item: (-item[1], item[0])):
+        print(f"    {count} x {label}")
+    check_points(config["points"], kind, decoded)
+
+    document = {
+        "format": FORMAT,
+        "councilId": AUCKLAND_ID,
+        "source": {
+            "publisher": AUCKLAND_PUBLISHER,
+            "datasets": config["datasets"],
+            "url": config["url"],
+            "licence": config["licence"][0],
+            "licenceURL": config["licence"][1],
+            "retrieved": retrieved.isoformat(),
+        },
+        "validUntil": until.isoformat(),
+        "layers": [layer],
+    }
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"collection-areas-{AUCKLAND_ID}.json"
+    text = json.dumps(document, separators=(",", ":"), ensure_ascii=False)
+    path.write_text(text + "\n", encoding="utf-8")
+    manifest = update_manifest(out_dir, {"councilId": AUCKLAND_ID, **document["source"]})
+    print(f"    {counts['pointsIn']} points simplified to {counts['pointsOut']}; {len(text.encode('utf-8')) / 1024:.0f} KB -> {path}")
+    print(f"Sources -> {manifest}")
+    report = {"councilId": AUCKLAND_ID, "kind": config["kind"], "input": str(spec["path"]), "buildDate": today.isoformat(),
+              "retrieved": retrieved.isoformat(), "validUntil": until.isoformat(),
+              "week1Monday": config["week1"].isoformat() if config["week1"] else None,
+              "checkedPoints": len(config["points"]), "combinations": dict(seen), **counts,
+              "output": str(path), "bytes": len(text.encode("utf-8")) + 1}
+    report_dir.mkdir(parents=True, exist_ok=True)
+    (report_dir / REPORT_NAME).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Report -> {report_dir / REPORT_NAME}")
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--today", type=datetime.date.fromisoformat, default=datetime.datetime.now(NZ).date())
+    parser.add_argument("--auckland", type=Path, metavar="CONFIG",
+                        help="build only Auckland's file, from the local files this JSON config describes")
+    parser.add_argument("--out", type=Path, metavar="DIR", help="with --auckland: write here instead of the app's resources")
     args = parser.parse_args()
+    if args.auckland:
+        try:
+            import_auckland(args.auckland, args.today, args.out or OUT)
+        except (DataChanged, ConfigError) as error:
+            print(f"STOP: {error}", file=sys.stderr)
+            sys.exit(1)
+        return
+    if args.out:
+        parser.error("--out only applies with --auckland")
     if args.cache:
         args.cache.mkdir(parents=True, exist_ok=True)
     try:
-        built = [build(council, args.cache, args.today) for council in COUNCILS]
+        kept = kept_imports(OUT, args.today)
+        built = [build(council, args.cache, args.today) for council in COUNCILS] + kept
     except DataChanged as error:
         print(f"STOP: {error}", file=sys.stderr)
         sys.exit(1)
