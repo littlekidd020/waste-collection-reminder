@@ -138,6 +138,8 @@ final class SortModel {
     private(set) var candidates: [LensItem] = []
     /// True when the candidates came from "Not this?" rather than an unsure reading.
     private(set) var correcting = false
+    /// The reading "Not this?" set aside, so "Back" can return to it.
+    private(set) var setAside: Lock?
     /// The frame held still while a reading is shown.
     private(set) var frozen: CGImage?
     /// The square under the ring of the frozen frame: what flies when there is no cut-out.
@@ -268,6 +270,7 @@ final class SortModel {
 
     private func lockOn(_ item: LensItem, frame: CGImage) {
         serial += 1
+        setAside = nil
         let lock = Lock(item: item, outcome: engine.outcome(for: item, household: household), serial: serial)
         self.lock = lock
         candidates = []
@@ -278,8 +281,10 @@ final class SortModel {
         let serial = serial
         Task {
             let cutout = await segmenter.cutout(in: frame, around: centre)
-            guard let cutout, self.lock?.serial == serial else { return }
-            self.lock?.cutout = cutout
+            guard let cutout else { return }
+            // the reading may have been set aside by "Not this?" while the cut-out was made
+            if self.lock?.serial == serial { self.lock?.cutout = cutout }
+            else if self.setAside?.serial == serial { self.setAside?.cutout = cutout }
         }
     }
 
@@ -301,10 +306,24 @@ final class SortModel {
         guard !others.isEmpty else { return false }
         candidates = Array(others.prefix(3))
         correcting = true
+        setAside = lock
         lock = nil
         phase = .unsure
         return true
     }
+
+    /// "Back" after "Not this?": the reading that was set aside, as it was.
+    func back() {
+        guard phase == .unsure, correcting, let setAside else { return }
+        lock = setAside
+        self.setAside = nil
+        candidates = []
+        correcting = false
+        phase = .locked
+    }
+
+    /// True while there is something to drop and look again for: a reading or a choice on screen.
+    var canLookAgain: Bool { phase == .locked || phase == .unsure }
 
     /// A candidate chosen from the unsure state.
     func choose(_ item: LensItem) {
@@ -323,6 +342,7 @@ final class SortModel {
     /// Back to hunting, with nothing held.
     func resume() {
         lock = nil
+        setAside = nil
         candidates = []
         correcting = false
         frozen = nil

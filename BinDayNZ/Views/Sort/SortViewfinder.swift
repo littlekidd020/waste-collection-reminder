@@ -225,11 +225,7 @@ struct SortViewfinder: View {
             .frame(width: ring.width, height: ring.height)
             .contentShape(Circle())
             .position(x: ring.midX, y: ring.midY)
-            .onTapGesture {
-                guard !sorting else { return }
-                withAnimation(.easeOut(duration: 0.2)) { model.lookNow() }
-                source.lookNow()
-            }
+            .onTapGesture(perform: lookAgain)
             .gesture(flick(ring))
             .accessibilityElement()
             .accessibilityLabel(L("Viewfinder"))
@@ -359,9 +355,16 @@ struct SortViewfinder: View {
 
     private func content(compact: Bool) -> some View {
         SortVerdictContent(model: model, unsureTitle: unsureTitle, compactRule: compact,
-                           openList: openList, notThis: notThis, openSource: { safari = GuideLink(url: $0) },
+                           openList: openList, notThis: notThis, lookAgain: lookAgain, openSource: { safari = GuideLink(url: $0) },
                            openRules: { showRules = true })
             .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Drop whatever is held and read the next frame now: the ring's tap and the "Look again" buttons.
+    private func lookAgain() {
+        guard !sorting else { return }
+        withAnimation(.easeOut(duration: 0.2)) { model.lookNow() }
+        source.lookNow()
     }
 
     private func notThis() {

@@ -212,6 +212,56 @@ final class SortTests: XCTestCase {
         XCTAssertEqual(model.candidates, [jar])
     }
 
+    func testBackAfterNotThisReturnsToTheReading() async throws {
+        let mug = try item("ceramic-mug"), jar = try item("glass-jar")
+        let (model, _) = makeModel([.sure(mug)], guesses: [mug, jar])
+        await model.receive(Self.frame)
+        let serial = model.lock?.serial
+        XCTAssertTrue(model.notThis())
+        XCTAssertNotNil(model.setAside)
+        model.back()
+        XCTAssertEqual(model.phase, .locked)
+        XCTAssertEqual(model.lock?.item, mug)
+        XCTAssertEqual(model.lock?.serial, serial, "the same reading, not a new one")
+        XCTAssertFalse(model.correcting)
+        XCTAssertNil(model.setAside)
+        XCTAssertTrue(model.candidates.isEmpty)
+    }
+
+    func testBackDoesNothingOnAnUnsureReading() async throws {
+        let candidates = try ["ceramic-mug", "glass-jar"].map(item)
+        let (model, _) = makeModel([.unsure(candidates)])
+        await model.receive(Self.frame)
+        model.back()
+        XCTAssertEqual(model.phase, .unsure, "nothing was set aside")
+        XCTAssertNil(model.lock)
+    }
+
+    func testChoosingAnotherDropsTheSetAsideReading() async throws {
+        let mug = try item("ceramic-mug"), jar = try item("glass-jar")
+        let (model, _) = makeModel([.sure(mug)], guesses: [mug, jar])
+        await model.receive(Self.frame)
+        model.notThis()
+        model.choose(jar)
+        XCTAssertEqual(model.lock?.item, jar)
+        XCTAssertNil(model.setAside)
+    }
+
+    func testLookAgainFromNotThisStartsOver() async throws {
+        let mug = try item("ceramic-mug"), jar = try item("glass-jar")
+        let (model, _) = makeModel([.sure(mug)], guesses: [mug, jar])
+        await model.receive(Self.frame)
+        XCTAssertTrue(model.canLookAgain)
+        model.notThis()
+        XCTAssertTrue(model.canLookAgain)
+        model.lookNow()
+        XCTAssertEqual(model.phase, .looking)
+        XCTAssertNil(model.lock)
+        XCTAssertNil(model.setAside)
+        XCTAssertNil(model.frozen)
+        XCTAssertFalse(model.canLookAgain)
+    }
+
     func testNotThisWithNothingElseLeavesTheVerdictForTheList() async throws {
         let mug = try item("ceramic-mug")
         let (model, _) = makeModel([.sure(mug)], guesses: [mug])

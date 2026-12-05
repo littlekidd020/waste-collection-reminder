@@ -1284,6 +1284,41 @@
         }
       }
     },
+    "Back to %@": {
+      "comment": "Sort: VoiceOver label of Back after Not this?; %@ is the thing first named",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回到%@"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoki ki %@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@(으)로 돌아가기"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ पर वापस जाएँ"
+          }
+        }
+      }
+    },
     "Batteries and electronics": {
       "localizations": {
         "en": {
@@ -4036,6 +4071,41 @@
         }
       }
     },
+    "Drops this answer and reads the camera again": {
+      "comment": "Sort: VoiceOver hint of Look again on a verdict",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drops this answer and reads the camera again"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放弃这个结果，重新用相机识别"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka whakarērea tēnei whakautu, ka pānui anō i te kāmera"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 결과를 버리고 카메라로 다시 인식합니다"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह जवाब हटाकर कैमरे से फिर से पढ़ता है"
+          }
+        }
+      }
+    },
     "Electronics with batteries removed": {
       "localizations": {
         "en": {
@@ -6403,6 +6473,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Location access denied. Please enable in Settings."
+          }
+        }
+      }
+    },
+    "Look again": {
+      "comment": "Sort: button that drops the current answer and reads the camera again",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look again"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新识别"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tirohia anō"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 인식"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फिर से देखें"
           }
         }
       }
@@ -8971,6 +9076,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "संग्रह की तारीखें पढ़ी जा रही हैं…"
+          }
+        }
+      }
+    },
+    "Reads the camera again": {
+      "comment": "Sort: VoiceOver hint of Look again when unsure",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads the camera again"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新用相机识别"
+          }
+        },
+        "mi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ka pānui anō i te kāmera"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "카메라로 다시 인식합니다"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कैमरे से फिर से पढ़ता है"
           }
         }
       }

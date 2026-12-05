@@ -10,6 +10,8 @@ struct SortVerdictContent: View {
     var compactRule = false
     let openList: () -> Void
     let notThis: () -> Void
+    /// Drops the reading and reads the next frame: the same as tapping the ring.
+    let lookAgain: () -> Void
     let openSource: (URL) -> Void
     let openRules: () -> Void
 
@@ -73,7 +75,42 @@ struct SortVerdictContent: View {
             // a 44 pt target that takes only the capsule's 30 pt in the layout
             .padding(.vertical, -7)
             .accessibilityHint(L("Shows other things it could be, and the list"))
+            Button(action: lookAgain) {
+                Image(systemName: "arrow.counterclockwise")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Lens.paper)
+                    .frame(width: 30, height: 30)
+                    .glassEffect(.regular.interactive(), in: Circle())
+                    .padding(7)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .padding(-7)
+            .accessibilityLabel(L("Look again"))
+            .accessibilityHint(L("Drops this answer and reads the camera again"))
+            .accessibilityIdentifier("sortLookAgain")
         }
+    }
+
+    /// A small glass capsule with a symbol, for the unsure state's way out.
+    private func capsule(_ title: String, systemImage: String, id: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 6) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 12, weight: .semibold))
+                Text(title)
+                    .kerbFont(15, .semibold, relativeTo: .subheadline)
+            }
+            .foregroundStyle(Lens.paper)
+            .padding(.horizontal, 14)
+            .frame(minHeight: 32)
+            .glassEffect(.regular.interactive(), in: Capsule())
+            .padding(.vertical, 6)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.vertical, -6)
+        .accessibilityIdentifier(id)
     }
 
     private func single(_ part: LensPart) -> some View {
@@ -262,6 +299,18 @@ struct SortVerdictContent: View {
                 }
                 .arrive(1)
             }
+            HStack(spacing: 8) {
+                if model.correcting, let back = model.setAside {
+                    capsule(L("Back"), systemImage: "chevron.left", id: "sortBack") {
+                        withAnimation(.easeOut(duration: 0.2)) { model.back() }
+                    }
+                    .accessibilityLabel(L("Back to %@", back.item.name.current))
+                }
+                capsule(L("Look again"), systemImage: "arrow.counterclockwise", id: "sortLookAgain", action: lookAgain)
+                    .accessibilityHint(L("Reads the camera again"))
+            }
+            .padding(.top, 2)
+            .arrive(2)
             Button(action: openList) {
                 HStack(spacing: 6) {
                     Image(systemName: "list.bullet")
@@ -276,7 +325,7 @@ struct SortVerdictContent: View {
             // a 44 pt target that takes about one line in the layout
             .padding(.vertical, -9)
             .padding(.top, 4)
-            .arrive(2)
+            .arrive(3)
         }
     }
 }

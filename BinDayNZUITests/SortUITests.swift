@@ -84,6 +84,37 @@ final class SortUITests: XCTestCase {
         XCTAssertTrue(element("sortBin").waitForExistence(timeout: 5) || element("sortQuestion").exists)
     }
 
+    func testLookAgainFromAVerdict() {
+        launch("-LensFixture", "banana-skin")
+        XCTAssertTrue(element("sortBin").waitForExistence(timeout: 10))
+        let again = app.buttons["Look again"].firstMatch
+        XCTAssertTrue(again.exists, "a verdict offers Look again beside Not this?")
+        XCTAssertTrue(again.isHittable)
+        snapshot("look-again-verdict")
+        again.tap()
+        // the fixture locks straight back on, so the verdict returns after a fresh look
+        XCTAssertTrue(element("sortBin").waitForExistence(timeout: 5))
+    }
+
+    func testLookAgainFromUnsure() {
+        launch("-LensState", "unsure")
+        XCTAssertTrue(app.staticTexts["Not sure about this one."].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["Back"].exists, "Back is only for after Not this?")
+        let again = app.buttons["Look again"].firstMatch
+        XCTAssertTrue(again.exists)
+        snapshot("look-again-unsure")
+        again.tap()
+        XCTAssertTrue(hint.waitForExistence(timeout: 5), "the camera looks again")
+        XCTAssertFalse(app.staticTexts["Not sure about this one."].exists)
+    }
+
+    private func snapshot(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
     func testNotThisWithNoOtherGuessesOpensTheList() {
         launch("-LensFixture", "banana-skin")
         XCTAssertTrue(app.buttons["Not this?"].waitForExistence(timeout: 10))
