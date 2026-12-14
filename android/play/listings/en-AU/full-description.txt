@@ -1,0 +1,12 @@
+Never wonder whether it's recycling week again. Bin Day NZ shows your household's bins on the screen, tells you in one line whether they go out tonight, and reminds you the evening before and the morning of. It works for every New Zealand council, with rubbish, recycling, glass, garden and food scraps each on their own weekly or fortnightly schedule.
+
+- Today: one glance tells you whether bins go out tonight, and which ones.
+- Reminders: an evening-before and a morning-of notification for each collection, with "They're out" to quiet the rest, plus an optional reminder to bring the bins in.
+- Schedule: the month at a glance, with each collection day's bins.
+- Sort: search more than 140 everyday things and see which bin each part goes in for your council, such as a glass jar and its lid.
+- Guide: what goes in each of your council's bins, with links to the official sources.
+- Widgets: tonight's bins, or tonight and the next collection, on your home screen.
+
+Setting up: choose your council from all 67, then set each bin's schedule from your council's website. The council remains the source for your dates, so check them there. Shared bins, private services and island collections may differ.
+
+Good to know: there's no account, no ads and no tracking. Your schedule stays on your phone. For reminders to arrive at the exact time you choose, allow "Alarms & reminders" when the app asks; otherwise Android may deliver them a little late to save battery.

@@ -48,8 +48,18 @@ Choose **Remove saved data** in Settings to review deletion of the saved househo
 
 Unmarked calendar events created by earlier app versions cannot be identified safely by this version. Review and remove old Bin Day events yourself in Calendar if they are no longer correct. Delete the app, rather than offloading it, if you also want to remove its remaining app preferences. Uninstalling does not remove calendar events. Delete exported files and shared copies in the apps where you saved them. Device backups and calendar-account copies are managed through your Apple or calendar provider settings.
 
+## Android app
+
+This section covers Bin Day NZ for Android, from version 1.0. The Android app does not request internet access, so it cannot send your schedule or anything else to the developer or anyone else. It has no address search, location access, calendar access or videos. You choose your council and enter your collection dates yourself.
+
+Your council, collection schedule and reminder preferences are stored in the app's private storage on your phone and are excluded from Android backups. Android schedules the reminder notifications on your phone. If you allow **Alarms & reminders**, Android delivers them at the exact time you chose. Home-screen widgets read the same local schedule.
+
+Sort works by searching a list of everyday things stored in the app. Camera access is optional and needs Android permission. In this version the camera preview does not recognise things yet, and camera frames are never saved or sent anywhere. Council and guide links open in your browser, where that website's own privacy practices apply.
+
+To delete everything the app stores, uninstall it or clear its storage in Android Settings. Android Settings also controls notification, alarm and camera permission.
+
 ## Support and policy changes
 
 The developer is Kexin Li. Report app problems through [the project's GitHub issues](https://github.com/littlekidd020/waste-collection-reminder/issues). GitHub reports are public, and submitting one requires a GitHub account. Do not include a home address, exact device location, private calendar details or unredacted screenshots. Use a public sample or describe the problem without identifying your home.
 
-If the app's data handling changes, update this policy and the App Store privacy information before releasing that behavior. The required-reason API manifests describe use of covered Apple APIs; they do not replace this policy or the App Store privacy answers.
+If the app's data handling changes, update this policy, the App Store privacy information and the Google Play data safety form before releasing that behavior. The required-reason API manifests describe use of covered Apple APIs; they do not replace this policy or the App Store privacy answers.

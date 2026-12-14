@@ -1,0 +1,64 @@
+# Google Play submission: Bin Day NZ for Android 1.0 (1)
+
+Everything Play Console asks for, prepared on 12 December 2026. Store text and graphics are in
+`listings/en-AU/`. The release bundle is `app/build/outputs/bundle/release/app-release.aab`, built with
+`./gradlew :app:bundleRelease` once the upload key is set up (below).
+
+## Owner-only steps (Play Console account)
+
+1. **Developer account** at play.google.com/console: US$25 one-off fee and identity verification, which can
+   take several days. A personal account created after 13 November 2023 must run a **closed test with at
+   least 12 testers opted in for 14 days in a row** before it can apply for production access. An
+   organisation account (needs a D-U-N-S number) skips that.
+2. **Create the app**: name "Bin Day NZ", default language English (Australia) – en-AU, App (not game),
+   Free. Accept the declarations.
+3. **Upload key**: create it once and keep it backed up; Play App Signing holds the real signing key.
+
+       keytool -genkeypair -v -keystore ~/.android/bindaynz-upload.jks -alias upload \
+         -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=Bin Day NZ"
+
+   Then add to `~/.gradle/gradle.properties` (outside the repo, never committed):
+
+       bindaynz.upload.storeFile=/Users/<you>/.android/bindaynz-upload.jks
+       bindaynz.upload.storePassword=…
+       bindaynz.upload.keyAlias=upload
+       bindaynz.upload.keyPassword=…
+
+## App content answers
+
+| Section | Answer |
+|---|---|
+| Privacy policy | https://github.com/littlekidd020/waste-collection-reminder/blob/main/docs/privacy-policy.md (has an Android section; push main first) |
+| App access | All functionality available without special access (no login) |
+| Ads | No ads |
+| Content rating (IARC) | Category: Utility, productivity, communication or other. Every content question: No. No user interaction or sharing, no location sharing, no purchases. Expected: Everyone / PEGI 3 |
+| Target audience | 18 and over (also fine: 13+). Not designed for children, so the Families policy doesn't apply |
+| News app | No |
+| Government app | No (it links to council sites but is not made by a council) |
+| Financial features | None |
+| Health | None |
+| Data safety | No data collected, no data shared. The app has no internet permission. Data is encrypted in transit: not applicable. Users can request deletion: not applicable (uninstall or clear storage) |
+| Camera | Used for an on-device preview only; frames are not collected or shared |
+| Exact alarms | `SCHEDULE_EXACT_ALARM` (user-granted, no declaration form needed). Not `USE_EXACT_ALARM` |
+| Foreground service | None declared by the app (WorkManager's library permission only) |
+
+## Store listing
+
+- Title, short and full description: `listings/en-AU/*.txt`
+- App icon 512×512: `listings/en-AU/graphics/icon.png`
+- Feature graphic 1024×500: `listings/en-AU/graphics/feature-graphic.png`
+- Phone screenshots 1080×2160: `listings/en-AU/graphics/phone-screenshots/` (sample week, Monday 14 December 2026, Auckland)
+- Category: House & home (alternative: Tools). Contact email: required by Play and shown publicly
+- Countries: New Zealand only
+
+## Release
+
+1. Internal testing first: upload the AAB, add yourself as a tester, install from the Play link on a real phone.
+2. Closed testing: 12+ testers for 14 days (personal accounts), then apply for production.
+3. Production rollout, New Zealand.
+
+## Known limits of 1.0
+
+- Sort recognises nothing from the camera yet (TinyCLIP is not converted for Android); search works.
+- No address lookup or council open-data dates; schedules are entered by hand.
+- Tested on an Android 16 emulator only. Not yet on a real phone, after a reboot, or in Doze.
