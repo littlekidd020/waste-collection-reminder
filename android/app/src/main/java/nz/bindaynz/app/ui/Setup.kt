@@ -205,8 +205,9 @@ fun Settings(profile: UserProfile, council: Council, allowed: Boolean, edit: Edi
         OnTimeReminders(settings = true)
         HorizontalDivider()
         Text("Privacy", style = MaterialTheme.typography.headlineSmall)
-        Text("Your schedule stays on this device. No accounts or analytics. Camera frames aren’t saved or uploaded. Links open in your browser.",
-            Modifier.padding(bottom = 32.dp))
+        Text("Your schedule stays on this device. No accounts or analytics. Camera frames aren’t saved or uploaded. Links open in your browser.")
+        GuideLink("Privacy policy", PRIVACY_POLICY_URL)
+        Spacer(Modifier.height(32.dp))
     }
 }
 
@@ -254,3 +255,6 @@ private fun TimeRow(title: String, on: Boolean, time: LocalTime, toggle: (Boolea
         Switch(on, toggle, Modifier.semantics { contentDescription = title })
     }
 }
+
+private const val PRIVACY_POLICY_URL =
+    "https://github.com/littlekidd020/waste-collection-reminder/blob/main/docs/privacy-policy.md"

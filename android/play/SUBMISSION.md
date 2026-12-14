@@ -1,7 +1,7 @@
 # Google Play submission: Bin Day NZ for Android 1.0 (1)
 
-Everything Play Console asks for, prepared on 12 December 2026. Store text and graphics are in
-`listings/en-AU/`. The release bundle is `app/build/outputs/bundle/release/app-release.aab`, built with
+Everything Play Console asks for, prepared on 12 December 2026. Store text, graphics and release notes are in
+`app/src/main/play/`, laid out for Gradle Play Publisher (see "Uploading from the command line"). The release bundle is `app/build/outputs/bundle/release/app-release.aab`, built with
 `./gradlew :app:bundleRelease` once the upload key is set up (below).
 
 ## Owner-only steps (Play Console account)
@@ -44,10 +44,13 @@ Everything Play Console asks for, prepared on 12 December 2026. Store text and g
 
 ## Store listing
 
+All paths below are under `app/src/main/play/`.
+
 - Title, short and full description: `listings/en-AU/*.txt`
-- App icon 512×512: `listings/en-AU/graphics/icon.png`
-- Feature graphic 1024×500: `listings/en-AU/graphics/feature-graphic.png`
+- App icon 512×512: `listings/en-AU/graphics/icon/1.png`
+- Feature graphic 1024×500: `listings/en-AU/graphics/feature-graphic/1.png`
 - Phone screenshots 1080×2160: `listings/en-AU/graphics/phone-screenshots/` (sample week, Monday 14 December 2026, Auckland)
+- Release notes: `release-notes/en-AU/default.txt`
 - Category: House & home (alternative: Tools). Contact email: required by Play and shown publicly
 - Countries: New Zealand only
 
@@ -56,6 +59,39 @@ Everything Play Console asks for, prepared on 12 December 2026. Store text and g
 1. Internal testing first: upload the AAB, add yourself as a tester, install from the Play link on a real phone.
 2. Closed testing: 12+ testers for 14 days (personal accounts), then apply for production.
 3. Production rollout, New Zealand.
+
+## Uploading from the command line (Gradle Play Publisher)
+
+The app module applies `com.github.triplet.play` 4.1.2. By default it uploads the app bundle to the
+**internal** track as a **draft**, because Play rejects completed releases until the app has been published once.
+
+One-off setup, owner only:
+
+1. **First upload by hand.** Google's API can't register an app, so upload the first signed
+   `app-release.aab` to Internal testing in Play Console.
+2. **Service account.** In Google Cloud, pick or create a project and enable the *Google Play Android
+   Developer API*. Create a service account, then add a JSON key under *Manage keys*.
+3. **Play access.** In Play Console, open *Users and permissions*, invite the service account's email,
+   and give it access to Bin Day NZ: releases to testing tracks and store listing edits. Leave production off
+   until you want it.
+4. **Point Gradle at the key.** Keep the key outside the repo, because the repo is public. Add this to
+   `~/.gradle/gradle.properties`:
+
+       bindaynz.play.credentials=/Users/<you>/.android/bindaynz-play-key.json
+
+   Or put the key's JSON in the `ANDROID_PUBLISHER_CREDENTIALS` environment variable.
+5. **Check it.** `./gradlew :app:bootstrapReleaseListing` downloads the live listing into `src/main/play`
+   without changing Play. Review the diff with git before keeping it.
+
+Everyday commands, run from `android/`:
+
+    ./gradlew :app:publishReleaseListing      # text, icon, feature graphic, screenshots
+    ./gradlew :app:publishReleaseBundle       # build, sign and upload to internal (draft)
+    ./gradlew :app:publishReleaseBundle --track alpha --release-status completed   # closed test, live
+    ./gradlew :app:promoteReleaseArtifact --from-track alpha --promote-track production
+
+Bump `versionCode` in `app/build.gradle.kts` before each upload. The content rating, data safety,
+trader status and any agreements stay in Play Console.
 
 ## Known limits of 1.0
 

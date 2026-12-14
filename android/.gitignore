@@ -4,3 +4,7 @@
 local.properties
 build/
 .gradle-home/
+
+# Play service account keys must never be committed (the repo is public).
+*play-key*.json
+*service-account*.json

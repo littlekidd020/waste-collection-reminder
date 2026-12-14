@@ -2,6 +2,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose)
     alias(libs.plugins.serialization)
+    alias(libs.plugins.play.publisher)
 }
 
 android {
@@ -43,6 +44,20 @@ android {
         isShrinkResources = true
         proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
     }
+}
+
+// Google Play uploads (Gradle Play Publisher). The service account key lives outside the repo:
+// put bindaynz.play.credentials=/absolute/path/to/key.json in ~/.gradle/gradle.properties, or set
+// ANDROID_PUBLISHER_CREDENTIALS to the key's JSON. Listing text and images are in src/main/play.
+// Releases go to the internal track as drafts until the app has been published once; override
+// with --track and --release-status. See android/play/SUBMISSION.md.
+play {
+    providers.gradleProperty("bindaynz.play.credentials").orNull?.let {
+        serviceAccountCredentials.set(file(it))
+    }
+    defaultToAppBundles.set(true)
+    track.set("internal")
+    releaseStatus.set(com.github.triplet.gradle.androidpublisher.ReleaseStatus.DRAFT)
 }
 
 dependencies {
