@@ -122,8 +122,13 @@ fun GuideScreen(council: Council, subtitle: (BinType) -> String? = { null }) {
                 }
                 Spacer(Modifier.height(24.dp))
                 guide.notes.forEach { Text(it, Modifier.padding(bottom = 12.dp)) }
-                GuideLink("${council.name} guide", guide.sourceUrl)
+                GuideLabel("Source")
+                GuideLink(sourceTitle("${council.name} guide", guide.sourceUrl), guide.sourceUrl)
                 guide.videoId?.let { GuideLink("Watch the council video", "https://www.youtube.com/watch?v=$it") }
+                Text(
+                    independentNote(council), Modifier.padding(top = 12.dp),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }
@@ -166,4 +171,17 @@ internal fun GuideLink(title: String, url: String?) {
         Spacer(Modifier.width(8.dp))
         Icon(Icons.Default.OpenInNew, null, Modifier.size(18.dp))
     }
+}
+
+/** "Kaipara District Council guide (kaipara.govt.nz)": the official source's address, always visible. */
+internal fun sourceTitle(title: String, url: String?): String {
+    val host = url?.let { android.net.Uri.parse(it).host?.removePrefix("www.") } ?: return title
+    return "$title ($host)"
+}
+
+internal fun independentNote(council: Council? = null): String {
+    val whom = council?.let { "${it.name} or any other" } ?: "any"
+    return "Bin Day NZ is an independent app. It isn’t made by, affiliated with or endorsed by $whom council " +
+        "or government agency. Council rules and dates come from each council’s official website, which stays " +
+        "the source to check."
 }

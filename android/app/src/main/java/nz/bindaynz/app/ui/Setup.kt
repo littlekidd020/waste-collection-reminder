@@ -96,12 +96,14 @@ fun Setup(existing: UserProfile?, today: LocalDate, cancel: () -> Unit, save: (U
                     Text("Bin Day NZ", style = MaterialTheme.typography.displayLarge, letterSpacing = (-2).sp)
                     Text("Know which bins go out tonight. Get a reminder before collection day and check what goes where.",
                         style = MaterialTheme.typography.titleLarge)
+                    Text("An independent app, not made by or affiliated with any council or government agency.",
+                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Image(painterResource(R.drawable.prop_trio), null, Modifier.fillMaxWidth().height(330.dp))
                 }
                 2 -> {
                     Text("Your collections", style = MaterialTheme.typography.headlineLarge)
                     Text("${council!!.name} · Choose each bin you use and enter its next confirmed date.")
-                    GuideLink("Check your collection dates", council.collectionDayUrl)
+                    GuideLink(sourceTitle("Check your collection dates", council.collectionDayUrl), council.collectionDayUrl)
                     for (bin in council.services.filterNot { it == BinType.INORGANIC }) {
                         val rule = draft.find { it.binType == bin }
                         val context = LocalContext.current
@@ -207,6 +209,11 @@ fun Settings(profile: UserProfile, council: Council, allowed: Boolean, edit: Edi
         Text("Privacy", style = MaterialTheme.typography.headlineSmall)
         Text("Your schedule stays on this device. No accounts or analytics. Camera frames aren’t saved or uploaded. Links open in your browser.")
         GuideLink("Privacy policy", PRIVACY_POLICY_URL)
+        HorizontalDivider()
+        Text("About", style = MaterialTheme.typography.headlineSmall)
+        Text(independentNote(council))
+        GuideLink(sourceTitle(council.name, council.website), council.website)
+        GuideLink("Official sources for all 67 councils", COUNCIL_SOURCES_URL)
         Spacer(Modifier.height(32.dp))
     }
 }
@@ -258,3 +265,6 @@ private fun TimeRow(title: String, on: Boolean, time: LocalTime, toggle: (Boolea
 
 private const val PRIVACY_POLICY_URL =
     "https://github.com/littlekidd020/waste-collection-reminder/blob/main/docs/privacy-policy.md"
+
+internal const val COUNCIL_SOURCES_URL =
+    "https://github.com/littlekidd020/waste-collection-reminder/blob/main/docs/council-sources.md"

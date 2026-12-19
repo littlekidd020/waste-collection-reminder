@@ -1,3 +1,5 @@
+Bin Day NZ is an independent app. It is not made by, affiliated with or endorsed by any New Zealand council or government agency.
+
 Never wonder whether it's recycling week again. Bin Day NZ shows your household's bins on the screen, tells you in one line whether they go out tonight, and reminds you the evening before and the morning of. It works for every New Zealand council, with rubbish, recycling, glass, garden and food scraps each on their own weekly or fortnightly schedule.
 
 - Today: one glance tells you whether bins go out tonight, and which ones.
@@ -8,5 +10,11 @@ Never wonder whether it's recycling week again. Bin Day NZ shows your household'
 - Widgets: tonight's bins, or tonight and the next collection, on your home screen.
 
 Setting up: choose your council from all 67, then set each bin's schedule from your council's website. The council remains the source for your dates, so check them there. Shared bins, private services and island collections may differ.
+
+Sources: all collection information comes from each council's official website, and the app links to it on the Guide and setup screens. For example:
+- Auckland Council: https://www.aucklandcouncil.govt.nz/rubbish-recycling
+- Wellington City Council: https://wellington.govt.nz/rubbish-recycling-and-waste
+- Christchurch City Council: https://ccc.govt.nz/services/rubbish-and-recycling
+The official source for every one of the 67 councils is listed at https://github.com/littlekidd020/waste-collection-reminder/blob/main/docs/council-sources.md
 
 Good to know: there's no account, no ads and no tracking. Your schedule stays on your phone. For reminders to arrive at the exact time you choose, allow "Alarms & reminders" when the app asks; otherwise Android may deliver them a little late to save battery.
