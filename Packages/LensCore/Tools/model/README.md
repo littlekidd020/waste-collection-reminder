@@ -20,6 +20,8 @@ fails until the table is rebuilt.
     $PY $T/embed_labels.py --model tinyclip-40m --catalogue Packages/LensCore/Sources/LensCore/Resources --out /tmp/labels
     cp /tmp/labels/LensLabels.f32 /tmp/labels/LensLabels.json $M/
 
+Then run `python3 tools/convert_model.py` from `android/`, so the Android app gets the same table.
+
 The "nothing here" prompts live in `embed_labels.py` (`NOTHING`). Then measure:
 
     swift run -c release lens-eval score <photos> --map <map.json>

@@ -5,7 +5,7 @@ Never wonder whether it's recycling week again. Bin Day NZ shows your household'
 - Today: one glance tells you whether bins go out tonight, and which ones.
 - Reminders: an evening-before and a morning-of notification for each collection, with "They're out" to quiet the rest, plus an optional reminder to bring the bins in.
 - Schedule: the month at a glance, with each collection day's bins.
-- Sort: search more than 140 everyday things and see which bin each part goes in for your council, such as a glass jar and its lid.
+- Sort: point your camera at an item, or search more than 140 everyday things, and see which bin each part goes in for your council, such as a glass jar and its lid.
 - Guide: what goes in each of your council's bins, with links to the official sources.
 - Widgets: tonight's bins, or tonight and the next collection, on your home screen.
 

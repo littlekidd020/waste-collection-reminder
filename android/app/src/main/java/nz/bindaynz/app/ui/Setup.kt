@@ -214,7 +214,22 @@ fun Settings(profile: UserProfile, council: Council, allowed: Boolean, edit: Edi
         Text(independentNote(council))
         GuideLink(sourceTitle(council.name, council.website), council.website)
         GuideLink("Official sources for all 67 councils", COUNCIL_SOURCES_URL)
+        Licences()
         Spacer(Modifier.height(32.dp))
+    }
+}
+
+/** The model behind Sort is under the MIT licence, which has to travel with it. */
+@Composable
+private fun Licences() {
+    val assets = LocalContext.current.assets
+    var open by remember { mutableStateOf(false) }
+    TextButton({ open = !open }) { Text(if (open) "Hide licences" else "Licences for Sort’s recognition model") }
+    if (open) listOf("TinyCLIP", "OpenAI-CLIP").forEach { name ->
+        val text = remember(name) {
+            assets.open("lens/LICENSE-$name.txt").bufferedReader().use { it.readText() }
+        }
+        Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

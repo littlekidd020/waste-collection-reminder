@@ -38,7 +38,7 @@ Everything Play Console asks for, prepared on 12 December 2026. Store text, grap
 | Financial features | None |
 | Health | None |
 | Data safety | No data collected, no data shared. The app has no internet permission. Data is encrypted in transit: not applicable. Users can request deletion: not applicable (uninstall or clear storage) |
-| Camera | Used for an on-device preview only; frames are not collected or shared |
+| Camera | Used on the device only, to recognise the item in view; frames are not saved, collected or shared |
 | Exact alarms | `SCHEDULE_EXACT_ALARM` (user-granted, no declaration form needed). Not `USE_EXACT_ALARM` |
 | Foreground service | None declared by the app (WorkManager's library permission only) |
 
@@ -95,6 +95,6 @@ trader status and any agreements stay in Play Console.
 
 ## Known limits of 1.0
 
-- Sort recognises nothing from the camera yet (TinyCLIP is not converted for Android); search works.
+- Sort recognises nothing from the camera in 1.0 and 1.0.1; search works. Later builds recognise items on the phone.
 - No address lookup or council open-data dates; schedules are entered by hand.
 - Tested on an Android 16 emulator only. Not yet on a real phone, after a reboot, or in Doze.

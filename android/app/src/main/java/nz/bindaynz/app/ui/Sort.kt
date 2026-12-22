@@ -2,7 +2,8 @@ package nz.bindaynz.app.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.widget.Toast
+import android.os.SystemClock
+import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
@@ -11,6 +12,7 @@ import androidx.camera.core.ImageProxy
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -29,37 +31,51 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import nz.bindaynz.app.core.*
+import nz.bindaynz.app.lens.LensReading
+import nz.bindaynz.app.lens.LensRecognizer
+import nz.bindaynz.app.lens.LensTracker
+import nz.bindaynz.app.lens.centreSquare
 
-internal sealed interface Reading {
-    data object Unavailable : Reading
-    data object Unsure : Reading
-    data class Match(val item: LensItem) : Reading
+private sealed interface Phase {
+    data object Starting : Phase
+    data object Looking : Phase
+    data object Unavailable : Phase
+    data class Found(val item: LensItem, val others: List<LensItem>) : Phase
+    data class Unsure(val items: List<LensItem>) : Phase
 }
 
-internal fun interface Recognizer {
-    /** The frame belongs to the caller and is valid only during this call. */
-    fun recognize(frame: ImageProxy): Reading
-}
+/** The part of the viewfinder that is read: a square this share of its shorter side. The frame drawn on it matches. */
+private const val FRAME_SHARE = .8f
 
-// The iOS Core ML model cannot run on Android. Never infer an item from the sample profile.
-private val unavailableRecognizer = Recognizer { Reading.Unavailable }
+/** The least time between the starts of two readings, to spare the battery. The tracker was tuned at three a second. */
+private const val READING_INTERVAL_MS = 330L
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -73,19 +89,26 @@ fun SortScreen(council: Council) {
     var denied by remember { mutableStateOf(false) }
     var cameraError by remember { mutableStateOf(false) }
     var attempt by remember { mutableIntStateOf(0) }
-    var reading by remember { mutableStateOf<Reading>(Reading.Unavailable) }
+    var recognizer by remember { mutableStateOf<LensRecognizer?>(null) }
+    var phase by remember { mutableStateOf<Phase>(Phase.Starting) }
     var lookup by rememberSaveable { mutableStateOf(false) }
     val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         preview = it
         denied = !it
     }
-    val retry: () -> Unit = {
-        if (preview && !cameraError && reading == Reading.Unavailable) {
-            Toast.makeText(context, "Camera recognition is not available yet.", Toast.LENGTH_SHORT).show()
-        }
+    fun look() {
+        if (recognizer != null) phase = Phase.Looking
         cameraError = false
         attempt++
         if (permitted()) preview = true else request.launch(Manifest.permission.CAMERA)
+    }
+    LaunchedEffect(Unit) {
+        val assets = context.applicationContext.assets
+        // Out of memory is an Error, so catch everything: the guide still works without recognition.
+        val loaded = withContext(Dispatchers.IO) { runCatching { LensRecognizer.load(assets::open) } }
+        loaded.exceptionOrNull()?.let { Log.e("Sort", "Recognition did not load", it) }
+        recognizer = loaded.getOrNull()
+        phase = if (loaded.isSuccess) Phase.Looking else Phase.Unavailable
     }
 
     BoxWithConstraints(Modifier.fillMaxSize().background(Color(0xFF26190F))) {
@@ -93,9 +116,14 @@ fun SortScreen(council: Council) {
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                 if (preview && !cameraError && !lookup) {
-                    Viewfinder(attempt, unavailableRecognizer, { cameraError = true }) {
-                        reading = it
-                        if (it is Reading.Match) lookup = true
+                    Viewfinder(
+                        attempt, council, recognizer.takeIf { phase == Phase.Looking }, { cameraError = true }
+                    ) { reading ->
+                        when (reading) {
+                            LensReading.Searching -> {}
+                            is LensReading.Sure -> phase = Phase.Found(reading.item, reading.others)
+                            is LensReading.Unsure -> phase = Phase.Unsure(reading.items)
+                        }
                     }
                 } else {
                     Icon(Icons.Default.CameraAlt, null, Modifier.size(48.dp), tint = Color(0xFFBCB2A2))
@@ -112,58 +140,108 @@ fun SortScreen(council: Council) {
                 Modifier.fillMaxWidth().heightIn(max = panelHeight),
                 shape = RoundedCornerShape(topStart = 36.dp, topEnd = 36.dp)
             ) {
-                Column(Modifier.verticalScroll(rememberScrollState()).padding(26.dp)) {
-                    GuideLabel("Sort · No match")
-                    Text(
-                        "Not sure", Modifier.padding(top = 6.dp, bottom = 14.dp),
-                        style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Medium,
-                        letterSpacing = (-1.7).sp
-                    )
-                    val message = when {
-                        denied -> "Camera access is off. You can still look up an item in the guide."
-                        cameraError -> "Camera preview unavailable. You can still search the guide."
-                        reading == Reading.Unavailable ->
-                            "Camera recognition is not available yet. Search the guide by name to check where an item goes."
-                        else -> "Try another angle with just one item in the frame."
-                    }
-                    Text(
-                        message, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(Modifier.height(28.dp))
-                    Button(
-                        onClick = retry, modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp),
-                        shapes = ButtonDefaults.shapes()
-                    ) {
-                        Icon(if (preview) Icons.Default.Refresh else Icons.Default.CameraAlt, null)
-                        Spacer(Modifier.width(10.dp))
-                        Text(if (preview) "Look again" else "Open camera preview", style = MaterialTheme.typography.titleMedium)
-                    }
-                    TextButton(onClick = { lookup = true }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
-                        Icon(Icons.Default.Search, null)
-                        Spacer(Modifier.width(8.dp))
-                        Text("Find it in the guide", style = MaterialTheme.typography.titleMedium)
+                val current = phase
+                val live = preview && !cameraError
+                key(current) {
+                    Column(Modifier.verticalScroll(rememberScrollState()).padding(26.dp)) {
+                        val (label, title, message) = when {
+                            current is Phase.Found -> Triple("Sort · Found", current.item.name, null)
+                            current is Phase.Unsure ->
+                                Triple("Sort · No match", "Not sure", "Is it one of these? If not, look again or search the guide.")
+                            denied -> Triple("Sort", "Camera off", "Camera access is off. You can still look up an item in the guide.")
+                            cameraError ->
+                                Triple("Sort", "No camera", "Camera preview unavailable. You can still search the guide.")
+                            current == Phase.Unavailable -> Triple(
+                                "Sort", "Search only",
+                                "Camera recognition couldn’t start on this phone. Search the guide by name to check where an item goes."
+                            )
+                            !live -> Triple("Sort", "What is it?", "Point your camera at one item to see which bin it goes in.")
+                            current == Phase.Starting -> Triple("Sort", "One moment", "Getting ready to recognise items.")
+                            else -> Triple("Sort", "Looking…", "Hold one item steady inside the frame.")
+                        }
+                        GuideLabel(label)
+                        Text(
+                            title, Modifier.padding(top = 6.dp, bottom = 14.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                            style = if (current is Phase.Found) MaterialTheme.typography.displaySmall
+                                else MaterialTheme.typography.displayMedium,
+                            fontWeight = FontWeight.Medium, letterSpacing = (-1.7).sp
+                        )
+                        if (message != null) Text(message, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (current is Phase.Found) {
+                            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                Outcome(checkNotNull(recognizer).catalog, current.item, council)
+                            }
+                        }
+                        if (current is Phase.Unsure) {
+                            Spacer(Modifier.height(12.dp))
+                            current.items.forEach { item ->
+                                OutlinedButton(
+                                    onClick = { phase = Phase.Found(item, current.items - item) },
+                                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).heightIn(min = 52.dp)
+                                ) { Text(item.name, style = MaterialTheme.typography.titleMedium) }
+                            }
+                        }
+                        Spacer(Modifier.height(20.dp))
+                        val done = current is Phase.Found || current is Phase.Unsure
+                        if (!live || done) {
+                            Button(
+                                onClick = ::look, modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp),
+                                shapes = ButtonDefaults.shapes()
+                            ) {
+                                Icon(if (done) Icons.Default.Refresh else Icons.Default.CameraAlt, null)
+                                Spacer(Modifier.width(10.dp))
+                                Text(if (done) "Look again" else "Open camera", style = MaterialTheme.typography.titleMedium)
+                            }
+                        }
+                        if (current is Phase.Found && current.others.isNotEmpty()) {
+                            TextButton(
+                                onClick = { phase = Phase.Unsure(current.others) },
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                            ) { Text("Not this?", style = MaterialTheme.typography.titleMedium) }
+                        } else {
+                            TextButton(onClick = { lookup = true }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                                Icon(Icons.Default.Search, null)
+                                Spacer(Modifier.width(8.dp))
+                                Text("Find it in the guide", style = MaterialTheme.typography.titleMedium)
+                            }
+                        }
                     }
                 }
             }
         }
     }
-    if (lookup) LookupSheet(council, (reading as? Reading.Match)?.item) {
+    if (lookup) LookupSheet(council) {
         lookup = false
-        reading = Reading.Unavailable
+        if (recognizer != null) phase = Phase.Looking
     }
 }
 
+/** The camera picture. While [recognizer] is not null, frames are read until it has an answer for [onReading]. */
 @Composable
-private fun Viewfinder(attempt: Int, recognizer: Recognizer, onError: () -> Unit, onReading: (Reading) -> Unit) {
+private fun Viewfinder(
+    attempt: Int, council: Council, recognizer: LensRecognizer?, onError: () -> Unit, onReading: (LensReading) -> Unit,
+) {
     val context = LocalContext.current
     val owner = LocalLifecycleOwner.current
+    val report by rememberUpdatedState(onReading)
     val view = remember(context) {
         PreviewView(context).apply { implementationMode = PreviewView.ImplementationMode.COMPATIBLE }
     }
-    AndroidView(factory = { view }, modifier = Modifier.fillMaxSize())
+    // Written on the main thread, read on the analysis thread.
+    val size = remember { AtomicReference(IntSize.Zero) }
+    AndroidView(factory = { view }, modifier = Modifier.fillMaxSize().clipToBounds().onSizeChanged(size::set))
+    if (recognizer != null) {
+        Canvas(Modifier.fillMaxSize()) {
+            val side = minOf(this.size.width, this.size.height) * FRAME_SHARE
+            drawRoundRect(
+                Color.White.copy(alpha = .85f), Offset((this.size.width - side) / 2, (this.size.height - side) / 2),
+                Size(side, side), CornerRadius(28.dp.toPx()), Stroke(3.dp.toPx())
+            )
+        }
+    }
     val analysis = remember(owner, view) {
-        ImageAnalysis.Builder().setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST).build()
+        ImageAnalysis.Builder().setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+            .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_RGBA_8888).build()
     }
     DisposableEffect(owner, view) {
         val future = ProcessCameraProvider.getInstance(context)
@@ -186,23 +264,57 @@ private fun Viewfinder(attempt: Int, recognizer: Recognizer, onError: () -> Unit
             provider?.unbind(preview, analysis)
         }
     }
-    DisposableEffect(analysis, attempt, recognizer) {
-        // One frame per attempt. The unavailable recognizer never reads the frame's pixels.
-        analysis.setAnalyzer(ContextCompat.getMainExecutor(context)) { frame ->
-            try {
-                onReading(recognizer.recognize(frame))
-            } finally {
-                frame.close()
-                analysis.clearAnalyzer()
+    DisposableEffect(analysis, attempt, council, recognizer) {
+        if (recognizer == null) return@DisposableEffect onDispose { }
+        val main = ContextCompat.getMainExecutor(context)
+        val tracker = LensTracker(recognizer.catalog, council)
+        val stopped = AtomicBoolean(false)
+        var started = 0L
+        analysis.setAnalyzer(analysisThread) { frame ->
+            frame.use {
+                val now = SystemClock.elapsedRealtime()
+                if (stopped.get() || now - started < READING_INTERVAL_MS) return@setAnalyzer
+                val interval = if (started == 0L) READING_INTERVAL_MS else now - started
+                started = now
+                val guesses = recognizer.read(frame.framed(size.get()))
+                // To see readings: adb shell setprop log.tag.Sort DEBUG
+                if (Log.isLoggable("Sort", Log.DEBUG)) {
+                    Log.d("Sort", "${SystemClock.elapsedRealtime() - now} ms: " +
+                        guesses.joinToString { "${it.item.id} %.2f".format(it.confidence) }.ifEmpty { "nothing" })
+                }
+                val reading = tracker.add(guesses, now / 1000.0, interval / 1000.0)
+                if (reading != LensReading.Searching) {
+                    stopped.set(true)
+                    main.execute { report(reading) }
+                }
             }
         }
-        onDispose { analysis.clearAnalyzer() }
+        onDispose {
+            stopped.set(true)
+            analysis.clearAnalyzer()
+        }
     }
+}
+
+/** One thread for every reading: the recogniser takes one picture at a time. */
+private val analysisThread by lazy { Executors.newSingleThreadExecutor { Thread(it, "sort").apply { isDaemon = true } } }
+
+/** The pixels inside the drawn frame, given a preview of [view] size that fills its view from the centre. */
+private fun ImageProxy.framed(view: IntSize): IntArray {
+    val rotation = imageInfo.rotationDegrees
+    val turned = rotation % 180 != 0
+    val across = if (turned) height else width
+    val down = if (turned) width else height
+    val scale = if (view.width == 0 || view.height == 0) 1f
+        else maxOf(view.width.toFloat() / across, view.height.toFloat() / down)
+    val shown = if (view.width == 0 || view.height == 0) minOf(across, down) else minOf(view.width, view.height)
+    val plane = planes[0]
+    return centreSquare(plane.buffer, plane.rowStride, width, height, (shown * FRAME_SHARE / scale).toInt(), rotation)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun LookupSheet(council: Council, initial: LensItem? = null, dismiss: () -> Unit) {
+internal fun LookupSheet(council: Council, dismiss: () -> Unit) {
     val assets = LocalContext.current.assets
     val catalog by produceState<Catalog?>(null, assets) {
         value = withContext(Dispatchers.IO) {
@@ -210,7 +322,7 @@ internal fun LookupSheet(council: Council, initial: LensItem? = null, dismiss: (
         }
     }
     var query by rememberSaveable { mutableStateOf("") }
-    var selected by rememberSaveable { mutableStateOf(initial?.id) }
+    var selected by rememberSaveable { mutableStateOf<String?>(null) }
     ModalBottomSheet(
         onDismissRequest = dismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = MaterialTheme.colorScheme.surface
@@ -246,32 +358,38 @@ internal fun LookupSheet(council: Council, initial: LensItem? = null, dismiss: (
                 }
             }
         } else {
-            var answers by remember(item) { mutableStateOf(emptyMap<String, Boolean>()) }
             Column(
                 Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
                     .padding(start = 26.dp, end = 26.dp, bottom = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 GuideLabel(item.name)
-                when (val outcome = loaded.outcome(item, council, answers)) {
-                    is LensQuestion -> {
-                        Text(outcome.text, style = MaterialTheme.typography.headlineMedium)
-                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            listOf(true, false).forEach { answer ->
-                                Button(
-                                    onClick = { answers = answers + (outcome.id to answer) },
-                                    modifier = Modifier.weight(1f)
-                                ) { Text(if (answer) "Yes" else "No") }
-                            }
-                        }
-                    }
-                    is LensVerdict -> Verdict(outcome)
-                }
+                Outcome(loaded, item, council)
                 Button(onClick = { selected = null }, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
                     Text("Back to search")
                 }
             }
         }
+    }
+}
+
+/** Which bin each part of a thing goes in, after any question that decides it. */
+@Composable
+private fun Outcome(catalog: Catalog, item: LensItem, council: Council) {
+    var answers by remember(item) { mutableStateOf(emptyMap<String, Boolean>()) }
+    when (val outcome = catalog.outcome(item, council, answers)) {
+        is LensQuestion -> {
+            Text(outcome.text, style = MaterialTheme.typography.headlineMedium)
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                listOf(true, false).forEach { answer ->
+                    Button(
+                        onClick = { answers = answers + (outcome.id to answer) },
+                        modifier = Modifier.weight(1f)
+                    ) { Text(if (answer) "Yes" else "No") }
+                }
+            }
+        }
+        is LensVerdict -> Verdict(outcome)
     }
 }
 

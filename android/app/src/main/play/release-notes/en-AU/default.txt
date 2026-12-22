@@ -1,1 +1,1 @@
-First release of Bin Day NZ for Android: your bins tonight, reminders, a month schedule, Sort search, the council guide and home-screen widgets. Every guide links to its council's official source.
+Sort now recognises items with your camera and shows which bin they go in for your council. It works on your phone, so no pictures leave it. If it isn’t sure, it offers its best guesses, or you can search the guide.

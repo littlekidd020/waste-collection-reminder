@@ -54,7 +54,7 @@ This section covers Bin Day NZ for Android, from version 1.0. The Android app do
 
 Your council, collection schedule and reminder preferences are stored in the app's private storage on your phone and are excluded from Android backups. Android schedules the reminder notifications on your phone. If you allow **Alarms & reminders**, Android delivers them at the exact time you chose. Home-screen widgets read the same local schedule.
 
-Sort works by searching a list of everyday things stored in the app. Camera access is optional and needs Android permission. In this version the camera preview does not recognise things yet, and camera frames are never saved or sent anywhere. Council and guide links open in your browser, where that website's own privacy practices apply.
+Sort can use the camera to recognise a thing you are throwing away and name its bin. Camera access is optional and needs Android permission; searching the list of everyday things gives the same answers without it. Camera frames are read on your phone only, and are never saved or sent anywhere. In versions 1.0 and 1.0.1 the camera shows a preview but does not recognise things. Council and guide links open in your browser, where that website's own privacy practices apply.
 
 To delete everything the app stores, uninstall it or clear its storage in Android Settings. Android Settings also controls notification, alarm and camera permission.
 
